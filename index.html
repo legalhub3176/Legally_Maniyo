@@ -367,7 +367,27 @@
       .landmark-card.printing .landmark-actions { display: none; }
     }
 </style>
-<style>.navico{display:inline-block;margin-right:5px;font-size:.95em}</style><style id="nav-neon">.nav-wrap .nav-links{flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;max-width:calc(100% - 300px)}.nav-links a:not(.btn){white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-size:.8rem}.nav-links .navico{font-size:.9em;margin:0}.nav-links a:not(.btn)::after{bottom:-2px}@keyframes neonPulse{0%,100%{box-shadow:0 0 4px #ff2a4d,0 0 12px #ff2a4d,0 0 26px #ff2a4d80}50%{box-shadow:0 0 2px #ff2a4d,0 0 6px #ff2a4d80,0 0 12px #ff2a4d40}}@keyframes neonText{0%,100%{text-shadow:0 0 4px #ff2a4d,0 0 12px #ff2a4d}50%{text-shadow:0 0 2px #ff2a4d,0 0 5px #ff2a4d80}}@keyframes blinkOn{0%,49%{opacity:1}50%,100%{opacity:.25}}.neon-office{animation:neonPulse 1.6s ease-in-out infinite;border-color:#ff2a4d!important}.neon-text{color:#ff4d6a!important;animation:neonText 1.6s ease-in-out infinite}.neon-blink{animation:blinkOn 1s steps(1,end) infinite}@media (prefers-reduced-motion:reduce){.neon-office,.neon-text,.neon-blink{animation:none}}@media (max-width:980px){.nav-wrap .nav-links{max-width:none;flex-wrap:nowrap;justify-content:flex-start}}</style></head>
+<style>.navico{display:inline-block;margin-right:5px;font-size:.95em}</style><style id="nav-neon">.nav-wrap .nav-links{flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;max-width:calc(100% - 300px)}.nav-links a:not(.btn){white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-size:.8rem}.nav-links .navico{font-size:.9em;margin:0}.nav-links a:not(.btn)::after{bottom:-2px}@keyframes neonPulse{0%,100%{box-shadow:0 0 4px #ff2a4d,0 0 12px #ff2a4d,0 0 26px #ff2a4d80}50%{box-shadow:0 0 2px #ff2a4d,0 0 6px #ff2a4d80,0 0 12px #ff2a4d40}}@keyframes neonText{0%,100%{text-shadow:0 0 4px #ff2a4d,0 0 12px #ff2a4d}50%{text-shadow:0 0 2px #ff2a4d,0 0 5px #ff2a4d80}}@keyframes blinkOn{0%,49%{opacity:1}50%,100%{opacity:.25}}.neon-office{animation:neonPulse 1.6s ease-in-out infinite;border-color:#ff2a4d!important}.neon-text{color:#ff4d6a!important;animation:neonText 1.6s ease-in-out infinite}.neon-blink{animation:blinkOn 1s steps(1,end) infinite}@media (prefers-reduced-motion:reduce){.neon-office,.neon-text,.neon-blink{animation:none}}@media (max-width:980px){.nav-wrap .nav-links{max-width:none;flex-wrap:nowrap;justify-content:flex-start}}</style><style id="flipclock">
+.fclock{position:fixed;top:156px;left:12px;z-index:60;background:rgba(9,10,12,.94);border:1px solid #2a2d34;border-radius:14px;padding:9px 11px 10px;box-shadow:0 10px 30px #0008;color:#fff;font-family:Inter,system-ui,Arial,sans-serif;pointer-events:none;user-select:none}
+.fc-date{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#e7c981;margin:0 0 6px;text-align:center}
+.fc-row{display:flex;align-items:center;gap:3px}
+.fc-sep{font-size:18px;font-weight:700;color:#f11b35;padding:0 1px;animation:fcBlink 1s steps(1,end) infinite}
+.ft{position:relative;width:26px;height:34px;perspective:300px}
+.ft-half{position:absolute;left:0;right:0;height:17px;overflow:hidden;background:#17191e;text-align:center}
+.ft-top{top:0;border-radius:6px 6px 0 0;border-bottom:1px solid #000}
+.ft-bot{top:17px;border-radius:0 0 6px 6px}
+.ft-top span,.ft-bot span,.ft-face span{display:block;height:34px;line-height:34px;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ft-bot span{margin-top:-17px}
+.ft-flip{position:absolute;left:0;right:0;top:0;height:17px;transform-origin:50% 100%;transform-style:preserve-3d;display:none;z-index:2}
+.ft-face{position:absolute;inset:0;overflow:hidden;background:#17191e;backface-visibility:hidden;border-radius:6px 6px 0 0;text-align:center}
+.ft-face.back{transform:rotateX(180deg);border-radius:0 0 6px 6px;top:0}
+.ft-face.back span{margin-top:-17px}
+.ft.flipping .ft-flip{display:block;animation:fcFlip .45s ease-in forwards}
+@keyframes fcFlip{0%{transform:rotateX(0)}100%{transform:rotateX(-180deg)}}
+@keyframes fcBlink{0%,49%{opacity:1}50%,100%{opacity:.2}}
+@media (max-width:560px){.fclock{top:70px;left:8px;padding:6px 7px;transform:scale(.8);transform-origin:top left}}
+@media (prefers-reduced-motion:reduce){.ft.flipping .ft-flip{animation:none;display:none}.fc-sep{animation:none}}
+</style></head>
 <body class="no-js">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -962,5 +982,38 @@
   });
 })();
 </script>
-</body>
+<div class="fclock" id="fclock" role="timer" aria-label="Current date and time"><div class="fc-date" id="fcDate"></div><div class="fc-row" id="fcRow"></div></div><script>
+(function(){
+  var row=document.getElementById('fcRow'),dateEl=document.getElementById('fcDate');
+  if(!row)return;
+  var tiles=[];
+  function mk(){var t=document.createElement('div');t.className='ft';t.innerHTML='<div class="ft-half ft-top"><span>0</span></div><div class="ft-half ft-bot"><span>0</span></div><div class="ft-flip"><div class="ft-face"><span>0</span></div><div class="ft-face back"><span>0</span></div></div>';return t;}
+  function sep(){var d=document.createElement('span');d.className='fc-sep';d.textContent=':';return d;}
+  var pattern=[0,1,'s',2,3,'s',4,5];
+  pattern.forEach(function(k){if(k==='s'){row.appendChild(sep());}else{var t=mk();row.appendChild(t);tiles[k]=t;}});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setTile(t,v){
+    var top=t.querySelector('.ft-top span'),bot=t.querySelector('.ft-bot span');
+    var cur=top.textContent;
+    if(cur===v)return;
+    if(reduce){top.textContent=v;bot.textContent=v;return;}
+    var f=t.querySelector('.ft-flip'),faces=f.querySelectorAll('.ft-face span');
+    faces[0].textContent=cur;faces[1].textContent=v;
+    t.classList.remove('flipping');void t.offsetWidth;t.classList.add('flipping');
+    setTimeout(function(){top.textContent=v;bot.textContent=v;t.classList.remove('flipping');},440);
+  }
+  function tick(){
+    var now=new Date();
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    var digits=parts.replace(/[^0-9]/g,'');
+    for(var i=0;i<6;i++){ var idx=[0,1,3,4,6,7][i]; }
+    var map=[digits[0],digits[1],digits[2],digits[3],digits[4],digits[5]];
+    var order=[0,1,2,3,4,5];
+    var tl=[tiles[0],tiles[1],tiles[2],tiles[3],tiles[4],tiles[5]];
+    for(var j=0;j<6;j++)setTile(tl[j],map[j]);
+    dateEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script></body>
 </html>
