@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JURISDEFENCEAI | Your Digital Legal Companion</title>
+<style>
+:root{--navy:#10243a;--navy2:#183550;--gold:#d6b56d;--bg:#f4f6f9;--card:#fff;--ink:#172638;--muted:#718096;--line:#e4e9ef;--teal:#167d79;--red:#b3261e;--shadow:0 8px 24px rgba(16,36,58,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{min-height:100vh;display:flex}.sidebar{width:258px;background:var(--navy);color:#eaf0f6;position:fixed;inset:0 auto 0 0;padding:22px 15px;display:flex;flex-direction:column;z-index:10;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:3px 10px 25px;border-bottom:1px solid #ffffff1c}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f1d99b,#b48b42);color:#14283c;display:grid;place-items:center;font-size:23px;font-weight:800}.brand strong{font-size:19px;letter-spacing:1.4px}.brand small{display:block;color:#b7c5d3;font-size:10px;letter-spacing:1.5px;margin-top:3px}.navlabel{font-size:10px;color:#8ea3b8;letter-spacing:1.5px;margin:24px 12px 8px}.nav button{border:0;background:none;color:#c7d2df;width:100%;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#ffffff17;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:16px 10px 0;color:#a9bacb;font-size:11px;line-height:1.7}.main{margin-left:258px;width:calc(100% - 258px);min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.topright{display:flex;align-items:center;gap:13px}.globalsearch{width:min(360px,35vw);position:relative}.globalsearch input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 37px;background:#f8fafc;font-size:12px;outline:none}.globalsearch span{position:absolute;left:13px;top:8px;color:#8795a5}.avatar{height:34px;width:34px;border-radius:50%;background:#e9dfc8;color:#60491e;display:grid;place-items:center;font-weight:700;font-size:12px}.content{max-width:1500px;margin:auto;padding:28px 30px 50px}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--teal);font-weight:800;text-transform:uppercase}.title{font-size:27px;margin:6px 0 7px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}.hero{background:linear-gradient(115deg,#10243a,#214b65);border-radius:17px;color:#fff;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"⚖";position:absolute;right:8%;font-size:150px;color:#ffffff0b;top:-22px}.hero h1{font-size:27px;margin:7px 0}.hero p{color:#c5d2df;font-size:13px;max-width:540px;line-height:1.6}.hero .gold{color:#e7c981}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;z-index:1}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:10px 14px;font-size:12px;font-weight:650;text-decoration:none;display:inline-block}.btn.primary{background:var(--gold);border-color:var(--gold);color:#172638}.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}.btn.ghost{background:transparent;border-color:#ffffff55;color:#fff}.btn.small{padding:7px 10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 24px}.stat,.panel,.tile,.actcard{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #10243a08}.stat{padding:16px 18px}.stat .sicon{font-size:18px}.stat strong{display:block;font-size:23px;margin:9px 0 2px}.stat small{color:var(--muted);font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}.sectionhead h3{font-size:16px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile{padding:17px;cursor:pointer;transition:.18s}.tile:hover,.actcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.tile .symbol{height:38px;width:38px;border-radius:10px;background:#edf3f6;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.tile b{font-size:13px;display:block}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:5px}.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.panel{padding:19px}.panel h3{font-size:15px;margin:0 0 14px}.quickrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.quickrow:first-of-type{border-top:0}.qicon{width:34px;height:34px;border-radius:9px;background:#f0f4f7;display:grid;place-items:center;flex:0 0 auto}.quickrow b{font-size:12px}.quickrow small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.quickrow button,.quickrow a{margin-left:auto}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0;align-items:center}.field{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);font-size:12px;outline:none}.field:focus{border-color:#8aa7bb}.searchfield{min-width:230px;flex:1}.categorygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.actcard{padding:16px;cursor:pointer}.actcard .tag{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);font-weight:800}.actcard h4{font-size:14px;margin:8px 0 5px}.actcard p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.actcard footer{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.reader{display:grid;grid-template-columns:270px 1fr;gap:15px}.toc{max-height:70vh;overflow:auto}.toc button{display:block;width:100%;text-align:left;border:0;border-radius:7px;background:none;padding:9px;font-size:11px;color:#536477}.toc button:hover,.toc button.selected{background:#edf3f6;color:var(--navy);font-weight:700}.lawtext{font-family:Georgia,serif;font-size:15px;line-height:1.85;color:#29394b}.lawtext h2{font-family:Inter,system-ui;font-size:20px}.lawtext p{margin:0 0 12px}.kicker{font-family:Inter,system-ui;color:#7b8997;font-size:10px;text-transform:uppercase;letter-spacing:1.4px}.srcline{font-family:Inter,system-ui;font-size:11px;color:#758494}.lawtools{display:flex;gap:7px;flex-wrap:wrap}.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.notice{background:#fff8e9;border:1px solid #f0dfb8;color:#745c29;border-radius:9px;padding:11px 13px;font-size:11px;line-height:1.5;margin:13px 0}.listitem{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.listitem:last-child{border-bottom:0}.listitem .grow{flex:1;min-width:0}.listitem b{font-size:12px}.listitem small{display:block;color:var(--muted);font-size:10px;margin-top:3px;overflow-wrap:anywhere}.tagpill{background:#edf4f3;color:#24716c;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700}.draftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.draft{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.draft .doc{font-size:25px}.draft h4{font-size:13px;margin:10px 0 4px}.draft p{font-size:10px;color:var(--muted);min-height:30px}.chatbox{height:430px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;padding:5px 0}.bubble{max-width:92%;padding:12px 14px;border-radius:12px;margin:9px 0;font-size:12px;line-height:1.65;white-space:pre-wrap}.bubble.ai{background:#f0f4f7;border-top-left-radius:3px}.bubble.user{background:#e8f1f0;margin-left:auto;border-top-right-radius:3px}.bubble.rich{white-space:normal}.bubble.rich h4{font-size:12px;margin:12px 0 4px;color:var(--navy)}.bubble.rich ul{margin:4px 0 0 18px;padding:0}.bubble.rich li{margin-bottom:3px}.bubble.rich p{margin:4px 0}.linkbtn{border:0;background:none;color:var(--teal);text-decoration:underline;padding:0;font-size:12px;text-align:left}.emergency{background:#fdecea;border:1px solid #f1b8b2;color:#8a1c15;border-radius:9px;padding:10px 12px;font-weight:700;margin-bottom:8px}.flag{background:#fff4e5;border-left:3px solid #d9822b;padding:8px 10px;border-radius:0 8px 8px 0}.chatinput{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}.chatinput input{flex:1;min-width:0}.samplebtns{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 4px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.formgrid label{font-size:11px;color:var(--muted);display:block}.formgrid input,.formgrid select,.formgrid textarea{width:100%;margin-top:6px}.empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}.hitshead{font-size:13px;margin:22px 0 4px}.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:11px;color:#425468}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}.resultcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:10px}.resultcard h4{margin:0 0 4px;font-size:14px}.resultcard .tag{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);font-weight:800}.resultcard p{font-size:12px;color:#526274;margin:6px 0 0;line-height:1.55}.footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.mobilemenu{display:none;border:0;background:none;font-size:22px}.modalback{position:fixed;inset:0;background:#09182788;display:none;align-items:center;justify-content:center;z-index:30;padding:18px}.modalback.show{display:flex}.modal{background:white;border-radius:15px;padding:22px;max-width:540px;width:100%;box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);line-height:1.6}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.tablewrap{overflow-x:auto}.guide{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0}.guide summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:14px;color:var(--navy);list-style-position:inside}.guide[open] summary{border-bottom:1px solid var(--line)}.guidebody{padding:6px 18px 16px;font-family:Inter,system-ui;font-size:13px;line-height:1.65;color:#29394b}.guidebody h4{font-size:12px;margin:14px 0 4px;color:var(--navy)}.guidebody p{margin:0 0 6px}.guidebody ul{margin:4px 0 0 18px;padding:0}.guidebody li{margin-bottom:3px}.modepill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;background:#e8f1f0;color:#1f6b67;border-radius:20px;padding:4px 9px;margin-bottom:8px}.aistatus{font-size:11px;font-weight:700;padding:6px 10px;border-radius:20px;display:inline-block}.aistatus.on{background:#e6f5ef;color:#17704a}.aistatus.off{background:#fff4e5;color:#8a5a12}.thinking{color:var(--muted);font-style:italic}.linkbtn:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}table.map{border-collapse:collapse;width:100%;font-size:12px;background:#fff}table.map th,table.map td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}table.map th{background:#f5f8fa;color:#425468;font-size:11px}
+@media(max-width:1050px){.tiles{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.categorygrid,.draftgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobilemenu{display:block}.topbar{padding:0 15px;height:62px}.content{padding:20px 15px 35px}.globalsearch{width:42vw}.hero{padding:22px;display:block}.hero h1{font-size:22px}.hero-actions{margin-top:16px}.two,.reader{grid-template-columns:1fr}.toc{max-height:230px}.categorygrid,.draftgrid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.title{font-size:23px}.chatbox{height:460px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">⚖</div><div><strong>JURISDEFENCEAI</strong><small>AI LEGAL INFORMATION</small></div></div>
+ <nav class="nav">
+  <div class="navlabel">WORKSPACE</div>
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="acts"><span class="ico">▤</span>Bare Acts Library</button>
+  <button data-page="pdfs"><span class="ico">⬇</span>Free PDFs</button>
+  <button data-page="guides"><span class="ico">§</span>Legal Guides</button>
+  <button data-page="judgments"><span class="ico">⚖</span>Judgments & Research</button>
+  <div class="navlabel">LEGAL RESOURCES</div>
+  <button data-page="drafts"><span class="ico">▧</span>Model Drafts</button>
+  <button data-page="forms"><span class="ico">▣</span>Government Forms</button>
+    <div class="navlabel">MY LIBRARY</div>
+  <button data-page="bookmarks"><span class="ico">☆</span>Bookmarks & Saved</button>
+  <button data-page="notes"><span class="ico">✎</span>My Legal Notes</button>
+  <button data-page="offline"><span class="ico">⇩</span>Offline Library</button>
+  <div class="navlabel">TOOLS</div>
+  <button data-page="calculators"><span class="ico">▦</span>Legal Calculators</button>
+  <button data-page="contact"><span class="ico">☏</span>Contact JurisDefenceAI</button>
+ </nav>
+ <div class="sidebottom">JURISDEFENCEAI · India<br>Independent legal information platform<br><span style="color:#e1c27c">Know the Law. Understand Your Rights.</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" id="mobilemenu" aria-label="Menu">☰</button><span class="crumb" id="crumb">Workspace / Dashboard</span></div><div class="topright"><div class="globalsearch"><span>⌕</span><input id="globalSearch" placeholder="Search Acts and sections… (Enter)"></div><div class="avatar" title="JurisDefenceAI">JD</div></div></header>
+ <div class="content">
+
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+   <div class="hero"><div><div class="eyebrow gold">WELCOME TO JURISDEFENCEAI</div><h1>Your Digital <span class="gold">Legal Companion</span></h1><p>Explore Indian laws, understand legal provisions, access model drafts and get guided legal information — all in one workspace.</p><div class="hero-actions"><button class="btn primary" data-go="acts">Explore Bare Acts →</button><button class="btn ghost" data-go="guides">Open legal guides</button></div></div></div>
+   <div class="stats"><div class="stat"><span class="sicon">📚</span><strong id="statActs">0</strong><small>Sample Acts in library</small></div><div class="stat"><span class="sicon">☆</span><strong id="statSaved">0</strong><small>Your saved references</small></div><div class="stat"><span class="sicon">⇩</span><strong id="statOffline">0</strong><small>Acts saved for offline</small></div><div class="stat"><span class="sicon">文</span><strong>10+</strong><small>Free judgment sources</small></div></div>
+   <div class="sectionhead"><h3>Explore JurisDefenceAI</h3><span>Choose a workspace</span></div>
+   <div class="tiles">
+    <div class="tile" data-go="acts"><div class="symbol">📚</div><b>Bare Acts Library</b><small>Browse Central and State legislation</small></div>
+    <div class="tile" data-go="guides"><div class="symbol">§</div><b>Legal Guides</b><small>Step-by-step checklists for common situations</small></div>
+    <div class="tile" data-go="drafts"><div class="symbol">📄</div><b>Model Drafts</b><small>Access GARVI model documents</small></div>
+    <div class="tile" data-go="forms"><div class="symbol">🗂</div><b>Government Forms</b><small>Find GIC downloadable forms</small></div>
+        <div class="tile" data-go="judgments"><div class="symbol">⚖</div><b>Judgment Research</b><small>Search landmark case law</small></div>
+    <div class="tile" data-go="bookmarks"><div class="symbol">☆</div><b>My Bookmarks</b><small>Quick access to saved provisions</small></div>
+    <div class="tile" data-go="calculators"><div class="symbol">▦</div><b>Legal Tools</b><small>Useful date tools</small></div>
+   </div>
+   <div class="sectionhead"><h3>Quick access</h3><span>Popular legal references</span></div>
+   <div class="two"><div class="panel"><h3>Frequently accessed Acts</h3><div id="quickActs"></div></div><div class="panel"><h3>Official legal resources</h3><div class="quickrow"><div class="qicon">🇮🇳</div><div><b>India Code</b><small>Central and State Acts</small></div><a class="btn small" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">Open ↗</a></div><div class="quickrow"><div class="qicon">📑</div><div><b>GARVI Model Drafts</b><small>Gujarat model documents</small></div><a class="btn small" href="https://garvi.gujarat.gov.in/ModelDraft.aspx" target="_blank" rel="noopener">Open ↗</a></div><div class="quickrow"><div class="qicon">📥</div><div><b>GIC Download Forms</b><small>Government forms portal</small></div><a class="btn small" href="https://gic.gujarat.gov.in/front-page/DownloadFront.aspx" target="_blank" rel="noopener">Open ↗</a></div></div></div>
+  </section>
+
+  <!-- FREE PDFS -->
+  <section class="page" id="page-pdfs"><div class="eyebrow">FREE DOWNLOADS</div><h1 class="title">Free PDFs of Bare Acts</h1><p class="sub">Every Act in the library as an official PDF or text file. Open it on screen or download it for offline use.</p>
+   <div class="toolbar"><input class="field searchfield" id="pdfSearch" placeholder="Search Act name…"></div>
+   <div id="pdfList"></div>
+  </section>
+
+  <!-- ACTS -->
+  <section class="page" id="page-acts"><div class="eyebrow">LEGAL RESEARCH</div><h1 class="title">Bare Acts Library</h1><p class="sub">Browse legislation by category, search Acts and sections, and open a section-wise reading view.</p>
+   <div class="toolbar"><input class="field searchfield" id="actSearch" placeholder="Search Act name, section or keyword…"><select class="field" id="catFilter"></select></div>
+   <div id="actList" class="categorygrid"></div>
+   <div id="sectionHits"></div>
+   <h3 class="hitshead">Old code to new code (Criminal laws)</h3>
+   <div class="panel tablewrap"><table class="map"><thead><tr><th>Former law (repealed for offences/proceedings after 1 July 2024)</th><th>Current law</th></tr></thead><tbody>
+    <tr><td>Indian Penal Code, 1860 (IPC)</td><td>Bharatiya Nyaya Sanhita, 2023 (BNS)</td></tr>
+    <tr><td>Code of Criminal Procedure, 1973 (CrPC)</td><td>Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)</td></tr>
+    <tr><td>Indian Evidence Act, 1872</td><td>Bharatiya Sakshya Adhiniyam, 2023 (BSA)</td></tr>
+   </tbody></table><p style="font-size:11px;color:var(--muted);margin:10px 0 0">Section-level mapping (for example IPC 302 → BNS 103, IPC 420 → BNS 318, CrPC 154 → BNSS 173) must be confirmed against the official mapping before use. Old-code cases still rely on the old law for offences committed before the change.</p></div>
+   <div class="notice">Source policy: connect the official India Code data feed or approved document imports before treating this catalogue as a complete or current legal database. Acts with section-wise text are read from the official Act. Acts marked “Original Act” open the official PDF or text file itself, because their text could not be read reliably.</div>
+  </section>
+
+  <!-- READER -->
+  <section class="page" id="page-reader"><div class="eyebrow">BARE ACT READER</div><h1 class="title" id="readerTitle">Act title</h1><p class="sub" id="readerMeta">Section-wise reading view</p>
+   <div class="lawtools"><button class="btn small" id="saveBtn" onclick="toggleSave()">☆ Save section</button><button class="btn small" onclick="saveNoteFromReader()">✎ Add note</button><button class="btn small" id="offlineBtn" onclick="toggleOffline()">⇩ Save for offline</button><button class="btn small" onclick="window.print()">⎙ Print</button></div>
+   <div class="reader" style="margin-top:14px"><div class="panel toc"><h3>Contents</h3><div id="toc"></div></div>
+    <div class="panel"><div id="sectionBody" class="lawtext"></div>
+     <div class="navrow"><button class="btn small" id="prevSec" onclick="stepSection(-1)">← Previous section</button><button class="btn small" id="nextSec" onclick="stepSection(1)">Next section →</button></div>
+     <div class="notice">Prototype reading content. Always verify the exact current wording, amendments and commencement status against the official publication.</div></div></div>
+  </section>
+
+  <!-- ASSISTANT -->
+  
+  <!-- DRAFTS -->
+  <section class="page" id="page-drafts"><div class="eyebrow">DOCUMENT RESOURCE CENTRE</div><h1 class="title">Model Draft Library</h1><p class="sub">Access model document resources from the Gujarat GARVI portal.</p>
+   <div class="toolbar"><input class="field searchfield" id="draftSearch" placeholder="Search model drafts…"><a class="btn primary" href="https://garvi.gujarat.gov.in/ModelDraft.aspx" target="_blank" rel="noopener">Open official GARVI portal ↗</a></div>
+   <div class="draftgrid" id="draftList"></div>
+   <div class="notice">Draft titles below are illustrative categories. Download availability, language and file format must be confirmed on the official GARVI portal. Check suitability and obtain legal review before using any model.</div>
+  </section>
+
+  <!-- FORMS -->
+  <section class="page" id="page-forms"><div class="eyebrow">OFFICIAL PORTALS</div><h1 class="title">Forms & Official Portals</h1><p class="sub">Free official sources for forms, downloads and legal records. Open the source to get the current version.</p>
+  <div class="categorygrid">
+   <div class="actcard" onclick="window.open('https://gic.gujarat.gov.in/front-page/DownloadFront.aspx','_blank')"><div class="tag">Forms</div><h4>GIC download forms</h4><p>Official Gujarat government forms and downloads catalogue.</p><footer><span>gic.gujarat.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://garvi.gujarat.gov.in/ModelDraft.aspx','_blank')"><div class="tag">Model drafts</div><h4>GARVI model drafts</h4><p>Gujarat model documents. Check language and format on the portal.</p><footer><span>garvi.gujarat.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://efiling.ecourts.gov.in/','_blank')"><div class="tag">Court filing</div><h4>eCourts e-Filing</h4><p>Official e-filing portal for court cases. Follow the court's own instructions.</p><footer><span>efiling.ecourts.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://anyror.gujarat.gov.in/','_blank')"><div class="tag">Land records</div><h4>Gujarat land records (AnyROR)</h4><p>Official Gujarat land-record extracts and village maps.</p><footer><span>anyror.gujarat.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://www.indiacode.nic.in/','_blank')"><div class="tag">Acts</div><h4>India Code</h4><p>Official repository of Central and State Acts.</p><footer><span>indiacode.nic.in</span><span>Open ↗</span></footer></div>
+  </div>
+  <div class="notice">Forms change over time. Always download from the official portal and check the date of the version you use.</div>
+ </section>
+  
+<section class="page" id="page-guides"><div class="eyebrow">PROCEDURE GUIDES</div><h1 class="title">Legal Guides</h1><p class="sub">Step-by-step checklists for common situations. Open a topic to read it. These are general guides, not advice on your own case.</p>
+  <div class="notice"><b>Emergency:</b> if you or someone is in immediate danger, call 112. Women's helpline: 181.</div>
+  <div id="guideList"></div>
+  <div class="notice">Guides cite only sections stored in this app's sample data. Verify every section against the official Act before relying on it. For your own case, consult an advocate.</div>
+ </section>
+  <!-- JUDGMENTS -->
+  <section class="page" id="page-judgments"><div class="eyebrow">CASE LAW RESEARCH</div><h1 class="title">Judgments & Research</h1><p class="sub">Search the landmark judgments list below, then read full judgments from the free sources listed underneath.</p>
+  <div class="panel"><div class="toolbar" style="margin-top:0"><input class="field searchfield" id="judgmentSearch" placeholder="Search party name, year, topic or legal issue…"></div><div class="toolbar" id="topicChips" style="margin-top:0"></div></div>
+  <div id="judgmentResults" style="margin-top:14px"></div>
+  <div class="sectionhead"><h3>Judgment & study library</h3><span>Grouped by subject</span></div>
+  <div id="libraryList"></div>
+  <div class="sectionhead"><h3>Where to find Indian judgments</h3><span>Free official and public sources</span></div>
+  <div class="categorygrid">
+   <div class="actcard" onclick="window.open('https://www.sci.gov.in/judgements-judgement-date/','_blank')"><div class="tag">Supreme Court</div><h4>Supreme Court of India – judgments</h4><p>Official judgments listed by date, with PDF copies.</p><footer><span>sci.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://digiscr.sci.gov.in/filtersearch','_blank')"><div class="tag">Supreme Court</div><h4>SCI Digital search</h4><p>Official search of Supreme Court records and judgments.</p><footer><span>digiscr.sci.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://www.sci.gov.in/landmark-judgment-summaries/','_blank')"><div class="tag">Supreme Court</div><h4>Landmark judgment summaries</h4><p>Official summaries of selected landmark judgments.</p><footer><span>sci.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://judgments.ecourts.gov.in/','_blank')"><div class="tag">District & High Courts</div><h4>eCourts judgments portal</h4><p>Judgments from district and High Courts across India.</p><footer><span>judgments.ecourts.gov.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://indiankanoon.org/','_blank')"><div class="tag">Free search</div><h4>Indian Kanoon</h4><p>Free full-text search of Supreme Court, High Court and tribunal judgments.</p><footer><span>indiankanoon.org</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://www.liiofindia.org/','_blank')"><div class="tag">Free database</div><h4>Legal Information Institute of India</h4><p>Free public database of Indian judgments and statutes.</p><footer><span>liiofindia.org</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://gujarathighcourt.nic.in/','_blank')"><div class="tag">High Court</div><h4>Gujarat High Court</h4><p>Official website with judgments and orders of the Gujarat High Court.</p><footer><span>gujarathighcourt.nic.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://delhihighcourt.nic.in/','_blank')"><div class="tag">High Court</div><h4>Delhi High Court</h4><p>Official website with judgments and orders of the Delhi High Court.</p><footer><span>delhihighcourt.nic.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://bombayhighcourt.nic.in/','_blank')"><div class="tag">High Court</div><h4>Bombay High Court</h4><p>Official website with judgments and orders of the Bombay High Court.</p><footer><span>bombayhighcourt.nic.in</span><span>Open ↗</span></footer></div>
+   <div class="actcard" onclick="window.open('https://ncdrc.nic.in/','_blank')"><div class="tag">Tribunal</div><h4>NCDRC (consumer cases)</h4><p>National Consumer Disputes Redressal Commission orders and judgments.</p><footer><span>ncdrc.nic.in</span><span>Open ↗</span></footer></div>
+  </div>
+  <div class="notice">Judgments on court websites are often PDFs. Check the case number, date and bench, and confirm the citation before relying on any judgment. Court addresses can change; if a link fails, search the court's name.</div>
+ </section>
+  <!-- BOOKMARKS -->
+  <section class="page" id="page-bookmarks"><div class="eyebrow">MY LIBRARY</div><h1 class="title">Bookmarks & Saved Sections</h1><p class="sub">Your saved legal references are stored in this browser on this device.</p><div class="panel" id="bookmarkList"></div></section>
+
+  <!-- NOTES -->
+  <section class="page" id="page-notes"><div class="eyebrow">PERSONAL WORKSPACE</div><h1 class="title">My Legal Notes</h1><p class="sub">Create private research notes in this browser.</p>
+   <div class="panel"><input class="field" id="noteTitle" style="width:100%;margin-bottom:9px" placeholder="Note title"><textarea class="field" id="noteText" rows="5" style="width:100%" placeholder="Write your legal research note…"></textarea>
+    <div class="toolbar"><button class="btn dark" id="addNoteBtn">Save note</button><button class="btn" id="exportNotesBtn">Export notes (.txt)</button></div>
+    <div id="notesList" style="margin-top:15px"></div></div></section>
+
+  <!-- OFFLINE -->
+  <section class="page" id="page-offline"><div class="eyebrow">QUICK ACCESS</div><h1 class="title">Offline Library</h1><p class="sub">Acts you have marked for offline access on this device.</p>
+   <div class="panel"><h3>Saved for offline</h3><div id="offlineList"></div>
+    <div class="notice">In this prototype the Act data ships with the app, so these items open without a connection. A production offline library should use a service worker or IndexedDB with verified Act packages and visible version dates.</div>
+    <button class="btn dark" data-go="acts">Browse Bare Acts</button></div></section>
+
+  <!-- CALCULATORS -->
+  <section class="page" id="page-calculators"><div class="eyebrow">PRACTICAL LEGAL TOOLS</div><h1 class="title">Legal Calculators</h1><p class="sub">Basic planning tools. Outputs are calendar estimates and must be checked against the applicable law and rules.</p>
+   <div class="two"><div class="panel"><h3>Date interval calculator</h3>
+     <div class="formgrid"><label>Start date<input class="field" type="date" id="dateA"></label><label>End date<input class="field" type="date" id="dateB"></label></div>
+     <label style="font-size:12px;display:flex;gap:7px;align-items:center;margin-top:10px"><input type="checkbox" id="inclusive"> Count both start and end dates</label>
+     <button class="btn dark" style="margin-top:12px" id="calcDaysBtn">Calculate days</button><p id="dateResult" style="font-size:13px"></p></div>
+    <div class="panel"><h3>Add days to a date</h3>
+     <div class="formgrid"><label>From date<input class="field" type="date" id="addFrom"></label><label>Number of days<input class="field" type="number" id="addDays" min="0" value="30"></label></div>
+     <button class="btn dark" style="margin-top:12px" id="addDaysBtn">Calculate date</button><p id="addResult" style="font-size:13px"></p>
+     <p style="font-size:11px;color:var(--muted);line-height:1.6">Statutory limitation and notice periods depend on the cause of action, the Act, exclusions, service rules, holidays and court requirements. A statute-specific limitation calculator is planned for a later release.</p></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact"><div class="eyebrow">CONNECT WITH US</div><h1 class="title">Contact JurisDefenceAI</h1><p class="sub">For professional consultation and enquiries, contact the advocate's office through the official website.</p>
+   <div class="panel"><h2 style="margin:0 0 5px">JURISDEFENCEAI</h2><p style="color:var(--muted);font-size:12px">Legal consultation and assistance</p>
+    <div class="quickrow"><div class="qicon">🌐</div><div class="grow"><b>Advocate Manishkumar B. Prajapati</b><small>Contact, enquiry form and consultation details</small></div><a class="btn primary" href="../index.html#contact" target="_parent">Open contact page ↗</a></div>
+    <p style="font-size:11px;color:var(--muted)">This app does not provide consultation. Contact the advocate's office through the website for a consultation.</p></div></section>
+
+  <div class="footer"><span>© 2026 JURISDEFENCEAI · Your Digital Legal Companion</span><span>Verify legal materials against official sources</span></div>
+ </div>
+</main>
+</div>
+<div class="modalback" id="modal" role="dialog" aria-modal="true"><div class="modal"><h3 id="modalTitle">Information</h3><p id="modalText"></p><div class="modalactions"><button class="btn" id="modalClose">Close</button></div></div></div>
+
+<script src="official-text.js"></script>
+<script src="acts-index.js"></script>
+<script>
+
+const acts=(window.JD_ACT_INDEX||[]).map(a=>({...a,pdf:a.pdf?"../"+a.pdf:null}));
+const sectionSamples={
+"Section 138 – Dishonour of cheque for insufficiency, etc.":"Where any cheque drawn by a person on an account maintained by that person with a banker for payment of any amount of money to another person from out of that account for the discharge, in whole or in part, of any debt or other liability, is returned by the bank unpaid, subject to the conditions and timelines prescribed by the Act, the drawer may be deemed to have committed an offence.\n\nThis is a short illustrative summary, not the complete statutory text. Check the current official Act for all ingredients, provisos, timelines, explanations and amendments.",
+"Section 139 – Presumption in favour of holder":"It shall be presumed, unless the contrary is proved, that the holder of a cheque received the cheque of the nature referred to in section 138 for the discharge, in whole or in part, of any debt or other liability.\n\nThis is a simplified description for navigation only. Verify the full provision and applicable judicial interpretation.",
+"default":"This prototype provides the section heading and navigation structure. The complete official provision has not yet been imported. Please open the linked official source and verify the current text, amendments and commencement status before relying on it."
+};
+const landmarks=[{"title": "Kesavananda Bharati v. State of Kerala", "topic": "Constitutional Law", "search": "constitutional law kesavananda bharati v. state of kerala 1973 basic structure doctrine and limits on parliament’s amending power."}, {"title": "Maneka Gandhi v. Union of India", "topic": "Constitutional Law", "search": "constitutional law maneka gandhi v. union of india 1978 fair, just and reasonable procedure under article 21; interrelationship of fundamental rights."}, {"title": "Justice K.S. Puttaswamy (Retd.) v. Union of India", "topic": "Constitutional Law", "search": "constitutional law justice k.s. puttaswamy (retd.) v. union of india 2017 right to privacy recognised as a fundamental right under part iii of the constitution."}, {"title": "Lalita Kumari v. Government of Uttar Pradesh", "topic": "Criminal Law & Procedure", "search": "criminal law & procedure lalita kumari v. government of uttar pradesh 2013 registration of fir where information discloses a cognisable offence."}, {"title": "Arnesh Kumar v. State of Bihar", "topic": "Criminal Law & Procedure", "search": "criminal law & procedure arnesh kumar v. state of bihar 2014 safeguards against automatic arrest and application of statutory arrest requirements."}, {"title": "D.K. Basu v. State of West Bengal", "topic": "Criminal Law & Procedure", "search": "criminal law & procedure d.k. basu v. state of west bengal 1997 constitutional safeguards and procedural requirements relating to arrest and custody."}, {"title": "V. Senthil Balaji v. The Deputy Director", "topic": "Criminal Law & Procedure", "search": "criminal law & procedure v. senthil balaji v. the deputy director 2024 bail principles in prosecutions involving statutes with stringent bail conditions."}, {"title": "Shajan Skaria v. State of Kerala", "topic": "Criminal Law & Procedure", "search": "criminal law & procedure shajan skaria v. state of kerala 2024 scope of the bar on anticipatory bail under the sc/st (prevention of atrocities) act."}, {"title": "Shayara Bano v. Union of India", "topic": "Family & Personal Laws", "search": "family & personal laws shayara bano v. union of india 2017 constitutional challenge concerning instant triple talaq."}, {"title": "Vineeta Sharma v. Rakesh Sharma", "topic": "Family & Personal Laws", "search": "family & personal laws vineeta sharma v. rakesh sharma 2020 daughters’ coparcenary rights under the hindu succession (amendment) act, 2005."}, {"title": "Vidya Devi v. State of Himachal Pradesh", "topic": "Civil, Property & Contract", "search": "civil, property & contract vidya devi v. state of himachal pradesh 2020 constitutional protection of property rights and limits on deprivation without authority of law."}, {"title": "A.B.C. Laminart Pvt. Ltd. v. A.P. Agencies", "topic": "Civil, Property & Contract", "search": "civil, property & contract a.b.c. laminart pvt. ltd. v. a.p. agencies 1989 jurisdiction clauses and principles governing territorial jurisdiction in contract disputes."}, {"title": "Vishaka v. State of Rajasthan", "topic": "Human Rights & Employment", "search": "human rights & employment vishaka v. state of rajasthan 1997 workplace sexual-harassment safeguards and guidelines pending legislation."}, {"title": "Olga Tellis v. Bombay Municipal Corporation", "topic": "Human Rights & Employment", "search": "human rights & employment olga tellis v. bombay municipal corporation 1985 right to livelihood as an aspect of the right to life under article 21."}, {"title": "M.C. Mehta v. Union of India", "topic": "Environment", "search": "environment m.c. mehta v. union of india 1986 onwards landmark environmental decisions on industrial hazards, pollution control and public safety."}, {"title": "Rangappa v. Sri Mohan", "topic": "Consumer, Banking & Commercial", "search": "consumer, banking & commercial rangappa v. sri mohan 2010 presumption under section 139 of the negotiable instruments act and rebuttal standard."}, {"title": "M/s. Kusum Ingots & Alloys Ltd. v. Union of India", "topic": "Consumer, Banking & Commercial", "search": "consumer, banking & commercial m/s. kusum ingots & alloys ltd. v. union of india 2004 territorial jurisdiction in writ proceedings and cause of action."}];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={
+  get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const getSaved=()=>store.get('jda_saved',[]),setSaved=v=>{store.set('jda_saved',v);updateStats()};
+const getNotes=()=>store.get('jda_notes',[]),setNotes=v=>store.set('jda_notes',v);
+const getOffline=()=>store.get('jda_offline',[]),setOffline=v=>{store.set('jda_offline',v);updateStats()};
+function updateStats(){$('statSaved').textContent=getSaved().length;$('statOffline').textContent=getOffline().length}
+function showModal(title,msg){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modal').classList.add('show');$('modalClose').focus()}
+function closeModal(){$('modal').classList.remove('show')}
+$('modalClose').onclick=closeModal;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+/* ---------- navigation ---------- */
+const crumbs={dashboard:'Dashboard',acts:'Bare Acts Library',pdfs:'Free PDFs',reader:'Bare Act Reader',guides:'Legal Guides',drafts:'Model Drafts',forms:'Government Forms',judgments:'Judgments & Research',bookmarks:'Bookmarks & Saved',notes:'My Legal Notes',offline:'Offline Library',calculators:'Legal Calculators',contact:'Contact JurisDefenceAI'};
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  $('crumb').textContent='Workspace / '+(crumbs[name]||name);
+  $('sidebar').classList.remove('open');
+  window.scrollTo(0,0);
+  const r={dashboard:renderQuick,acts:renderActs,pdfs:renderPdfs,bookmarks:renderBookmarks,notes:renderNotes,offline:renderOffline,judgments:renderJudgments,drafts:renderDrafts,guides:renderGuides}[name];
+  if(r)r();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');if(go){showPage(go.dataset.go);return}
+  const open=e.target.closest('[data-open]');if(open){openAct(+open.dataset.open,open.dataset.sec!==undefined?+open.dataset.sec:0);return}
+  const ref=e.target.closest('[data-ref]');if(ref){const[a,s]=ref.dataset.ref.split(':').map(Number);openAct(a,s);return}
+  const tocBtn=e.target.closest('#toc [data-sec]');if(tocBtn){selectSection(+tocBtn.dataset.sec);return}
+  const rm=e.target.closest('[data-rm]');if(rm){const s=getSaved();s.splice(+rm.dataset.rm,1);setSaved(s);renderBookmarks();return}
+  const del=e.target.closest('[data-del]');if(del){const n=getNotes();n.splice(+del.dataset.del,1);setNotes(n);renderNotes();return}
+  const off=e.target.closest('[data-offrm]');if(off){const n=getOffline();n.splice(+off.dataset.offrm,1);setOffline(n);renderOffline();return}
+  const chip=e.target.closest('[data-topic]');if(chip){activeTopic=chip.dataset.topic;renderJudgments();return}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();if(window.parent!==window&&!$('modal').classList.contains('show'))window.parent.postMessage('jurisdefenceai:close','*')}
+  if(e.key==='Enter'&&(e.target.classList.contains('actcard'))){openAct(+e.target.dataset.open,0)}
+});
+$('mobilemenu').onclick=()=>$('sidebar').classList.toggle('open');
+$('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){$('actSearch').value=e.target.value;$('catFilter').value='All';showPage('acts')}});
+
+/* ---------- Bare Acts ---------- */
+function fillCategories(){
+  const sel=$('catFilter');if(!sel||sel.dataset.filled)return;
+  const cats=[...new Set(acts.map(a=>a.cat))].sort();
+  sel.innerHTML='<option value="All">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  sel.dataset.filled='1';
+}
+function renderActs(){
+  fillCategories();
+  const q=($('actSearch').value||'').trim().toLowerCase(),cat=$('catFilter').value;
+  const list=acts.map((a,i)=>({a,i})).filter(({a})=>(cat==='All'||a.cat===cat)&&(a.name+' '+a.cat+' '+a.desc+' '+a.sections.join(' ')).toLowerCase().includes(q));
+  $('actList').innerHTML=list.map(({a,i})=>`<div class="actcard" tabindex="0" data-open="${i}"><div class="tag">${esc(a.cat)}</div><h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><footer><span>Year ${esc(a.year)} · ${a.sections.length?a.sections.length+' sections':'Original Act'}</span><span>${a.sections.length?'Read →':'Open →'}</span></footer></div>`).join('')||'<div class="empty">No matching Acts found.</div>';
+  const hits=[];
+  if(q)acts.forEach((a,i)=>{if(cat!=='All'&&a.cat!==cat)return;a.sections.forEach((s,j)=>{if(s.toLowerCase().includes(q))hits.push({a,i,j,s})})});
+  $('sectionHits').innerHTML=!q?'':(hits.length?`<h3 class="hitshead">Section matches (${hits.length})</h3><div class="panel">`+hits.map(h=>`<div class="listitem"><div class="qicon">§</div><div class="grow"><b>${esc(h.s)}</b><small>${esc(h.a.name)}</small></div><button class="btn small" data-open="${h.i}" data-sec="${h.j}">Open</button></div>`).join('')+'</div>':'<div class="empty">No section matches.</div>');
+}
+$('actSearch').addEventListener('input',renderActs);
+$('catFilter').addEventListener('change',renderActs);
+
+/* ---------- Free PDFs ---------- */
+function renderPdfs(){
+  const q=($('pdfSearch').value||'').trim().toLowerCase();
+  const list=acts.filter(a=>a.pdf&&(a.name+' '+a.cat).toLowerCase().includes(q));
+  const cats=[...new Set(list.map(a=>a.cat))].sort();
+  $('pdfList').innerHTML=cats.map(c=>`<h3 class="hitshead">${esc(c)}</h3><div class="categorygrid">`+
+    list.filter(a=>a.cat===c).map(a=>{
+      const isText=/\.txt$/i.test(a.pdf);
+      return `<div class="actcard"><div class="tag">${isText?'Text file':'PDF'}</div><h4>${esc(a.name)}</h4><p>Year ${esc(a.year)}</p><footer><a class="btn small" href="${esc(a.pdf)}" target="_blank" rel="noopener">Open ↗</a><a class="btn small dark" href="${esc(a.pdf)}" download>Download ⬇</a></footer></div>`;
+    }).join('')+'</div>').join('')||'<div class="empty">No matching files.</div>';
+}
+$('pdfSearch').addEventListener('input',renderPdfs);
+/* ---------- Reader ---------- */
+let currentAct=null,currentIdx=0,currentSec=0;
+function loadActData(slug,done){
+  if(window.__actLoading&&window.__actLoading[slug])return;
+  window.__actLoading=window.__actLoading||{};window.__actLoading[slug]=true;
+  const el=document.createElement('script');el.src='acts/'+slug+'.js';
+  el.onload=()=>{window.__actLoading[slug]=false;done(true)};
+  el.onerror=()=>{window.__actLoading[slug]=false;done(false)};
+  document.head.appendChild(el);
+}
+function openAct(i,sec){
+  const a=acts[i];
+  if(!a.sections.length){
+    currentIdx=i;currentAct=a;currentSec=0;
+    $('readerTitle').textContent=a.name;
+    $('readerMeta').textContent=a.cat+' · '+a.year+' · Original Act';
+    $('toc').innerHTML='<p class="srcline">Section-wise text is not shown for this Act. The official document is shown instead.</p>';
+    const isText=/\.txt$/i.test(a.pdf||'');
+    $('sectionBody').innerHTML=`<span class="modepill">Original Act</span><div class="kicker">${esc(a.cat)}</div><h2>${esc(a.name)}</h2>`+
+      (a.pdf?`<p><a class="btn small dark" href="${esc(a.pdf)}" target="_blank" rel="noopener">Open original ${isText?'text':'PDF'} ↗</a></p><iframe src="${esc(a.pdf)}" title="${esc(a.name)}" style="width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>`:'<p>No file is attached for this Act yet.</p>');
+    $('prevSec').disabled=true;$('nextSec').disabled=true;
+    $('saveBtn').disabled=true;$('offlineBtn').disabled=true;
+    showPage('reader');
+    return;
+  }
+  if(a.slug&&!((window.JD_OFFICIAL||{})[a.name])){
+    $('readerTitle').textContent=a.name;$('readerMeta').textContent='Loading official text…';
+    showPage('reader');
+    loadActData(a.slug,ok=>{
+      if(!ok){showModal('Text not available','The official text file for this Act could not be loaded.');return}
+      openAct(i,sec);
+    });
+    return;
+  }
+  currentIdx=i;currentAct=acts[i];
+  $('readerTitle').textContent=currentAct.name;
+  $('readerMeta').textContent=currentAct.cat+' · '+currentAct.year+(((window.JD_OFFICIAL||{})[currentAct.name])?' · Section-wise official text':' · Official text');
+  $('toc').innerHTML=currentAct.sections.map((s,k)=>`<button data-sec="${k}">${esc(s)}</button>`).join('');
+  selectSection(sec||0);
+  showPage('reader');
+}
+function selectSection(j){
+  currentSec=j;
+  const name=currentAct.sections[j];
+  document.querySelectorAll('#toc button').forEach((b,k)=>b.classList.toggle('selected',k===j));
+  const key=name.split(' – ')[0];
+  const official=((window.JD_OFFICIAL||{})[currentAct.name]||{})[key];
+  const content=official||sectionSamples[name]||sectionSamples.default;
+  const badge=official
+    ?'<span class="modepill">Official text · India Code</span>'
+    :'<span class="modepill" style="background:#fff4e5;color:#8a5a12">Sample text – official text not loaded</span>';
+  const source=official
+    ?'<p class="srcline">Source: official Act text (India Code / official publication). Verify against the current official publication.</p>'
+    :'<p class="srcline">This is not the official Act text. Official source: <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">India Code (indiacode.nic.in) ↗</a></p>';
+  $('sectionBody').innerHTML=`${badge}<div class="kicker">${esc(currentAct.name)}</div><h2>${esc(name)}</h2>`+content.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join('')+source;
+  $('prevSec').disabled=j===0;
+  $('nextSec').disabled=j===currentAct.sections.length-1;
+  $('saveBtn').disabled=false;$('offlineBtn').disabled=false;
+  $('saveBtn').textContent=isSaved()?'★ Saved':'☆ Save section';
+  $('offlineBtn').textContent=getOffline().some(x=>x.act===currentAct.name)?'✓ Saved for offline':'⇩ Save for offline';
+}
+function stepSection(d){if(!currentAct)return;const n=currentSec+d;if(n>=0&&n<currentAct.sections.length)selectSection(n)}
+function isSaved(){return !!currentAct&&getSaved().some(x=>x.act===currentAct.name&&x.section===currentAct.sections[currentSec])}
+function toggleSave(){
+  if(!currentAct)return;
+  const s=getSaved(),sec=currentAct.sections[currentSec];
+  const k=s.findIndex(x=>x.act===currentAct.name&&x.section===sec);
+  if(k>=0)s.splice(k,1);else s.push({act:currentAct.name,section:sec,cat:currentAct.cat});
+  setSaved(s);selectSection(currentSec);
+}
+function toggleOffline(){
+  if(!currentAct)return;
+  const o=getOffline(),k=o.findIndex(x=>x.act===currentAct.name);
+  if(k>=0)o.splice(k,1);else o.push({act:currentAct.name,savedAt:new Date().toLocaleDateString('en-IN')});
+  setOffline(o);selectSection(currentSec);
+}
+function saveNoteFromReader(){if(!currentAct)return;showPage('notes');$('noteTitle').value=currentAct.name+' – '+currentAct.sections[currentSec];$('noteText').value='Research note: '}
+
+/* ---------- Bookmarks, offline, notes ---------- */
+function renderBookmarks(){
+  const s=getSaved();
+  $('bookmarkList').innerHTML=s.length?s.map((x,i)=>{const ai=acts.findIndex(a=>a.name===x.act);const si=ai>=0?acts[ai].sections.indexOf(x.section):0;return `<div class="listitem"><div class="qicon">☆</div><div class="grow"><b>${esc(x.section)}</b><small>${esc(x.act)}</small></div>${ai>=0?`<button class="btn small" data-open="${ai}" data-sec="${si}">Open</button>`:''}<button class="btn small" data-rm="${i}">Remove</button></div>`}).join(''):'<div class="empty">No saved sections yet. Open a Bare Act and use “Save section”.</div>';
+}
+function renderOffline(){
+  const o=getOffline();
+  $('offlineList').innerHTML=o.length?o.map((x,i)=>{const ai=acts.findIndex(a=>a.name===x.act);return `<div class="listitem"><div class="qicon">⇩</div><div class="grow"><b>${esc(x.act)}</b><small>Saved ${esc(x.savedAt)} · Prototype sample – not verified</small></div>${ai>=0?`<button class="btn small" data-open="${ai}" data-sec="0">Open</button>`:''}<button class="btn small" data-offrm="${i}">Remove</button></div>`}).join(''):'<div class="empty">Nothing saved offline yet. Open an Act and choose “Save for offline”.</div>';
+}
+function renderNotes(){
+  const n=getNotes();
+  $('notesList').innerHTML=n.length?n.map((x,i)=>`<div class="listitem"><div class="grow"><b>${esc(x.title)}</b><small>${esc(x.date)} · ${esc(x.body)}</small></div><button class="btn small" data-del="${i}">Delete</button></div>`).join(''):'<div class="empty">No notes saved yet.</div>';
+}
+$('addNoteBtn').onclick=()=>{
+  const title=$('noteTitle').value.trim(),body=$('noteText').value.trim();
+  if(!title||!body){showModal('Missing details','Enter a title and a note before saving.');return}
+  const n=getNotes();n.unshift({title,body,date:new Date().toLocaleDateString('en-IN')});setNotes(n);
+  $('noteTitle').value='';$('noteText').value='';renderNotes();
+};
+$('exportNotesBtn').onclick=()=>{
+  const n=getNotes();
+  if(!n.length){showModal('No notes','There are no notes to export yet.');return}
+  const text=n.map(x=>`${x.title}\n${x.date}\n\n${x.body}\n\n----------`).join('\n\n');
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  const a=document.createElement('a');a.href=url;a.download='jurisdefenceai-notes.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+/* ---------- Drafts ---------- */
+const drafts=[['Will / વીલ','Model will document'],['Sale Deed','Property sale and transfer'],['Lease Deed','Lease and rental arrangement'],['Gift Deed','Gift transfer document'],['Memorandum of Title Deeds','Property title documentation'],['Other model documents','Browse the official GARVI catalogue']];
+function renderDrafts(){
+  const q=($('draftSearch').value||'').toLowerCase();
+  const list=drafts.filter(d=>d.join(' ').toLowerCase().includes(q));
+  $('draftList').innerHTML=list.map(d=>`<div class="draft"><div class="doc">📄</div><h4>${esc(d[0])}</h4><p>${esc(d[1])}</p><a class="btn small" href="https://garvi.gujarat.gov.in/ModelDraft.aspx" target="_blank" rel="noopener">Find on GARVI ↗</a></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No drafts match your search.</div>';
+}
+$('draftSearch').addEventListener('input',renderDrafts);
+
+/* ---------- Legal guides (offline, free) ---------- */
+const guides=[
+ {emergency:false,issue:"Dishonour of a cheque – possible offence under Section 138 of the Negotiable Instruments Act",
+  law:[["Negotiable Instruments Act, 1881","Section 138"],["Negotiable Instruments Act, 1881","Section 139"]],
+  position:"Section 138 applies only where its conditions are met – for example, the cheque was presented within its validity and returned unpaid, and the statutory notice was served in time. Whether these conditions are met depends on the documents and facts.",
+  todo:["Collect the cheque, the bank's return memo and the date you received it.","Check whether a demand notice was sent, when, and how.","Keep proof of the underlying debt or liability.","Note every deadline from the return memo and any notice."],
+  avoid:["Do not ignore a legal notice or summons.","Do not assume a missed deadline is harmless – time limits can bar a complaint."],
+  docs:["The cheque (copy or original)","Bank return memo","Demand notice and proof of dispatch or delivery","Agreement or record of the debt","Account statement, if relevant"],
+  deadline:"Section 138 has short statutory timelines (notice after the bank's return memo, a payment window after notice, then a complaint within a limited period). Count them from the actual dates and verify with an advocate immediately.",
+  uncertainty:"This prototype does not contain the full Act, the provisos or case law. Timelines must be confirmed against the official text.",
+  next:"Take the cheque, the return memo and any notice to an advocate as soon as possible."},
+ {emergency:true,issue:"Arrest or police custody",
+  law:[["Bharatiya Nagarik Suraksha Sanhita, 2023","Section 35"]],
+  position:"Police powers to arrest depend on the offence and on statutory conditions. Supreme Court guidance on arrest safeguards is relevant – see the landmark cases in Judgments & Research (for example Arnesh Kumar and D.K. Basu).",
+  todo:["Ask for the grounds of arrest and the arresting officer's name and station.","Ask that a family member or advocate be informed.","Note the time, place and what was said or done."],
+  avoid:["Do not sign blank papers or statements without advice.","Do not resist physically."],
+  docs:["Any arrest memo or notice given to you","Identity documents","Contact details of an advocate"],
+  deadline:null,uncertainty:"The applicable provisions for your exact situation are not fully covered by this prototype.",
+  next:"Contact an advocate immediately. If you cannot afford one, ask about legal aid services."},
+ {emergency:true,issue:"Possible domestic violence, threat or harassment",
+  law:[],
+  position:"Protection and remedies may be available, but the law that applies to your situation is not in this prototype's sample data, so no section is cited here.",
+  todo:["Move to a safe place if you can.","Keep records: messages, call logs, photos of injuries, medical reports.","Note dates, times and any witnesses."],
+  avoid:["Do not confront the person alone if you feel unsafe."],
+  docs:["Messages, call logs and photos","Medical records","Copy of any complaint already made"],
+  deadline:null,uncertainty:"No verified legal source for this topic is loaded in the prototype.",
+  next:"Speak to an advocate or a women's helpline today."},
+ {emergency:false,issue:"Legal notice or summons received",
+  law:[],
+  position:"The reply time and consequences depend on the notice, the law it relies on and the facts. Check who sent it and exactly what it asks you to do.",
+  todo:["Read the whole notice and note every date and demand.","Gather the documents it refers to.","If an advocate advises, reply in writing within the time stated."],
+  avoid:["Do not ignore it.","Do not make written admissions before getting advice."],
+  docs:["The notice and its envelope or dispatch proof","Agreement or records referred to in the notice","Earlier correspondence with the sender"],
+  deadline:"Any date stated in the notice or summons may be a deadline. Verify it immediately.",
+  uncertainty:"The prototype does not know which law the notice relies on.",
+  next:"Take the notice to an advocate before replying."},
+ {emergency:false,issue:"Consumer complaint",
+  law:[["Consumer Protection Act, 2019","Section 35"],["Consumer Protection Act, 2019","Section 39"]],
+  position:"A consumer complaint is made under the Consumer Protection Act, 2019. The forum, limitation and reliefs depend on the facts, the amount and the nature of the complaint.",
+  todo:["Gather the bill or receipt, warranty and all messages with the seller.","Write down the defect or deficiency and the date you raised it.","Keep a record of the refund demand and the reply."],
+  avoid:["Do not rely only on verbal assurances – get written replies where possible."],
+  docs:["Invoice or receipt","Warranty or service documents","Complaints and replies"],
+  deadline:"Limitation periods for consumer complaints should be verified for your facts.",
+  uncertainty:"Forum selection and the amount of relief depend on details not in this prototype.",
+  next:"Consult an advocate or consumer helpline with the bill and correspondence."},
+ {emergency:false,issue:"Matrimonial relief (Hindu Marriage Act, 1955)",
+  law:[["Hindu Marriage Act, 1955","Section 9"],["Hindu Marriage Act, 1955","Section 13"]],
+  position:"The Hindu Marriage Act applies only where its personal-law conditions apply. Relief such as restitution of conjugal rights or divorce depends on the grounds and evidence.",
+  todo:["Note the marriage details and dates of key events.","Keep evidence of the marriage and any communications."],
+  avoid:["Do not make statements or sign papers without advice."],
+  docs:["Marriage certificate or proof of marriage","Evidence of the grounds you rely on"],
+  deadline:null,uncertainty:"Whether this Act applies to your marriage must be checked.",
+  next:"Consult a family-law advocate with the complete facts."},
+ {emergency:false,issue:"Property transfer, lease or registration",
+  law:[["Transfer of Property Act, 1882","Section 54"],["Transfer of Property Act, 1882","Section 105"],["Registration Act, 1908","Section 17"],["Registration Act, 1908","Section 49"]],
+  position:"Whether a transfer is valid and enforceable can depend on the form of the document and on registration. Check the document's type and registration status.",
+  todo:["Collect the original document and any registration receipt.","Check the registration status and the sub-registrar office."],
+  avoid:["Do not pay or hand over possession without verifying title."],
+  docs:["Title documents","Registered copy of the deed, if any","Encumbrance or search reports"],
+  deadline:null,uncertainty:"Title and registration checks depend on records not in this prototype.",
+  next:"Have an advocate examine the title and documents before any payment."},
+ {emergency:false,issue:"Contract or agreement dispute",
+  law:[["Indian Contract Act, 1872","Section 10"],["Indian Contract Act, 1872","Section 23"]],
+  position:"A valid contract generally needs lawful consideration, competent parties and a lawful object. Whether a breach gives rise to a claim depends on the terms and facts.",
+  todo:["Collect the signed agreement and all related messages.","Write down the breach, the date and the loss."],
+  avoid:["Do not sign further documents without advice."],
+  docs:["Signed agreement","Payment records","Correspondence"],
+  deadline:null,uncertainty:"The outcome depends on the agreement's terms, which are not in this prototype.",
+  next:"Share the agreement with an advocate for review."}
+];
+function findSection(actName,label){
+  const ai=acts.findIndex(a=>a.name===actName);if(ai<0)return null;
+  const si=acts[ai].sections.findIndex(s=>s.split(' – ')[0]===label);
+  return si<0?null:{ai,si,label:acts[ai].sections[si]};
+}
+const ulist=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>None listed.</p>';
+function renderGuides(){
+  $('guideList').innerHTML=guides.map((g,i)=>{
+    const refs=g.law.map(([an,l])=>findSection(an,l)).filter(Boolean);
+    const law=refs.length?'<ul>'+refs.map(x=>`<li><button class="linkbtn" data-ref="${x.ai}:${x.si}">${esc(x.label)} – ${esc(acts[x.ai].name)}</button></li>`).join('')+'</ul>':'<p>No section in this app\'s sample data applies. Check the Act with an advocate.</p>';
+    return `<details class="guide"${i===0?' open':''}><summary>${esc(g.issue)}</summary><div class="guidebody">
+      ${g.emergency?'<div class="emergency">Emergency first: if you or someone is in immediate danger, call 112. Women\'s helpline: 181.</div>':''}
+      <h4>Applicable law</h4>${law}
+      <h4>Legal position</h4><p>${esc(g.position)}</p>
+      <h4>What to do</h4>${ulist(g.todo)}
+      <h4>What not to do</h4>${ulist(g.avoid)}
+      <h4>Documents needed</h4>${ulist(g.docs)}
+      ${g.deadline?`<h4>Deadline flag</h4><div class="flag">${esc(g.deadline)}<br><b>Verify with an advocate immediately.</b></div>`:''}
+      <h4>Uncertainty</h4><p>${esc(g.uncertainty)}</p>
+      <h4>Next step</h4><p>${esc(g.next)}</p>
+      <div class="notice" style="margin:8px 0 0"><b>General information only – not reviewed by an advocate.</b> Outcomes are not guaranteed.</div>
+    </div></details>`;}).join('');
+}
+
+/* ---------- Judgment & study library ---------- */
+const libraryDocs=[
+ {title:"Pranay Sethi – National Insurance Co. Ltd. v. Pranay Sethi & Ors.",cat:"Motor accident claims",type:"Supreme Court judgment",detail:"Motor Vehicles Act, 1988, Section 168 – compensation by the Claims Tribunal.",file:"library/sc-national-insurance-v-pranay-sethi-mv-act-s168.pdf",status:"published"},
+ {title:"Chandrasekar & Anr. and Balasubramanian v. State of Tamil Nadu",cat:"Criminal law",type:"Supreme Court judgment",detail:"Section 302 IPC (murder). Judgment date 22 May 2017 (as shown in the file). Offences after 1 July 2024 fall under BNS.",file:"library/sc-chandrasekar-and-balasubramanian-s302-ipc.pdf",status:"published"},
+ {title:"P. Sreekumar v. State of Kerala",cat:"Criminal procedure",type:"Supreme Court judgment",detail:"Whether a second FIR is permissible when filed by a different person giving a different version. Judgment date 19.03.2018.",file:"library/sc-p-sreekumar-v-state-of-kerala-second-fir.pdf",status:"published"},
+ {title:"Compilation of judgments on Arrest and Bail – Part I",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Many judgments on arrest and bail. Prepared with Legal Eagle software, which is licensed to the Academy.",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Compilation of judgments on Arrest and Bail – Part II",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Further arrest and bail judgments. Seven judgments also appear in Part I and are listed there only (duplicates removed).",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Training materials on the NDPS Act",cat:"Criminal law",type:"Training material (Tripura Judicial Academy)",detail:"Narcotic Drugs and Psychotropic Substances Act training material.",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Relevant case laws on the POCSO Act, 2012",cat:"Criminal law",type:"Case law compilation (Tripura Judicial Academy)",detail:"Child sexual offence case laws under the POCSO Act, 2012.",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Handbook on evolving family law jurisprudence",cat:"Family law",type:"Handbook (Tripura Judicial Academy)",detail:"Family law judgments and changing social context.",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Handbook on judgments and gender",cat:"Gender & victim protection",type:"Handbook",detail:"Gender jurisprudence, protection against victim-blaming, cross-examination and sexual history.",status:"restricted",note:"Permission needed before publishing."},
+ {title:"Study materials on service of summons and execution of a decree",cat:"Civil procedure",type:"Study material (Tripura Judicial Academy)",detail:"Service of summons and other processes, and execution of decrees.",status:"restricted",note:"Permission needed before publishing."}
+];
+function renderLibrary(){
+  const cats=[...new Set(libraryDocs.map(d=>d.cat))];
+  $('libraryList').innerHTML=cats.map(c=>{
+    const items=libraryDocs.filter(d=>d.cat===c);
+    return `<h3 class="hitshead">${esc(c)}</h3><div class="categorygrid">`+items.map(d=>{
+      const btn=d.status==='published'
+        ?`<a class="btn small" href="${esc(d.file)}" target="_blank" rel="noopener">Open PDF ↗</a>`
+        :`<button class="btn small" data-go="contact">Request copy</button>`;
+      return `<div class="actcard"><div class="tag">${esc(d.type)}</div><h4>${esc(d.title)}</h4><p>${esc(d.detail)}</p>${d.note?`<p style="color:#8a5a12">${esc(d.note)}</p>`:''}<footer><span>${d.status==='published'?'Available':'Restricted'}</span>${btn}</footer></div>`;
+    }).join('')+'</div>';
+  }).join('');
+}
+/* ---------- Judgments ---------- */
+let activeTopic='All';
+const topics=[...new Set(landmarks.map(l=>l.topic))];
+function renderJudgments(){
+  $('topicChips').innerHTML=['All',...topics].map(t=>`<button class="chip ${t===activeTopic?'active':''}" data-topic="${esc(t)}">${esc(t)}</button>`).join('');
+  const q=($('judgmentSearch').value||'').trim().toLowerCase();
+  const list=landmarks.filter(l=>(activeTopic==='All'||l.topic===activeTopic)&&(l.title+' '+l.topic+' '+l.search).toLowerCase().includes(q));
+  $('judgmentResults').innerHTML=list.map(l=>`<div class="resultcard"><div class="tag">${esc(l.topic)}</div><h4>${esc(l.title)}</h4><p>${esc(l.search.charAt(0).toUpperCase()+l.search.slice(1))}</p></div>`).join('')||'<div class="empty">No landmark judgments match this search.</div>';
+}
+$('judgmentSearch').addEventListener('input',renderJudgments);
+
+/* ---------- Calculators ---------- */
+function fmtDate(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+$('calcDaysBtn').onclick=()=>{
+  const a=new Date($('dateA').value),b=new Date($('dateB').value);
+  if(!$('dateA').value||!$('dateB').value||isNaN(a)||isNaN(b)){$('dateResult').textContent='Please select both dates.';return}
+  const diff=Math.round((b-a)/86400000)+($('inclusive').checked?1:0);
+  $('dateResult').textContent='Difference: '+diff+' day'+(Math.abs(diff)===1?'':'s')+'. Calendar-day calculation, not a statutory limitation opinion.';
+};
+$('addDaysBtn').onclick=()=>{
+  const v=$('addFrom').value,n=parseInt($('addDays').value,10);
+  if(!v||isNaN(n)){$('addResult').textContent='Please select a date and enter a number of days.';return}
+  const [y,m,d]=v.split('-').map(Number);
+  const r=new Date(y,m-1,d+n);
+  $('addResult').textContent='Result: '+fmtDate(r)+' ('+n+' calendar days after the start date). Check weekends, holidays and any statute-specific rules.';
+};
+
+/* ---------- Dashboard ---------- */
+function renderQuick(){
+  $('quickActs').innerHTML=acts.slice(1,5).map((a,k)=>`<div class="quickrow"><div class="qicon">📘</div><div class="grow"><b>${esc(a.name)}</b><small>${esc(a.cat)}</small></div><button class="btn small" data-open="${k+1}" data-sec="0">Open</button></div>`).join('');
+  updateStats();
+}
+
+/* ---------- Init ---------- */
+function renderAll(){
+  $('statActs').textContent=acts.length;
+  fillCategories();
+  renderQuick();renderActs();renderDrafts();renderJudgments();renderLibrary();renderGuides();renderBookmarks();renderNotes();renderOffline();
+  $('sectionHits').innerHTML='';
+}
+renderAll();
+</script>
+</body>
+</html>
