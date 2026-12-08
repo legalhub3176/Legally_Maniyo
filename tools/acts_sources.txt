@@ -1,0 +1,15 @@
+# Official central Act PDFs (source list: https://thc.nic.in/listofcentralacts.html)
+# Download each PDF, then upload them all together in one zip file.
+Constitution of India                 https://thc.nic.in/Central Governmental Acts/Constitution of India.pdf
+Bharatiya Nyaya Sanhita, 2023         https://thc.nic.in/Central Governmental Acts/Bharatiya Nyaya Sanhita, 2023.pdf
+Bharatiya Nagarik Suraksha Sanhita, 2023  https://thc.nic.in/Central Governmental Acts/Bharatiya Nagarik Suraksha Sanhita, 2023.pdf
+Bharatiya Sakshya Adhiniyam, 2023     https://thc.nic.in/Central Governmental Acts/Bharatiya Sakshya Adhiniyam, 2023.pdf
+Negotiable Instruments Act, 1881      https://thc.nic.in/Central Governmental Acts/Negotiable Instruments Act, 1881.pdf
+Code of Civil Procedure, 1908         https://thc.nic.in/Central Governmental Acts/Code of Civil Procedure 1908.pdf
+Indian Contract Act, 1872             https://thc.nic.in/Central Governmental Acts/Indian Contract Act, 1872.pdf
+Specific Relief Act, 1963             https://thc.nic.in/Central Governmental Acts/Specific Relief Act, 1963.pdf
+Transfer of Property Act, 1882        https://thc.nic.in/Central Governmental Acts/Transfer of Property Act,1882.pdf
+Registration Act, 1908                https://thc.nic.in/Central Governmental Acts%5CRegistration Act, 1908..pdf
+Hindu Marriage Act, 1955              https://thc.nic.in/Central Governmental Acts/Hindu Marriage Act.pdf
+Consumer Protection Act, 2019         https://thc.nic.in/Central Governmental Acts/Consumer Protection Act, 2019.pdf
+Companies Act, 2013                   https://thc.nic.in/Central Governmental Acts/Companies Act, 2013.pdf

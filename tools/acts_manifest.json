@@ -1,0 +1,839 @@
+[
+ {
+  "slug": "gujarat_home_guards_act_1947",
+  "name": "Gujarat Home Guards Act, 1947",
+  "year": 1947,
+  "cat": "Gujarat State Laws",
+  "desc": "Official Act (Gujarat State Laws).",
+  "pdf": "library/acts/gujarat_home_guards_act_1947.pdf",
+  "text": true
+ },
+ {
+  "slug": "contract_labour_regulation_and_abolition_act_1970",
+  "name": "Contract Labour (Regulation and Abolition) Act, 1970",
+  "year": 1970,
+  "cat": "Labour & Employment",
+  "desc": "Official Act (Labour & Employment).",
+  "pdf": "library/acts/contract_labour_regulation_and_abolition_act_1970.pdf",
+  "text": false
+ },
+ {
+  "slug": "goods_and_services_tax_compensation_to_states_act_2017",
+  "name": "Goods and Services Tax (Compensation to States) Act, 2017",
+  "year": 2017,
+  "cat": "Tax Laws",
+  "desc": "Official Act (Tax Laws).",
+  "pdf": "library/acts/goods_and_services_tax_compensation_to_states_act_2017.pdf",
+  "text": false
+ },
+ {
+  "slug": "parsi_marriage_and_divorce_act_1936",
+  "name": "Parsi Marriage and Divorce Act, 1936",
+  "year": 1936,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/parsi_marriage_and_divorce_act_1936.pdf",
+  "text": true
+ },
+ {
+  "slug": "bnss",
+  "name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+  "year": 2023,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/bnss.txt",
+  "text": true
+ },
+ {
+  "slug": "arbitration_international_investment_disputes_act_1966",
+  "name": "Arbitration (International Investment Disputes) Act, 1966",
+  "year": 1966,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/arbitration_international_investment_disputes_act_1966.pdf",
+  "text": false
+ },
+ {
+  "slug": "fugitive_economic_offenders_act_2018",
+  "name": "Fugitive Economic Offenders Act, 2018",
+  "year": 2018,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/fugitive_economic_offenders_act_2018.pdf",
+  "text": true
+ },
+ {
+  "slug": "requisitioning_and_acquisition_of_immovable_property_act_1952",
+  "name": "Requisitioning and Acquisition of Immovable Property Act, 1952",
+  "year": 1952,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/requisitioning_and_acquisition_of_immovable_property_act_1952.pdf",
+  "text": true
+ },
+ {
+  "slug": "family_courts_act_1984",
+  "name": "Family Courts Act, 1984",
+  "year": 1984,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/family_courts_act_1984.pdf",
+  "text": false
+ },
+ {
+  "slug": "court_fees_act_1870",
+  "name": "Court Fees Act, 1870",
+  "year": 1870,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/court_fees_act_1870.pdf",
+  "text": false
+ },
+ {
+  "slug": "central_goods_and_services_tax_extension_to_jammu_and_kashmir_act_2017",
+  "name": "Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017",
+  "year": 2017,
+  "cat": "Tax Laws",
+  "desc": "Official Act (Tax Laws).",
+  "pdf": "library/acts/central_goods_and_services_tax_extension_to_jammu_and_kashmir_act_2017.pdf",
+  "text": false
+ },
+ {
+  "slug": "consumer",
+  "name": "Consumer Protection Act, 2019",
+  "year": 2019,
+  "cat": "Consumer & Food",
+  "desc": "Official Act (Consumer & Food).",
+  "pdf": "library/acts/consumer.pdf",
+  "text": false
+ },
+ {
+  "slug": "public_examinations_prevention_of_unfair_means_act_2024",
+  "name": "Public Examinations (Prevention of Unfair Means) Act, 2024",
+  "year": 2024,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/public_examinations_prevention_of_unfair_means_act_2024.pdf",
+  "text": true
+ },
+ {
+  "slug": "land_acquisition_act_1894",
+  "name": "Land Acquisition Act, 1894",
+  "year": 1894,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/land_acquisition_act_1894.pdf",
+  "text": true
+ },
+ {
+  "slug": "judges_protection_act_1985",
+  "name": "Judges (Protection) Act, 1985",
+  "year": 1985,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/judges_protection_act_1985.pdf",
+  "text": false
+ },
+ {
+  "slug": "charitable_and_religious_trusts_act_1920",
+  "name": "Charitable and Religious Trusts Act, 1920",
+  "year": 1920,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/charitable_and_religious_trusts_act_1920.pdf",
+  "text": false
+ },
+ {
+  "slug": "gujarat_protection_of_interest_of_depositors_in_financial_establishmen",
+  "name": "Gujarat Protection of Interest of Depositors (in Financial Establishments) Act, 2003",
+  "year": 2003,
+  "cat": "Gujarat State Laws",
+  "desc": "Official Act (Gujarat State Laws).",
+  "pdf": "library/acts/gujarat_protection_of_interest_of_depositors_in_financial_establishmen.pdf",
+  "text": true
+ },
+ {
+  "slug": "powers_of_attorney_act_1882",
+  "name": "Powers-of-Attorney Act, 1882",
+  "year": 1882,
+  "cat": "Civil Laws",
+  "desc": "Official Act (Civil Laws).",
+  "pdf": "library/acts/powers_of_attorney_act_1882.pdf",
+  "text": true
+ },
+ {
+  "slug": "arms_act_1959",
+  "name": "Arms Act, 1959",
+  "year": 1959,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/arms_act_1959.pdf",
+  "text": false
+ },
+ {
+  "slug": "gujarat_prevention_of_anti_social_activities_act_1985",
+  "name": "Gujarat Prevention of Anti-Social Activities Act, 1985",
+  "year": 1985,
+  "cat": "Gujarat State Laws",
+  "desc": "Official Act (Gujarat State Laws).",
+  "pdf": "library/acts/gujarat_prevention_of_anti_social_activities_act_1985.pdf",
+  "text": true
+ },
+ {
+  "slug": "banking_laws_amendment_act_2025",
+  "name": "Banking Laws (Amendment) Act, 2025",
+  "year": 2025,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/banking_laws_amendment_act_2025.pdf",
+  "text": true
+ },
+ {
+  "slug": "general_clauses_act_1897",
+  "name": "General Clauses Act, 1897",
+  "year": 1897,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/general_clauses_act_1897.pdf",
+  "text": false
+ },
+ {
+  "slug": "partition",
+  "name": "Partition Act, 1893",
+  "year": 1893,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/partition.pdf",
+  "text": false
+ },
+ {
+  "slug": "essential_commodities_act_1955",
+  "name": "Essential Commodities Act, 1955",
+  "year": 1955,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/essential_commodities_act_1955.pdf",
+  "text": false
+ },
+ {
+  "slug": "arms_amendment_act_2019",
+  "name": "Arms (Amendment) Act, 2019",
+  "year": 2019,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/arms_amendment_act_2019.pdf",
+  "text": false
+ },
+ {
+  "slug": "legal_practitioners_act_1879",
+  "name": "Legal Practitioners Act, 1879",
+  "year": 1879,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/legal_practitioners_act_1879.pdf",
+  "text": true
+ },
+ {
+  "slug": "labour_laws_exemption_from_furnishing_returns_and_maintaining_register",
+  "name": "Labour Laws (Exemption from Furnishing Returns and Maintaining Registers) Act, 1988",
+  "year": 1988,
+  "cat": "Labour & Employment",
+  "desc": "Official Act (Labour & Employment).",
+  "pdf": "library/acts/labour_laws_exemption_from_furnishing_returns_and_maintaining_register.pdf",
+  "text": true
+ },
+ {
+  "slug": "prevention_of_money_laundering_act_2002",
+  "name": "Prevention of Money-Laundering Act, 2002",
+  "year": 2002,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/prevention_of_money_laundering_act_2002.pdf",
+  "text": true
+ },
+ {
+  "slug": "indian_stamp_act_1899",
+  "name": "Indian Stamp Act, 1899",
+  "year": 1899,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/indian_stamp_act_1899.pdf",
+  "text": false
+ },
+ {
+  "slug": "advocates_act_1961",
+  "name": "Advocates Act, 1961",
+  "year": 1961,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/advocates_act_1961.pdf",
+  "text": false
+ },
+ {
+  "slug": "juvenile_justice_care_and_protection_of_children_act_2015",
+  "name": "Juvenile Justice (Care and Protection of Children) Act, 2015",
+  "year": 2015,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/juvenile_justice_care_and_protection_of_children_act_2015.pdf",
+  "text": false
+ },
+ {
+  "slug": "limitation",
+  "name": "Limitation Act, 1963",
+  "year": 1963,
+  "cat": "Civil Laws",
+  "desc": "Official Act (Civil Laws).",
+  "pdf": "library/acts/limitation.pdf",
+  "text": true
+ },
+ {
+  "slug": "hindu_succession_act_1956",
+  "name": "Hindu Succession Act, 1956",
+  "year": 1956,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/hindu_succession_act_1956.pdf",
+  "text": false
+ },
+ {
+  "slug": "indian_contract_act_1872",
+  "name": "Indian Contract Act, 1872",
+  "year": 1872,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/indian_contract_act_1872.pdf",
+  "text": true
+ },
+ {
+  "slug": "immigration_and_foreigners_act_2025",
+  "name": "Immigration and Foreigners Act, 2025",
+  "year": 2025,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/immigration_and_foreigners_act_2025.pdf",
+  "text": true
+ },
+ {
+  "slug": "christian_marriage_act_1872",
+  "name": "Christian Marriage Act, 1872",
+  "year": 1872,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/christian_marriage_act_1872.pdf",
+  "text": false
+ },
+ {
+  "slug": "probation",
+  "name": "Probation of Offenders Act, 1958",
+  "year": 1958,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/probation.pdf",
+  "text": false
+ },
+ {
+  "slug": "trademarks",
+  "name": "Trade Marks Act, 1999",
+  "year": 1999,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/trademarks.pdf",
+  "text": false
+ },
+ {
+  "slug": "civil_defence_act_1968",
+  "name": "Civil Defence Act, 1968",
+  "year": 1968,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/civil_defence_act_1968.pdf",
+  "text": false
+ },
+ {
+  "slug": "gujarat_prohibition_amendment_act_2015",
+  "name": "Gujarat Prohibition (Amendment) Act, 2015",
+  "year": 2015,
+  "cat": "Gujarat State Laws",
+  "desc": "Official Act (Gujarat State Laws).",
+  "pdf": "library/acts/gujarat_prohibition_amendment_act_2015.pdf",
+  "text": true
+ },
+ {
+  "slug": "judicial_officers_protection_act_1850",
+  "name": "Judicial Officers' Protection Act, 1850",
+  "year": 1850,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/judicial_officers_protection_act_1850.pdf",
+  "text": true
+ },
+ {
+  "slug": "pocso",
+  "name": "Protection of Children from Sexual Offences Act, 2012",
+  "year": 2012,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/pocso.pdf",
+  "text": false
+ },
+ {
+  "slug": "sexual_harassment_of_women_at_workplace_prevention_prohibition_and_red",
+  "name": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+  "year": 2013,
+  "cat": "Labour & Employment",
+  "desc": "Official Act (Labour & Employment).",
+  "pdf": "library/acts/sexual_harassment_of_women_at_workplace_prevention_prohibition_and_red.pdf",
+  "text": true
+ },
+ {
+  "slug": "child_marriage_restraint_act_1929",
+  "name": "Child Marriage Restraint Act, 1929",
+  "year": 1929,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/child_marriage_restraint_act_1929.pdf",
+  "text": true
+ },
+ {
+  "slug": "hindu_minority_and_guardianship_act_1956",
+  "name": "Hindu Minority and Guardianship Act, 1956",
+  "year": 1956,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/hindu_minority_and_guardianship_act_1956.pdf",
+  "text": true
+ },
+ {
+  "slug": "gujarat_police_act_1951",
+  "name": "Gujarat Police Act, 1951",
+  "year": 1951,
+  "cat": "Gujarat State Laws",
+  "desc": "Official Act (Gujarat State Laws).",
+  "pdf": "library/acts/gujarat_police_act_1951.pdf",
+  "text": false
+ },
+ {
+  "slug": "railway_claims_tribunal_act_1987",
+  "name": "Railway Claims Tribunal Act, 1987",
+  "year": 1987,
+  "cat": "Transport & Railways",
+  "desc": "Official Act (Transport & Railways).",
+  "pdf": "library/acts/railway_claims_tribunal_act_1987.pdf",
+  "text": true
+ },
+ {
+  "slug": "employees_compensation_act_1923",
+  "name": "Employees' Compensation Act, 1923",
+  "year": 1923,
+  "cat": "Labour & Employment",
+  "desc": "Official Act (Labour & Employment).",
+  "pdf": "library/acts/employees_compensation_act_1923.pdf",
+  "text": true
+ },
+ {
+  "slug": "official_languages_act_1963",
+  "name": "Official Languages Act, 1963",
+  "year": 1963,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/official_languages_act_1963.pdf",
+  "text": false
+ },
+ {
+  "slug": "hindu_marriage_act_1955",
+  "name": "Hindu Marriage Act, 1955",
+  "year": 1955,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/hindu_marriage_act_1955.pdf",
+  "text": false
+ },
+ {
+  "slug": "ni",
+  "name": "Negotiable Instruments Act, 1881",
+  "year": 1881,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/ni.pdf",
+  "text": true
+ },
+ {
+  "slug": "phra",
+  "name": "Protection of Human Rights Act, 1993",
+  "year": 1993,
+  "cat": "Human Rights",
+  "desc": "Official Act (Human Rights).",
+  "pdf": "library/acts/phra.pdf",
+  "text": false
+ },
+ {
+  "slug": "uapa",
+  "name": "Unlawful Activities (Prevention) Act, 1967",
+  "year": 1967,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/uapa.txt",
+  "text": true
+ },
+ {
+  "slug": "legal_metrology_act_2009",
+  "name": "Legal Metrology Act, 2009",
+  "year": 2009,
+  "cat": "Consumer & Food",
+  "desc": "Official Act (Consumer & Food).",
+  "pdf": "library/acts/legal_metrology_act_2009.pdf",
+  "text": true
+ },
+ {
+  "slug": "prevention_of_black_marketing_and_maintenance_of_supplies_of_essential",
+  "name": "Prevention of Black Marketing and Maintenance of Supplies of Essential Commodities Act, 1980",
+  "year": 1980,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/prevention_of_black_marketing_and_maintenance_of_supplies_of_essential.pdf",
+  "text": true
+ },
+ {
+  "slug": "bankers_books_evidence_act_1891",
+  "name": "Bankers' Books Evidence Act, 1891",
+  "year": 1891,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/bankers_books_evidence_act_1891.pdf",
+  "text": false
+ },
+ {
+  "slug": "companies_amendment_act_2020",
+  "name": "Companies (Amendment) Act, 2020",
+  "year": 2020,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/companies_amendment_act_2020.pdf",
+  "text": true
+ },
+ {
+  "slug": "suits_valuation_act_1887",
+  "name": "Suits Valuation Act, 1887",
+  "year": 1887,
+  "cat": "Civil Laws",
+  "desc": "Official Act (Civil Laws).",
+  "pdf": "library/acts/suits_valuation_act_1887.pdf",
+  "text": false
+ },
+ {
+  "slug": "passports_act_1967",
+  "name": "Passports Act, 1967",
+  "year": 1967,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/passports_act_1967.pdf",
+  "text": false
+ },
+ {
+  "slug": "food_safety_and_standards_act_2006",
+  "name": "Food Safety and Standards Act, 2006",
+  "year": 2006,
+  "cat": "Consumer & Food",
+  "desc": "Official Act (Consumer & Food).",
+  "pdf": "library/acts/food_safety_and_standards_act_2006.pdf",
+  "text": true
+ },
+ {
+  "slug": "oaths_act_1969",
+  "name": "Oaths Act, 1969",
+  "year": 1969,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/oaths_act_1969.pdf",
+  "text": false
+ },
+ {
+  "slug": "special_marriage_act_1954",
+  "name": "Special Marriage Act, 1954",
+  "year": 1954,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/special_marriage_act_1954.pdf",
+  "text": false
+ },
+ {
+  "slug": "poca",
+  "name": "Prevention of Corruption Act, 1988",
+  "year": 1988,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/poca.pdf",
+  "text": false
+ },
+ {
+  "slug": "births_deaths_and_marriages_registration_act_1886",
+  "name": "Births, Deaths and Marriages Registration Act, 1886",
+  "year": 1886,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/births_deaths_and_marriages_registration_act_1886.pdf",
+  "text": false
+ },
+ {
+  "slug": "income_tax_act_2025",
+  "name": "Income-tax Act, 2025",
+  "year": 2025,
+  "cat": "Tax Laws",
+  "desc": "Official Act (Tax Laws).",
+  "pdf": "library/acts/income_tax_act_2025.txt",
+  "text": true
+ },
+ {
+  "slug": "public_records_act_1993",
+  "name": "Public Records Act, 1993",
+  "year": 1993,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/public_records_act_1993.pdf",
+  "text": false
+ },
+ {
+  "slug": "mental_health_act_1987",
+  "name": "Mental Health Act, 1987",
+  "year": 1987,
+  "cat": "Human Rights",
+  "desc": "Official Act (Human Rights).",
+  "pdf": "library/acts/mental_health_act_1987.pdf",
+  "text": true
+ },
+ {
+  "slug": "divorce_act_1869",
+  "name": "Divorce Act, 1869",
+  "year": 1869,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/divorce_act_1869.pdf",
+  "text": false
+ },
+ {
+  "slug": "bns",
+  "name": "Bharatiya Nyaya Sanhita, 2023",
+  "year": 2023,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/bns.txt",
+  "text": true
+ },
+ {
+  "slug": "cpc",
+  "name": "Code of Civil Procedure, 1908",
+  "year": 1908,
+  "cat": "Civil Laws",
+  "desc": "Official Act (Civil Laws).",
+  "pdf": "library/acts/cpc.txt",
+  "text": true
+ },
+ {
+  "slug": "societies_registration_act_1860",
+  "name": "Societies Registration Act, 1860",
+  "year": 1860,
+  "cat": "Civil Laws",
+  "desc": "Official Act (Civil Laws).",
+  "pdf": "library/acts/societies_registration_act_1860.pdf",
+  "text": true
+ },
+ {
+  "slug": "indian_succession_act_1925",
+  "name": "Indian Succession Act, 1925",
+  "year": 1925,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/indian_succession_act_1925.pdf",
+  "text": true
+ },
+ {
+  "slug": "official_secrets_act_1923",
+  "name": "Official Secrets Act, 1923",
+  "year": 1923,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/official_secrets_act_1923.pdf",
+  "text": false
+ },
+ {
+  "slug": "industrial_disputes_act_1947",
+  "name": "Industrial Disputes Act, 1947",
+  "year": 1947,
+  "cat": "Labour & Employment",
+  "desc": "Official Act (Labour & Employment).",
+  "pdf": "library/acts/industrial_disputes_act_1947.pdf",
+  "text": true
+ },
+ {
+  "slug": "muslim_women_protection_of_rights_on_marriage_act_2019",
+  "name": "Muslim Women (Protection of Rights on Marriage) Act, 2019",
+  "year": 2019,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/muslim_women_protection_of_rights_on_marriage_act_2019.pdf",
+  "text": true
+ },
+ {
+  "slug": "right_to_information_act_2005",
+  "name": "Right to Information Act, 2005",
+  "year": 2005,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/right_to_information_act_2005.pdf",
+  "text": false
+ },
+ {
+  "slug": "competition_act_2002",
+  "name": "Competition Act, 2002",
+  "year": 2002,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/competition_act_2002.pdf",
+  "text": false
+ },
+ {
+  "slug": "indian_bar_councils_act_1926",
+  "name": "Indian Bar Councils Act, 1926",
+  "year": 1926,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/indian_bar_councils_act_1926.pdf",
+  "text": true
+ },
+ {
+  "slug": "trusts",
+  "name": "Indian Trusts Act, 1882",
+  "year": 1882,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/trusts.pdf",
+  "text": false
+ },
+ {
+  "slug": "companies_act_2013",
+  "name": "Companies Act, 2013",
+  "year": 2013,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/companies_act_2013.txt",
+  "text": true
+ },
+ {
+  "slug": "easements_act_1882",
+  "name": "Easements Act, 1882",
+  "year": 1882,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/easements_act_1882.pdf",
+  "text": false
+ },
+ {
+  "slug": "consumer_protection_act_1986",
+  "name": "Consumer Protection Act, 1986",
+  "year": 1986,
+  "cat": "Consumer & Food",
+  "desc": "Official Act (Consumer & Food).",
+  "pdf": "library/acts/consumer_protection_act_1986.pdf",
+  "text": true
+ },
+ {
+  "slug": "mva",
+  "name": "Motor Vehicles Act, 1988",
+  "year": 1988,
+  "cat": "Transport & Railways",
+  "desc": "Official Act (Transport & Railways).",
+  "pdf": "library/acts/mva.txt",
+  "text": true
+ },
+ {
+  "slug": "citizenship_act_1955",
+  "name": "Citizenship Act, 1955",
+  "year": 1955,
+  "cat": "Administrative Laws",
+  "desc": "Official Act (Administrative Laws).",
+  "pdf": "library/acts/citizenship_act_1955.pdf",
+  "text": false
+ },
+ {
+  "slug": "registration",
+  "name": "Registration Act, 1908",
+  "year": 1908,
+  "cat": "Property & Revenue",
+  "desc": "Official Act (Property & Revenue).",
+  "pdf": "library/acts/registration.pdf",
+  "text": false
+ },
+ {
+  "slug": "bsa",
+  "name": "Bharatiya Sakshya Adhiniyam, 2023",
+  "year": 2023,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/bsa.pdf",
+  "text": true
+ },
+ {
+  "slug": "married_women_s_property_act_1874",
+  "name": "Married Women's Property Act, 1874",
+  "year": 1874,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/married_women_s_property_act_1874.pdf",
+  "text": true
+ },
+ {
+  "slug": "immoral_traffic_prevention_act_1956",
+  "name": "Immoral Traffic (Prevention) Act, 1956",
+  "year": 1956,
+  "cat": "Criminal Laws",
+  "desc": "Official Act (Criminal Laws).",
+  "pdf": "library/acts/immoral_traffic_prevention_act_1956.pdf",
+  "text": true
+ },
+ {
+  "slug": "dowry_prohibition_act_1961",
+  "name": "Dowry Prohibition Act, 1961",
+  "year": 1961,
+  "cat": "Family Laws",
+  "desc": "Official Act (Family Laws).",
+  "pdf": "library/acts/dowry_prohibition_act_1961.pdf",
+  "text": false
+ },
+ {
+  "slug": "contempt_of_courts_act_1971",
+  "name": "Contempt of Courts Act, 1971",
+  "year": 1971,
+  "cat": "Advocates & Courts",
+  "desc": "Official Act (Advocates & Courts).",
+  "pdf": "library/acts/contempt_of_courts_act_1971.pdf",
+  "text": false
+ },
+ {
+  "slug": "railways_act_1989",
+  "name": "Railways Act, 1989",
+  "year": 1989,
+  "cat": "Transport & Railways",
+  "desc": "Official Act (Transport & Railways).",
+  "pdf": "library/acts/railways_act_1989.pdf",
+  "text": true
+ },
+ {
+  "slug": "insurance_act_1938",
+  "name": "Insurance Act, 1938",
+  "year": 1938,
+  "cat": "Commercial Laws",
+  "desc": "Official Act (Commercial Laws).",
+  "pdf": "library/acts/insurance_act_1938.txt",
+  "text": true
+ },
+ {
+  "slug": "merchant_shipping_act_2025",
+  "name": "Merchant Shipping Act, 2025",
+  "year": 2025,
+  "cat": "Transport & Railways",
+  "desc": "Official Act (Transport & Railways).",
+  "pdf": "library/acts/merchant_shipping_act_2025.txt",
+  "text": true
+ }
+]
