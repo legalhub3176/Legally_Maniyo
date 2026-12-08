@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://legalhub3176.github.io/Legally_Maniyo/sitemap.xml
