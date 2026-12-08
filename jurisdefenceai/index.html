@@ -169,6 +169,7 @@
  </div>
 </main>
 </div>
+<div class="modalback" id="pdfModal" role="dialog" aria-modal="true" aria-label="Document viewer"><div class="modal" style="max-width:1000px;width:96vw;height:90vh;display:flex;flex-direction:column;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 id="pdfTitle" style="font-size:14px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Document</h3><div style="display:flex;gap:7px"><a id="pdfNewTab" class="btn small" href="#" target="_blank" rel="noopener">Open in new tab ↗</a><button class="btn small dark" id="pdfClose">Close ✕</button></div></div><iframe id="pdfFrame" title="Document" src="about:blank" style="flex:1;width:100%;border:1px solid var(--line);border-radius:9px;background:#fff"></iframe></div></div>
 <div class="modalback" id="modal" role="dialog" aria-modal="true"><div class="modal"><h3 id="modalTitle">Information</h3><p id="modalText"></p><div class="modalactions"><button class="btn" id="modalClose">Close</button></div></div></div>
 
 <script src="official-text.js"></script>
@@ -223,6 +224,7 @@ document.addEventListener('click',e=>{
   const chip=e.target.closest('[data-topic]');if(chip){activeTopic=chip.dataset.topic;renderJudgments();return}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('pdfModal').classList.contains('show')){closePdf();return}
   if(e.key==='Escape'){closeModal();if(window.parent!==window&&!$('modal').classList.contains('show'))window.parent.postMessage('jurisdefenceai:close','*')}
   if(e.key==='Enter'&&(e.target.classList.contains('actcard'))){openAct(+e.target.dataset.open,0)}
 });
@@ -248,6 +250,24 @@ function renderActs(){
 $('actSearch').addEventListener('input',renderActs);
 $('catFilter').addEventListener('change',renderActs);
 
+/* ---------- Document viewer (pop-up) ---------- */
+function openPdf(url,name){
+  $('pdfTitle').textContent=name;
+  $('pdfNewTab').href=url;
+  $('pdfFrame').src=url;
+  $('pdfModal').classList.add('show');
+  $('pdfClose').focus();
+}
+function closePdf(){
+  $('pdfModal').classList.remove('show');
+  $('pdfFrame').src='about:blank';
+}
+$('pdfClose').addEventListener('click',closePdf);
+$('pdfModal').addEventListener('click',e=>{if(e.target.id==='pdfModal')closePdf()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pdfopen]');
+  if(b){openPdf(b.dataset.pdfopen,b.dataset.pdfname);}
+});
 /* ---------- Free PDFs ---------- */
 function renderPdfs(){
   const q=($('pdfSearch').value||'').trim().toLowerCase();
@@ -256,7 +276,7 @@ function renderPdfs(){
   $('pdfList').innerHTML=cats.map(c=>`<h3 class="hitshead">${esc(c)}</h3><div class="categorygrid">`+
     list.filter(a=>a.cat===c).map(a=>{
       const isText=/\.txt$/i.test(a.pdf);
-      return `<div class="actcard"><div class="tag">${isText?'Text file':'PDF'}</div><h4>${esc(a.name)}</h4><p>Year ${esc(a.year)}</p><footer><a class="btn small" href="${esc(a.pdf)}" target="_blank" rel="noopener">Open ↗</a><a class="btn small dark" href="${esc(a.pdf)}" download>Download ⬇</a></footer></div>`;
+      return `<div class="actcard"><div class="tag">${isText?'Text file':'PDF'}</div><h4>${esc(a.name)}</h4><p>Year ${esc(a.year)}</p><footer><button class="btn small" data-pdfopen="${esc(a.pdf)}" data-pdfname="${esc(a.name)}">Open ↗</button><a class="btn small dark" href="${esc(a.pdf)}" download>Download ⬇</a></footer></div>`;
     }).join('')+'</div>').join('')||'<div class="empty">No matching files.</div>';
 }
 $('pdfSearch').addEventListener('input',renderPdfs);
@@ -279,7 +299,7 @@ function openAct(i,sec){
     $('toc').innerHTML='<p class="srcline">Section-wise text is not shown for this Act. The official document is shown instead.</p>';
     const isText=/\.txt$/i.test(a.pdf||'');
     $('sectionBody').innerHTML=`<span class="modepill">Original Act</span><div class="kicker">${esc(a.cat)}</div><h2>${esc(a.name)}</h2>`+
-      (a.pdf?`<p><a class="btn small dark" href="${esc(a.pdf)}" target="_blank" rel="noopener">Open original ${isText?'text':'PDF'} ↗</a></p><iframe src="${esc(a.pdf)}" title="${esc(a.name)}" style="width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>`:'<p>No file is attached for this Act yet.</p>');
+      (a.pdf?`<p><button class="btn small dark" data-pdfopen="${esc(a.pdf)}" data-pdfname="${esc(a.name)}">Open original ${isText?'text':'PDF'} ↗</button></p><iframe src="${esc(a.pdf)}" title="${esc(a.name)}" style="width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>`:'<p>No file is attached for this Act yet.</p>');
     $('prevSec').disabled=true;$('nextSec').disabled=true;
     $('saveBtn').disabled=true;$('offlineBtn').disabled=true;
     showPage('reader');
@@ -488,7 +508,7 @@ function renderLibrary(){
     const items=libraryDocs.filter(d=>d.cat===c);
     return `<h3 class="hitshead">${esc(c)}</h3><div class="categorygrid">`+items.map(d=>{
       const btn=d.status==='published'
-        ?`<a class="btn small" href="${esc(d.file)}" target="_blank" rel="noopener">Open PDF ↗</a>`
+        ?`<a class="btn small dark" href="${esc(d.file)}" target="_blank" rel="noopener" download>Read / Download ⬇</a>`
         :`<button class="btn small" data-go="contact">Request copy</button>`;
       return `<div class="actcard"><div class="tag">${esc(d.type)}</div><h4>${esc(d.title)}</h4><p>${esc(d.detail)}</p>${d.note?`<p style="color:#8a5a12">${esc(d.note)}</p>`:''}<footer><span>${d.status==='published'?'Available':'Restricted'}</span>${btn}</footer></div>`;
     }).join('')+'</div>';
