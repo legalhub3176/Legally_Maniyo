@@ -292,6 +292,7 @@ function loadActData(slug,done){
 }
 function openAct(i,sec){
   const a=acts[i];
+  if(a.pdf){openPdf(a.pdf,a.name);return}
   if(!a.sections.length){
     currentIdx=i;currentAct=a;currentSec=0;
     $('readerTitle').textContent=a.name;
@@ -494,13 +495,13 @@ const libraryDocs=[
  {title:"Pranay Sethi – National Insurance Co. Ltd. v. Pranay Sethi & Ors.",cat:"Motor accident claims",type:"Supreme Court judgment",detail:"Motor Vehicles Act, 1988, Section 168 – compensation by the Claims Tribunal.",file:"library/sc-national-insurance-v-pranay-sethi-mv-act-s168.pdf",status:"published"},
  {title:"Chandrasekar & Anr. and Balasubramanian v. State of Tamil Nadu",cat:"Criminal law",type:"Supreme Court judgment",detail:"Section 302 IPC (murder). Judgment date 22 May 2017 (as shown in the file). Offences after 1 July 2024 fall under BNS.",file:"library/sc-chandrasekar-and-balasubramanian-s302-ipc.pdf",status:"published"},
  {title:"P. Sreekumar v. State of Kerala",cat:"Criminal procedure",type:"Supreme Court judgment",detail:"Whether a second FIR is permissible when filed by a different person giving a different version. Judgment date 19.03.2018.",file:"library/sc-p-sreekumar-v-state-of-kerala-second-fir.pdf",status:"published"},
- {title:"Compilation of judgments on Arrest and Bail – Part I",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Many judgments on arrest and bail. Prepared with Legal Eagle software, which is licensed to the Academy.",status:"restricted",note:"Permission needed before publishing."},
- {title:"Compilation of judgments on Arrest and Bail – Part II",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Further arrest and bail judgments. Seven judgments also appear in Part I and are listed there only (duplicates removed).",status:"restricted",note:"Permission needed before publishing."},
- {title:"Training materials on the NDPS Act",cat:"Criminal law",type:"Training material (Tripura Judicial Academy)",detail:"Narcotic Drugs and Psychotropic Substances Act training material.",status:"restricted",note:"Permission needed before publishing."},
- {title:"Relevant case laws on the POCSO Act, 2012",cat:"Criminal law",type:"Case law compilation (Tripura Judicial Academy)",detail:"Child sexual offence case laws under the POCSO Act, 2012.",status:"restricted",note:"Permission needed before publishing."},
- {title:"Handbook on evolving family law jurisprudence",cat:"Family law",type:"Handbook (Tripura Judicial Academy)",detail:"Family law judgments and changing social context.",status:"restricted",note:"Permission needed before publishing."},
- {title:"Handbook on judgments and gender",cat:"Gender & victim protection",type:"Handbook",detail:"Gender jurisprudence, protection against victim-blaming, cross-examination and sexual history.",status:"restricted",note:"Permission needed before publishing."},
- {title:"Study materials on service of summons and execution of a decree",cat:"Civil procedure",type:"Study material (Tripura Judicial Academy)",detail:"Service of summons and other processes, and execution of decrees.",status:"restricted",note:"Permission needed before publishing."}
+ {title:"Compilation of judgments on Arrest and Bail – Part I",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Many judgments on arrest and bail. Prepared with Legal Eagle software, which is licensed to the Academy.",status:"published",file:"library/materials/arrest_and_bail_judgments_part_1.pdf"},
+ {title:"Compilation of judgments on Arrest and Bail – Part II",cat:"Arrest & bail",type:"Compilation (Tripura Judicial Academy)",detail:"Further arrest and bail judgments. Seven judgments also appear in Part I and are listed there only (duplicates removed).",status:"published",file:"library/materials/arrest_and_bail_judgments_part_2.pdf"},
+ {title:"Training materials on the NDPS Act",cat:"Criminal law",type:"Training material (Tripura Judicial Academy)",detail:"Narcotic Drugs and Psychotropic Substances Act training material.",status:"published",file:"library/materials/ndps_training_materials.pdf"},
+ {title:"Relevant case laws on the POCSO Act, 2012",cat:"Criminal law",type:"Case law compilation (Tripura Judicial Academy)",detail:"Child sexual offence case laws under the POCSO Act, 2012.",status:"published",file:"library/materials/pocso_case_laws_2012.pdf"},
+ {title:"Handbook on evolving family law jurisprudence",cat:"Family law",type:"Handbook (Tripura Judicial Academy)",detail:"Family law judgments and changing social context.",status:"published",file:"library/materials/family_law_jurisprudence_handbook.pdf"},
+ {title:"Handbook on judgments and gender",cat:"Gender & victim protection",type:"Handbook",detail:"Gender jurisprudence, protection against victim-blaming, cross-examination and sexual history.",status:"published",file:"library/materials/handbook_judgments_and_gender.pdf"},
+ {title:"Study materials on service of summons and execution of a decree",cat:"Civil procedure",type:"Study material (Tripura Judicial Academy)",detail:"Service of summons and other processes, and execution of decrees.",status:"published",file:"library/materials/service_of_summons_and_execution_of_decree.pdf"}
 ];
 function renderLibrary(){
   const cats=[...new Set(libraryDocs.map(d=>d.cat))];
@@ -508,7 +509,7 @@ function renderLibrary(){
     const items=libraryDocs.filter(d=>d.cat===c);
     return `<h3 class="hitshead">${esc(c)}</h3><div class="categorygrid">`+items.map(d=>{
       const btn=d.status==='published'
-        ?`<a class="btn small dark" href="${esc(d.file)}" target="_blank" rel="noopener" download>Read / Download ⬇</a>`
+        ?`<button class="btn small" data-pdfopen="${esc('../'+d.file)}" data-pdfname="${esc(d.title)}">Open ↗</button> <a class="btn small dark" href="${esc('../'+d.file)}" download>Download ⬇</a>`
         :`<button class="btn small" data-go="contact">Request copy</button>`;
       return `<div class="actcard"><div class="tag">${esc(d.type)}</div><h4>${esc(d.title)}</h4><p>${esc(d.detail)}</p>${d.note?`<p style="color:#8a5a12">${esc(d.note)}</p>`:''}<footer><span>${d.status==='published'?'Available':'Restricted'}</span>${btn}</footer></div>`;
     }).join('')+'</div>';
