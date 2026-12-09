@@ -490,6 +490,18 @@
 </div>
 </section>
 <section class="trending" id="trending" aria-labelledby="trending-h"><div class="container"><div class="section-head reveal"><span class="eyebrow">Start here · Quick preview</span><h2 class="serif" id="trending-h">What you can do <span class="red">on this website.</span></h2><p class="section-intro">Pick what fits you. Each card explains who it helps and what it gives you. Swipe or use the arrows to browse.</p></div><style>.trending{padding:70px 0;background:#0b0c0f}.trend-wrap{position:relative;margin-top:22px}.trend-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}.trend-card{flex:0 0 260px;scroll-snap-align:start;background:#14161b;border:1px solid #2a2d34;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;color:#d4d5d9}.trend-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.trend-ico{font-size:26px;width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#f1d99b,#b48b42);display:grid;place-items:center}.trend-tag{font-size:10.5px;letter-spacing:.5px;color:#e7c981;text-align:right;text-transform:uppercase}.trend-card h3{margin:6px 0 0;color:#fff;font-size:17px}.trend-card p{margin:0;font-size:13.5px;line-height:1.55;flex:1}.trend-btn{align-self:flex-start;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:#f11b35;border-radius:9px;padding:9px 13px;text-decoration:none}.trend-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.trend-nav button{width:40px;height:40px;border-radius:50%;border:1px solid #2a2d34;background:#14161b;color:#fff;font-size:18px;cursor:pointer}.trend-nav button:hover{border-color:#f11b35}@media (max-width:560px){.trend-card{flex-basis:82%}}</style><div class="trend-wrap"><div class="trend-track" id="trendTrack"><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">📖</span><span class="trend-tag">Students, clients and practitioners</span></div><h3>Bare Acts Library</h3><p>Open any Act as an official PDF, search Acts by name and category.</p><a class="trend-btn" href="jurisdefenceai/index.html">Open library →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">⬇</span><span class="trend-tag">Anyone who needs the Act itself</span></div><h3>Free PDFs</h3><p>Download every Act in the library for free, for reading or offline use.</p><a class="trend-btn" href="jurisdefenceai/index.html">See free PDFs →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">🗂</span><span class="trend-tag">Clients wanting to know what happens next</span></div><h3>Court Proceedings</h3><p>Step-by-step charts for civil, criminal, family, consumer, labour and revenue cases.</p><a class="trend-btn" href="#court-proceedings">View charts →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">❓</span><span class="trend-tag">People with a legal question</span></div><h3>General Que-Ans</h3><p>170 common questions with a short answer, guidance and a case study.</p><a class="trend-btn" href="#general-qa">Read answers →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">🗣</span><span class="trend-tag">Clients preparing for a first meeting</span></div><h3>Que for Clients</h3><p>The questions an advocate will ask, so you can prepare the facts and documents.</p><a class="trend-btn" href="#client-questions">See questions →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">📜</span><span class="trend-tag">Students and law practitioners</span></div><h3>Authority</h3><p>Thirty landmark criminal law judgments explained, with graphics for each case.</p><a class="trend-btn" href="#authority">Read Authority →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">⚖</span><span class="trend-tag">Lawyers doing research</span></div><h3>Judgments &amp; Research</h3><p>Landmark Supreme Court judgments and training material, opened in a viewer.</p><a class="trend-btn" href="jurisdefenceai/index.html">Open research →</a></article><article class="trend-card"><div class="trend-top"><span class="trend-ico" aria-hidden="true">✉</span><span class="trend-tag">People who need advice on their own matter</span></div><h3>Consultation form</h3><p>Send your enquiry through the consultation form. Nothing is sent until you submit it.</p><a class="trend-btn" href="https://legalhub3176.github.io/LegalHUb/" target="_blank" rel="noopener">Open form →</a></article></div><div class="trend-nav"><button type="button" id="trendPrev" aria-label="Previous">‹</button><button type="button" id="trendNext" aria-label="Next">›</button></div></div><script>(function(){var t=document.getElementById("trendTrack");if(!t)return;var step=function(){return t.querySelector(".trend-card").offsetWidth+16;};document.getElementById("trendPrev").onclick=function(){t.scrollBy({left:-step(),behavior:"smooth"});};document.getElementById("trendNext").onclick=function(){t.scrollBy({left:step(),behavior:"smooth"});};})();</script></div></section>
+<section class="bact-search" id="bare-act-search" aria-labelledby="bact-h"><div class="container">
+<span class="eyebrow" data-i18n="s_eyebrow">Bare Acts search · OCR text</span>
+<h2 class="serif" id="bact-h"><span data-i18n="s_title">Search the Acts</span> <span class="red" data-i18n="s_title2">by section or word.</span></h2>
+<p class="bact-note" data-i18n="s_note">Text is taken from the PDFs (OCR where the PDF is scanned). Section numbers are detected automatically, so always check the original PDF before relying on a section.</p>
+<form id="bactForm" class="bact-form" role="search">
+<input id="bactQ" type="search" autocomplete="off" data-i18n-ph="s_ph" placeholder="Section number or word, e.g. 302 or cheque" aria-label="Search the Acts">
+<select id="bactAct" aria-label="Choose Act"><option value="" data-i18n="s_all">All Acts</option></select>
+<button type="submit" class="bact-btn" data-i18n="s_btn">Search</button>
+</form>
+<p class="bact-status" id="bactStatus" aria-live="polite"></p>
+<div id="bactResults" class="bact-results"></div>
+</div></section>
 <section class="intro" id="approach">
 <div class="container intro-grid">
 <div class="intro-copy reveal">
@@ -1073,5 +1085,252 @@
   var skip=document.getElementById('introSkip'); if(skip) skip.addEventListener('click',close);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
-</script></body>
+</script><style id="tabs-search-css">
+.tab-off{display:none!important}
+.bact-search{padding:90px 0 80px;background:#fff;color:#17191d}
+.bact-search .eyebrow{display:inline-block;margin-bottom:12px}
+.bact-note{max-width:820px;color:#4a4f57;margin:10px 0 22px;font-size:.95rem;line-height:1.6}
+.bact-form{display:flex;flex-wrap:wrap;gap:10px;max-width:880px}
+.bact-form input,.bact-form select{border:1px solid #d6d2ce;border-radius:999px;padding:13px 18px;font:inherit;background:#fff;color:#17191d;min-width:0}
+.bact-form input{flex:1 1 320px}
+.bact-form select{flex:0 1 220px}
+.bact-btn{border:0;border-radius:999px;padding:13px 26px;background:#17191d;color:#fff;font:inherit;cursor:pointer}
+.bact-status{margin:14px 0;color:#4a4f57;font-size:.92rem}
+.bact-results{display:grid;gap:14px;max-width:880px}
+.sr{border:1px solid #e3dfda;border-radius:14px;padding:18px 20px;background:#faf9f7}
+.sr-head{font-size:.82rem;color:#6b6f76;letter-spacing:.02em}
+.sr h3{font-size:1rem;margin:6px 0 8px;color:#17191d}
+.sr p{margin:0 0 10px;font-size:.92rem;line-height:1.6;color:#2c2f35}
+.sr mark{background:#ffe27a;color:#17191d;padding:0 2px;border-radius:3px}
+.sr a{font-size:.88rem;color:#b3261e;font-weight:600}
+.ocr-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#b3261e;color:#fff;font-size:.72rem;letter-spacing:.08em;vertical-align:middle}
+.lang-switch{display:inline-flex;gap:4px;margin-right:10px;align-items:center}
+.lang-switch button{border:1px solid #d6d2ce;background:#fff;color:#17191d;border-radius:999px;padding:4px 10px;font-size:.75rem;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:#17191d;color:#fff;border-color:#17191d}
+@media (max-width:600px){.bact-search{padding:60px 0}.bact-form select{flex:1 1 100%}}
+</style>
+<script id="tabs-search-js">
+(function(){
+"use strict";
+var GROUPS={home:["home","trending","bare-act-search","approach"],about:["about"],"practice-areas":["practice-areas"],process:["process"],"legal-resources":["legal-resources"],authority:["authority"],"court-proceedings":["court-proceedings"],"general-qa":["general-qa"],"client-questions":["client-questions"],contact:["contact"]};
+var OWNER={};
+Object.keys(GROUPS).forEach(function(g){GROUPS[g].forEach(function(id){OWNER[id]=g;});});
+var ALL=Object.keys(OWNER);
+
+function tabFor(id){ if(GROUPS[id]) return id; return OWNER[id] || null; }
+
+function setActiveNav(tab){
+  document.querySelectorAll("#primary-nav a[href^='#']").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("href")==="#"+tab);
+  });
+}
+
+function showTab(tab){
+  if(!GROUPS[tab]) tab="home";
+  var visible=GROUPS[tab];
+  ALL.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.classList.toggle("tab-off", visible.indexOf(id)<0);
+  });
+  setActiveNav(tab);
+  window.scrollTo(0,0);
+  return tab;
+}
+
+function tabFromHash(){
+  var h=decodeURIComponent((location.hash||"").replace("#",""));
+  return tabFor(h) || "home";
+}
+
+document.addEventListener("click", function(e){
+  var a=e.target.closest ? e.target.closest("a[href^='#']") : null;
+  if(!a) return;
+  var id=a.getAttribute("href").slice(1);
+  var tab=tabFor(id);
+  if(!tab) return;
+  e.preventDefault();
+  showTab(tab);
+  if(id!==tab){
+    var el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  try{ history.replaceState(null,"","#"+id); }catch(err){}
+  var nav=document.getElementById("primary-nav");
+  if(nav && nav.classList.contains("open")) nav.classList.remove("open");
+}, true);
+
+window.addEventListener("hashchange", function(){ showTab(tabFromHash()); });
+
+/* ---------- Interface language (labels only; statute text stays English) ---------- */
+var T={
+ "gu":{"Home":"ગૃહ","About":"વિશે","Practice Areas":"પ્રેક્ટિસ વિસ્તારો","How It Works":"કામ કેવી રીતે થાય","Legal Resources":"કાનૂની સંસાધનો","Authority":"અધિકૃત ચુકાદા","Court Proceedings":"અદાલતી કાર્યવાહી","General Que-Ans":"સામાન્ય પ્રશ્ન-જવાબ","Que for Clients":"ગ્રાહકો માટે પ્રશ્નો","Contact":"સંપર્ક","Contact Office":"ઓફિસ સંપર્ક",
+   s_eyebrow:"બેર એક્ટ શોધ · OCR લખાણ",s_title:"કાયદાઓ શોધો",s_title2:"કલમ કે શબ્દ પ્રમાણે.",s_note:"લખાણ PDF પરથી લેવાયું છે (સ્કેન થયેલી PDF માટે OCR). કલમ નંબર આપમેળે ઓળખાય છે, તેથી કોઈ કલમ પર આધાર રાખતા પહેલાં મૂળ PDF ચકાસો.",s_ph:"કલમ નંબર અથવા શબ્દ, દા.ત. 302 અથવા cheque",s_all:"બધા કાયદા",s_btn:"શોધો",s_loading:"શોધ સૂચિ લોડ થઈ રહી છે…",s_none:"કોઈ મેળ ખાતી કલમ મળી નથી.",s_count:"{n} પરિણામો",s_open:"PDF ખોલો",s_sec:"કલમ"},
+ "hi":{"Home":"होम","About":"परिचय","Practice Areas":"अभ्यास क्षेत्र","How It Works":"कार्य कैसे होता है","Legal Resources":"कानूनी संसाधन","Authority":"प्रमुख निर्णय","Court Proceedings":"अदालती कार्यवाही","General Que-Ans":"सामान्य प्रश्न-उत्तर","Que for Clients":"मुवक्किलों के लिए प्रश्न","Contact":"संपर्क","Contact Office":"कार्यालय से संपर्क",
+   s_eyebrow:"बेयर एक्ट खोज · OCR पाठ",s_title:"अधिनियम खोजें",s_title2:"धारा या शब्द से।",s_note:"पाठ PDF से लिया गया है (स्कैन की गई PDF के लिए OCR)। धारा संख्याएँ अपने-आप पहचानी जाती हैं, इसलिए किसी धारा पर भरोसा करने से पहले मूल PDF अवश्य जाँचें।",s_ph:"धारा संख्या या शब्द, जैसे 302 या cheque",s_all:"सभी अधिनियम",s_btn:"खोजें",s_loading:"खोज सूची लोड हो रही है…",s_none:"कोई मिलती-जुलती धारा नहीं मिली।",s_count:"{n} परिणाम",s_open:"PDF खोलें",s_sec:"धारा"}
+};
+var EN={s_eyebrow:"Bare Acts search · OCR text",s_title:"Search the Acts",s_title2:"by section or word.",s_note:"Text is taken from the PDFs (OCR where the PDF is scanned). Section numbers are detected automatically, so always check the original PDF before relying on a section.",s_ph:"Section number or word, e.g. 302 or cheque",s_all:"All Acts",s_btn:"Search",s_loading:"Loading search index…",s_none:"No matching section found.",s_count:"{n} matches",s_open:"Open PDF",s_sec:"Section"};
+var LANG="en";
+
+function tr(key){
+  if(LANG==="en") return EN[key];
+  return (T[LANG]&&T[LANG][key]) || EN[key];
+}
+
+function applyLang(l){
+  LANG=(l==="gu"||l==="hi")?l:"en";
+  document.documentElement.setAttribute("lang", LANG==="gu"?"gu":(LANG==="hi"?"hi":"en"));
+  document.querySelectorAll("#primary-nav a").forEach(function(a){
+    var nodes=a.childNodes, tn=null;
+    for(var i=nodes.length-1;i>=0;i--){ if(nodes[i].nodeType===3 && nodes[i].nodeValue.trim()){ tn=nodes[i]; break; } }
+    if(!tn) return;
+    if(!a.dataset.enLabel) a.dataset.enLabel=tn.nodeValue.trim();
+    var en=a.dataset.enLabel;
+    var out=(LANG==="en")?en:((T[LANG]&&T[LANG][en])||en);
+    tn.nodeValue=" "+out;
+  });
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=tr(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", tr(el.getAttribute("data-i18n-ph"))); });
+  document.querySelectorAll(".lang-switch button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang===LANG ? "true":"false"); });
+  var sel=document.getElementById("bactAct");
+  if(sel && sel.options[0]) sel.options[0].textContent=tr("s_all");
+  var btn=document.querySelector(".bact-btn"); if(btn) btn.textContent=tr("s_btn");
+}
+
+function addLangSwitch(){
+  var nav=document.getElementById("primary-nav");
+  if(!nav) return;
+  var wrap=document.createElement("div");
+  wrap.className="lang-switch";
+  wrap.setAttribute("role","group");
+  wrap.setAttribute("aria-label","Language");
+  [["en","English"],["gu","ગુજરાતી"],["hi","हिन्दी"]].forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.dataset.lang=p[0]; b.textContent=p[1];
+    b.addEventListener("click", function(){
+      applyLang(p[0]);
+      try{ localStorage.setItem("jd_lang", p[0]); }catch(err){}
+    });
+    wrap.appendChild(b);
+  });
+  nav.insertBefore(wrap, nav.firstChild);
+}
+
+/* ---------- Search over the Acts ---------- */
+var INDEX=null, ACTS_LOADED=null;
+
+function loadScript(src){
+  return new Promise(function(res){
+    var s=document.createElement("script");
+    s.src=src; s.onload=function(){res(true);}; s.onerror=function(){res(false);};
+    document.body.appendChild(s);
+  });
+}
+
+function loadIndex(){
+  if(INDEX) return Promise.resolve(INDEX);
+  return loadScript("jurisdefenceai/search/index.js").then(function(){
+    INDEX=window.JD_SEARCH_INDEX||[];
+    var sel=document.getElementById("bactAct");
+    if(sel){ INDEX.forEach(function(a){ var o=document.createElement("option"); o.value=a.slug; o.textContent=a.name; sel.appendChild(o); }); }
+    return INDEX;
+  });
+}
+
+function loadAllActs(){
+  if(ACTS_LOADED) return ACTS_LOADED;
+  ACTS_LOADED=loadIndex().then(function(list){
+    return Promise.all(list.map(function(a){ return loadScript("jurisdefenceai/search/"+a.slug+".js"); }));
+  });
+  return ACTS_LOADED;
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function reEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+
+function snippet(text, terms){
+  var low=text.toLowerCase(), pos=-1;
+  for(var i=0;i<terms.length;i++){ var p=low.indexOf(terms[i]); if(p>=0 && (pos<0||p<pos)) pos=p; }
+  var start=Math.max(0,(pos<0?0:pos)-120), end=Math.min(text.length,(pos<0?0:pos)+260);
+  var s=(start>0?"… ":"")+text.slice(start,end)+(end<text.length?" …":"");
+  var out=esc(s);
+  terms.forEach(function(t){ if(t) out=out.replace(new RegExp(reEsc(esc(t)),"gi"), function(m){return "<mark>"+m+"</mark>";}); });
+  return out;
+}
+
+function search(q, actSlug){
+  var list=INDEX||[], hits=[];
+  var qt=q.trim().toLowerCase();
+  if(qt.length<2) return hits;
+  var terms=qt.split(/\s+/).filter(Boolean);
+  var numOnly=/^\d{1,4}[a-z]{0,2}$/.test(qt);
+  list.forEach(function(a){
+    if(actSlug && a.slug!==actSlug) return;
+    var d=window.JD_SEARCH&&window.JD_SEARCH[a.slug];
+    if(!d) return;
+    d.sections.forEach(function(s){
+      var no=s.no.toLowerCase(), score=0;
+      if(numOnly){
+        if(no===qt) score=100;
+        else return;
+      } else {
+        var hay=(s.title+" "+s.text).toLowerCase();
+        for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])<0) return; }
+        score=10;
+        if(hay.indexOf(qt)>=0) score+=20;
+        if(s.title.toLowerCase().indexOf(terms[0])>=0) score+=5;
+      }
+      hits.push({score:score, act:a, sec:s, terms:terms});
+    });
+  });
+  hits.sort(function(x,y){ return y.score-x.score; });
+  return hits;
+}
+
+function render(hits){
+  var box=document.getElementById("bactResults");
+  var status=document.getElementById("bactStatus");
+  box.innerHTML="";
+  if(!hits.length){ status.textContent=tr("s_none"); return; }
+  status.textContent=tr("s_count").replace("{n}", hits.length);
+  hits.slice(0,40).forEach(function(h){
+    var art=document.createElement("article");
+    art.className="sr";
+    art.innerHTML='<div class="sr-head">'+esc(tr("s_sec"))+' '+esc(h.sec.no)+' · '+esc(h.act.name)+' <span class="ocr-tag">OCR</span></div>'
+      +'<h3>'+esc(h.sec.title)+'</h3>'
+      +'<p>'+snippet(h.sec.text, h.terms)+'</p>'
+      +'<a href="'+esc(h.act.pdf)+'" target="_blank" rel="noopener">'+esc(tr("s_open"))+' ↗</a>';
+    box.appendChild(art);
+  });
+}
+
+function doSearch(){
+  var q=document.getElementById("bactQ").value;
+  var act=document.getElementById("bactAct").value;
+  var status=document.getElementById("bactStatus");
+  if(q.trim().length<2){ status.textContent=""; document.getElementById("bactResults").innerHTML=""; return; }
+  status.textContent=tr("s_loading");
+  loadAllActs().then(function(){ render(search(q, act)); });
+}
+
+function initSearch(){
+  var form=document.getElementById("bactForm");
+  if(!form) return;
+  form.addEventListener("submit", function(e){ e.preventDefault(); doSearch(); });
+  document.getElementById("bactQ").addEventListener("focus", function(){ loadIndex(); }, {once:true});
+  loadIndex();
+}
+
+/* ---------- start ---------- */
+function boot(){
+  addLangSwitch();
+  var saved="en";
+  try{ saved=localStorage.getItem("jd_lang")||"en"; }catch(err){}
+  applyLang(saved);
+  showTab(tabFromHash());
+  initSearch();
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+</body>
 </html>
