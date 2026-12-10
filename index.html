@@ -1329,5 +1329,84 @@ function boot(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
+<style id="main-art">
+/* Decorative illustration bands for the main page (CSS and SVG only). Theme colours: red, gold, ink. */
+.mp-art{display:block;width:100%;max-width:var(--max);margin:0 auto;padding:14px 20px 0;position:relative;z-index:0;pointer-events:none}
+.mp-art svg{display:block;width:100%;height:auto;max-height:84px}
+.mp-art .mp-deco{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mp-art .mp-red{fill:#f11b35}.mp-art .mp-gold{fill:#e1c27c}.mp-art .mp-ink{fill:#17191d}
+.mp-art .mp-stroke{stroke:#17191d;stroke-width:2}
+.mp-art .mp-goldline{stroke:#e1c27c;stroke-width:2}
+.mp-art .mp-redline{stroke:#f11b35;stroke-width:2}
+.mp-foot{display:block;width:100%;max-width:var(--max);margin:0 auto;padding:0 20px 18px;pointer-events:none}
+.mp-foot svg{display:block;width:100%;height:auto;max-height:36px}
+@keyframes mpSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes mpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mpTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@keyframes mpDash{to{stroke-dashoffset:-60}}
+@keyframes mpSweep{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-6px)}}
+@keyframes mpRing{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}50%{transform:rotate(0)}}
+@keyframes mpRise{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-8px);opacity:1}}
+.mp-swing{transform-box:fill-box;transform-origin:50% 0;animation:mpSwing 3.4s ease-in-out infinite}
+.mp-bob{animation:mpBob 2.8s ease-in-out infinite}
+.mp-tw{transform-box:fill-box;transform-origin:center;animation:mpTwinkle 2.2s ease-in-out infinite}
+.mp-dash{stroke-dasharray:10 8;animation:mpDash 1.6s linear infinite}
+.mp-sweep{animation:mpSweep 2.6s ease-in-out infinite}
+.mp-ring{transform-box:fill-box;transform-origin:50% 50%;animation:mpRing 2.8s ease-in-out infinite}
+.mp-rise{animation:mpRise 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mp-art *,.mp-foot *{animation:none!important}}
+@media (max-width:760px){.mp-art{padding:10px 12px 0}.mp-art svg{max-height:60px}}
+</style>
+<script id="main-art-js">
+(function(){
+function sc(n){return n;}
+/* Motif library: each returns SVG markup positioned on a 1000 x 80 canvas */
+var M={
+ scales:function(x){return '<g transform="translate('+x+',0)"><path class="mp-deco mp-stroke" d="M0 14v48M-20 22h40"/><g class="mp-swing"><path class="mp-deco mp-goldline" d="M-18 24L-28 46h20zM18 24L8 46h20z"/><path class="mp-deco mp-goldline" d="M-28 46h20M8 46h20"/></g><rect class="mp-red" x="-10" y="64" width="20" height="5" rx="2"/></g>';},
+ book:function(x){return '<g transform="translate('+x+',0)" class="mp-bob"><path class="mp-stroke" fill="#f6f5f3" d="M-22 22Q-8 16 0 22Q8 16 22 22V64Q8 58 0 64Q-8 58 -22 64Z"/><path class="mp-red" d="M0 22Q8 16 22 22V64Q8 58 0 64Z" opacity=".85"/></g>';},
+ search:function(x){return '<g transform="translate('+x+',0)" class="mp-sweep"><circle class="mp-deco mp-goldline" cx="0" cy="34" r="14" fill="none"/><path class="mp-deco mp-redline" d="M10 44L26 60" stroke-width="5"/></g>';},
+ steps:function(x){return '<g transform="translate('+x+',0)"><path class="mp-dash mp-goldline" d="M-40 40H40" fill="none"/><circle class="mp-red" cx="-40" cy="40" r="7"/><circle class="mp-gold" cx="0" cy="40" r="7"/><circle class="mp-red mp-tw" cx="40" cy="40" r="7"/></g>';},
+ bubble:function(x){return '<g transform="translate('+x+',0)" class="mp-rise"><rect class="mp-stroke" x="-22" y="16" width="44" height="30" rx="8" fill="#f6f5f3"/><path class="mp-stroke" fill="#f6f5f3" d="M-6 46L-10 56L6 46"/><text x="0" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#f11b35">?</text></g>';},
+ star:function(x){return '<path class="mp-tw" transform="translate('+x+',0)" d="M0 14l4 10 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#e1c27c"/>';},
+ ring:function(x){return '<g transform="translate('+x+',0)"><circle class="mp-ring mp-stroke" cx="0" cy="40" r="20" fill="#e1c27c" opacity=".9"/><path class="mp-deco mp-redline" d="M-26 22q-6 18 0 36M26 22q6 18 0 36"/></g>';},
+ column:function(x){return '<g transform="translate('+x+',0)"><rect class="mp-stroke" x="-30" y="14" width="60" height="8" fill="#e1c27c"/><rect class="mp-stroke" x="-22" y="22" width="8" height="42" fill="#f6f5f3"/><rect class="mp-stroke" x="-4" y="22" width="8" height="42" fill="#f6f5f3"/><rect class="mp-stroke" x="14" y="22" width="8" height="42" fill="#f6f5f3"/><rect class="mp-red" x="-30" y="64" width="60" height="6"/></g>';},
+ check:function(x){return '<g transform="translate('+x+',0)" class="mp-bob"><circle class="mp-red" cx="0" cy="40" r="16"/><path class="mp-deco" stroke="#f6f5f3" stroke-width="4" d="M-7 40l5 5 10-10"/></g>';},
+ mail:function(x){return '<g transform="translate('+x+',0)" class="mp-bob"><rect class="mp-stroke" x="-26" y="22" width="52" height="34" rx="4" fill="#f6f5f3"/><path class="mp-deco mp-redline" d="M-26 24l26 18 26-18"/></g>';},
+ gavel:function(x){return '<g transform="translate('+x+',0)"><g class="mp-swing"><rect class="mp-gold" x="-14" y="18" width="28" height="12" rx="3" stroke="#17191d" stroke-width="2"/><rect class="mp-stroke" x="-2" y="30" width="4" height="30" fill="#f6f5f3"/></g><rect class="mp-red" x="-22" y="60" width="44" height="6" rx="2"/></g>';},
+ dot:function(x){return '<circle class="mp-tw" cx="'+x+'" cy="40" r="4" fill="#f11b35"/>';}
+};
+var PLAN={
+ "bare-act-search":["search","book","dot"],
+ "approach":["steps","dot","check"],
+ "practice-areas":["scales","gavel","book","check","column"],
+ "about":["star","dot","book","ring"],
+ "process":["steps","star","check"],
+ "authority":["column","star","scales","star"],
+ "court-proceedings":["column","gavel","scales"],
+ "general-qa":["bubble","book","bubble"],
+ "client-questions":["bubble","check","mail"],
+ "legal-resources":["book","book","star"],
+ "contact":["mail","ring","star"],
+ "trending":["star","book","star"]
+};
+function band(names){
+  var xs=[80,220,360,500,640,780,920];
+  var out='';
+  var n=names.length;
+  names.forEach(function(nm,i){
+    var x=Math.round(300+600*(i+0.5)/n);
+    var fn=M[nm]; if(fn) out+=fn(x);
+  });
+  return '<svg viewBox="0 0 1000 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+out+'</svg>';
+}
+Object.keys(PLAN).forEach(function(id){
+  var sec=document.getElementById(id); if(!sec) return;
+  if(sec.querySelector(':scope > .mp-art')) return;
+  var div=document.createElement("div"); div.className="mp-art"; div.setAttribute("aria-hidden","true");
+  div.innerHTML=band(PLAN[id]);
+  sec.insertBefore(div, sec.firstChild);
+});
+})();
+</script>
 </body>
 </html>
