@@ -11,83 +11,70 @@
 @media(max-width:1050px){.tiles{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.categorygrid,.draftgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobilemenu{display:block}.topbar{padding:0 15px;height:62px}.content{padding:20px 15px 35px}.globalsearch{width:42vw}.hero{padding:22px;display:block}.hero h1{font-size:22px}.hero-actions{margin-top:16px}.two,.reader{grid-template-columns:1fr}.toc{max-height:230px}.categorygrid,.draftgrid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.title{font-size:23px}.chatbox{height:460px}}
 </style>
-<style id="glass-theme">
-/* Liquid-glass look for the web (CSS only). Layout, markup and features are unchanged. */
+<style id="paper-theme">
+/* Paper-cut look (CSS only): solid sheets, layered edges and soft shadows. No glass, no coloured glows. */
 :root{
-  --glass-bg:rgba(255,255,255,.62);
-  --glass-edge:rgba(255,255,255,.75);
-  --glass-shadow:0 12px 34px rgba(16,36,58,.09), inset 0 1px 0 rgba(255,255,255,.85);
-  --blur:blur(18px) saturate(160%);
-  --radius:18px;
-  --focus:#0d7a76;
+  --paper:#fffdf8;
+  --paper-2:#f7f4ec;
+  --edge:#e6e0d3;
+  --cut:0 1px 0 #e9e3d6, 0 2px 0 #f1ece1, 0 3px 0 #e2dccd, 0 10px 18px rgba(20,23,28,.10), 0 22px 40px rgba(20,23,28,.08);
+  --radius:6px;
+  --focus:#b3261e;
 }
 body{
   font-family:"Plus Jakarta Sans","Noto Sans Gujarati","Noto Sans Devanagari",Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
-  background:
-    radial-gradient(900px 600px at 8% -10%,#cfe3f7 0%,transparent 60%),
-    radial-gradient(800px 600px at 100% 0%,#f6e7c4 0%,transparent 55%),
-    radial-gradient(900px 700px at 60% 110%,#d2efe9 0%,transparent 60%),
-    #eef2f7;
-  background-attachment:fixed;
+  background:#ecebe7;
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,.title,.brand strong{font-family:"Plus Jakarta Sans","Noto Sans Gujarati","Noto Sans Devanagari",Inter,system-ui,sans-serif;letter-spacing:-.01em}
-/* Sidebar as a deep glass panel */
+/* Sidebar: a solid dark sheet with a stacked edge */
 .sidebar{
-  background:linear-gradient(165deg,rgba(16,36,58,.86),rgba(24,53,80,.74));
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border-right:1px solid rgba(255,255,255,.14);
-  box-shadow:12px 0 40px rgba(16,36,58,.12);
+  background:#17191d;
+  box-shadow:0 1px 0 #2a2d33, 0 2px 0 #1f2226, 8px 0 22px rgba(0,0,0,.18);
+  border-right:none;
 }
-.nav button{border-radius:12px;transition:background .2s ease,color .2s ease,transform .15s ease,box-shadow .2s ease}
+.nav button{border-radius:4px;transition:background .15s ease,color .15s ease,transform .15s ease}
 .nav button:hover{transform:translateX(2px)}
-.nav button.active{background:linear-gradient(90deg,rgba(214,181,109,.28),rgba(255,255,255,.08));box-shadow:inset 3px 0 0 #e1c27c;color:#fff}
-/* Top bar as frosted glass */
+.nav button.active{background:#b3261e;box-shadow:0 2px 0 #7f1a14;color:#fff}
+/* Top bar: a solid sheet */
 .topbar{
-  background:rgba(255,255,255,.55)!important;
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border-bottom:1px solid var(--glass-edge)!important;
-  box-shadow:0 8px 30px rgba(16,36,58,.06);
+  background:var(--paper)!important;
+  border-bottom:1px solid var(--edge)!important;
+  box-shadow:0 2px 0 #e9e3d6, 0 6px 14px rgba(20,23,28,.06);
 }
-/* Cards, panels and tiles as glass surfaces */
+/* Cards, panels and tiles: paper sheets with layered cut edges */
 .panel,.stat,.tile,.resultcard,.notice,.guide,.hero,.chip,.flag,.toc,.reader,.categorygrid>*,.draftgrid>*,.field{
-  background:var(--glass-bg);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border:1px solid var(--glass-edge);
-  box-shadow:var(--glass-shadow);
+  background:var(--paper)!important;
+  border:1px solid var(--edge)!important;
+  border-radius:var(--radius);
+  box-shadow:var(--cut);
 }
-.panel,.stat,.tile,.resultcard,.notice,.guide,.hero,.toc,.reader{border-radius:var(--radius)}
+.panel,.stat,.tile,.resultcard,.notice,.guide,.toc,.reader{border-radius:var(--radius)}
 .tile,.stat{transition:transform .2s ease,box-shadow .2s ease}
-.tile:hover,.stat:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(16,36,58,.13),inset 0 1px 0 rgba(255,255,255,.9)}
-/* Buttons: pill shape with a soft lift */
-.btn{border-radius:999px!important;border:1px solid rgba(20,23,28,.14)!important;background:rgba(255,255,255,.9)!important;color:#14171c!important;box-shadow:0 4px 14px rgba(16,36,58,.06);transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
-.btn.dark{background:#17191d!important;border-color:#17191d!important;color:#fff!important}
-.btn.primary{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important}
-.btn.ghost{background:rgba(20,23,28,.06)!important;border-color:rgba(20,23,28,.22)!important;color:#14171c!important}
-.btn.dark:hover:not(:disabled),.btn.primary:hover:not(:disabled){filter:brightness(1.12)}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,36,58,.12)}
-.field{border-radius:12px!important}
-/* Accessibility: visible focus, comfortable targets, reduced motion and transparency */
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-.sidebar :focus-visible{outline-color:#e1c27c}
+.tile:hover,.stat:hover{transform:translateY(-2px);box-shadow:0 2px 0 #e9e3d6,0 4px 0 #f1ece1,0 14px 26px rgba(20,23,28,.12)}
+/* Buttons: flat, square-cut, with a pressed edge */
+.btn{border-radius:4px!important;border:1px solid #d8d2c4!important;background:var(--paper)!important;color:#14171c!important;box-shadow:0 2px 0 #cfc8b8;transition:transform .1s ease,box-shadow .15s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 3px 0 #cfc8b8}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:0 0 0 #cfc8b8}
+.btn.dark{background:#17191d!important;border-color:#17191d!important;color:#fff!important;box-shadow:0 2px 0 #000}
+.btn.primary{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important;box-shadow:0 2px 0 #7f1a14}
+.btn.ghost{background:transparent!important;border-color:#c9c2b2!important;color:#14171c!important;box-shadow:none}
+.field{border-radius:4px!important}
+/* Hero stays a dark sheet so its white text keeps strong contrast */
+.hero{background:#17191d!important;border-color:#17191d!important;color:#eaf0f6;box-shadow:0 2px 0 #000,0 14px 26px rgba(20,23,28,.18)}
+.hero h1,.hero h2,.hero .title{color:#fff!important}
+.hero p{color:#d6d9df!important}
+.hero .btn:not(.primary):not(.dark){background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important;box-shadow:none}
+.hero .btn.primary{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
+/* Accessibility */
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sidebar :focus-visible{outline-color:#ffb4ae}
 @media (max-width:760px){
   .nav button{min-height:44px}
   .btn{min-height:40px}
 }
-/* Hero stays dark so its white text keeps strong contrast */
-.hero{background:linear-gradient(135deg,rgba(16,36,58,.94),rgba(24,53,80,.9))!important;border-color:rgba(255,255,255,.14)!important;color:#eaf0f6}
-.hero h1,.hero h2,.hero .title{color:#fff!important}
-.hero p{color:#c9d5e2!important}
-.hero .btn:not(.primary):not(.dark){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.32)!important}
-.hero .btn.primary{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-}
-@media (prefers-reduced-transparency:reduce){
-  .sidebar,.topbar,.panel,.stat,.tile,.resultcard,.notice,.guide,.hero,.chip,.flag,.toc,.reader,.field{
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important;
-  }
-  .sidebar{background:#10243a!important}
 }
 </style>
 
