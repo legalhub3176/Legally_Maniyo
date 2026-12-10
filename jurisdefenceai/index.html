@@ -626,5 +626,89 @@ function renderAll(){
 }
 renderAll();
 </script>
+<style id="art-theme">
+/* Illustrated page headers: small vector drawings with gentle looping motion (CSS and SVG only). */
+.pg-art{position:relative;display:flex;align-items:center;gap:18px;background:var(--paper);border:1px solid var(--edge);border-radius:6px;box-shadow:var(--cut);padding:16px 20px 16px 24px;margin:0 0 20px;overflow:hidden;--accent:#b3261e}
+.pg-art::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+.pg-art .pg-svg{flex:0 0 96px;width:96px;height:72px}
+.pg-art h2{margin:0 0 4px;font-size:1.25rem;color:#14171c}
+.pg-art p{margin:0;color:#4a4f57;font-size:.92rem;line-height:1.5}
+.pg-art .pg-tag{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+.pg-art .pg-dots{position:absolute;right:14px;top:12px;display:flex;gap:5px}
+.pg-art .pg-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.85}
+.pg-art .pg-dots i:nth-child(2){opacity:.45}.pg-art .pg-dots i:nth-child(3){opacity:.2}
+/* Accent colours per tab */
+.pg-acts{--accent:#b3261e}.pg-pdfs{--accent:#14171c}.pg-guides{--accent:#0d7a76}.pg-judgments{--accent:#b8860b}
+.pg-drafts{--accent:#2b5fa8}.pg-forms{--accent:#2e7d4f}.pg-bookmarks{--accent:#d88a1a}.pg-notes{--accent:#6b4fa0}
+.pg-offline{--accent:#3a5a78}.pg-calculators{--accent:#c4561a}.pg-contact{--accent:#b3261e}.pg-dashboard{--accent:#14171c}
+/* Motion */
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes flip{0%,30%{transform:scaleX(1)}50%,80%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes draw{0%{stroke-dashoffset:40}60%,100%{stroke-dashoffset:0}}
+@keyframes write{0%,100%{transform:translate(0,0) rotate(-20deg)}50%{transform:translate(8px,-3px) rotate(-14deg)}}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.7}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:rotate(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.a-swing{transform-origin:60px 18px;animation:swing 3.2s ease-in-out infinite}
+.a-flip{transform-origin:60px 50px;animation:flip 3s ease-in-out infinite}
+.a-bounce{animation:bounce 1.6s ease-in-out infinite}
+.a-draw{stroke-dasharray:40;animation:draw 3.6s ease-in-out infinite}
+.a-write{transform-origin:center;animation:write 2.4s ease-in-out infinite}
+.a-wave{transform-origin:left center;animation:wave 2s ease-in-out infinite}
+.a-twinkle{transform-origin:center;animation:twinkle 2.2s ease-in-out infinite}
+.a-ring{transform-origin:center;animation:ring 2.8s ease-in-out infinite}
+.a-pulse{animation:pulse 1.4s ease-in-out infinite}
+.a-float{animation:float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pg-art *{animation:none!important}}
+@media (max-width:760px){.pg-art{padding:14px 14px 14px 18px;gap:12px}.pg-art .pg-svg{flex-basis:72px;width:72px;height:56px}.pg-art h2{font-size:1.05rem}}
+</style>
+<script id="art-js">
+(function(){
+var INK="#14171c", PAPER="#fffdf8";
+var TAGS={dashboard:"Workspace",acts:"Legislation",pdfs:"Downloads",guides:"Guides",judgments:"Research",drafts:"Drafting",forms:"Official",bookmarks:"Saved",notes:"Private",offline:"Offline",calculators:"Tools",contact:"Enquiry"};
+function svg(inner){ return '<svg class="pg-svg" viewBox="0 0 120 90" aria-hidden="true" focusable="false">'+inner+'</svg>'; }
+var ART={
+ dashboard:{t:"Your legal workspace",p:"Bare Acts, guides, drafts and tools in one place.",
+   s:svg('<rect x="10" y="22" width="34" height="46" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path class="a-swing" d="M27 36h0" stroke="'+INK+'" stroke-width="2"/><path d="M18 38h18M18 46h18M18 54h12" stroke="#b3261e" stroke-width="2.4"/><g class="a-swing"><path d="M74 14v44" stroke="'+INK+'" stroke-width="2.5"/><path d="M56 26h36" stroke="'+INK+'" stroke-width="2.5"/><path d="M58 34l-6 14h12z M90 34l-6 14h12z" fill="#b3261e" stroke="'+INK+'" stroke-width="1.5"/></g><rect x="62" y="64" width="24" height="10" rx="2" fill="#14171c"/>')},
+ acts:{t:"Bare Acts Library",p:"Read each Act as its official PDF, with section text where it is reliable.",
+   s:svg('<path d="M60 22Q40 14 12 20V78Q40 72 60 82Z" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M60 22Q80 14 108 20V78Q80 72 60 82Z" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="2"/><path class="a-flip" d="M60 22Q72 16 84 18V76Q72 74 60 82Z" fill="#b3261e" stroke="'+INK+'" stroke-width="1.5"/><path d="M18 34h34M18 42h34M18 50h30M18 58h34M66 34h36M66 42h36M66 50h30" stroke="#9aa0a8" stroke-width="2"/>')},
+ pdfs:{t:"Free PDFs of Bare Acts",p:"Open or download any Act for study, including offline use.",
+   s:svg('<path d="M14 54h92v22H14z" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M14 54l10-12h72l10 12" fill="#e9e3d6" stroke="'+INK+'" stroke-width="2"/><g class="a-bounce"><path d="M60 10v32" stroke="#b3261e" stroke-width="5"/><path d="M48 32l12 14 12-14" fill="none" stroke="#b3261e" stroke-width="5" stroke-linejoin="round"/></g><path d="M24 66h30" stroke="#9aa0a8" stroke-width="3"/>')},
+ guides:{t:"Legal Guides",p:"Step-by-step checklists for common problems, one step at a time.",
+   s:svg('<rect x="26" y="12" width="60" height="70" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="2"/><rect x="42" y="8" width="28" height="10" rx="3" fill="#0d7a76"/><path d="M36 36l5 5 9-10" fill="none" stroke="#0d7a76" stroke-width="3" class="a-draw" pathLength="40"/><path d="M36 56l5 5 9-10" fill="none" stroke="#0d7a76" stroke-width="3" class="a-draw" pathLength="40" style="animation-delay:.6s"/><path d="M56 36h22M56 56h22" stroke="#9aa0a8" stroke-width="3"/>')},
+ judgments:{t:"Judgments & Research",p:"Landmark cases and study material from the library.",
+   s:svg('<path d="M60 14v56" stroke="'+INK+'" stroke-width="3"/><path d="M30 80h60" stroke="'+INK+'" stroke-width="3"/><g class="a-swing"><path d="M24 26h72" stroke="'+INK+'" stroke-width="3"/><path d="M26 26L14 52h24z M94 26L82 52h24z" fill="none" stroke="#b8860b" stroke-width="2.5"/><path d="M14 52h24M82 52h24" stroke="#b8860b" stroke-width="5" stroke-linecap="round"/></g>')},
+ drafts:{t:"Model Drafts",p:"Starting points for notices and applications. Check them before use.",
+   s:svg('<rect x="14" y="14" width="62" height="64" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M24 30h40M24 40h40M24 50h30M24 60h36" stroke="#9aa0a8" stroke-width="2.4"/><g class="a-write"><path d="M70 74l30-30 6 6-30 30-10 4z" fill="#2b5fa8" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/></g>')},
+ forms:{t:"Government Forms",p:"Official forms and portals, linked directly. We do not host them.",
+   s:svg('<path d="M14 76h92" stroke="'+INK+'" stroke-width="3"/><path d="M24 76V40L60 18l36 22v36" fill="#fff" stroke="'+INK+'" stroke-width="2"/><rect x="48" y="50" width="24" height="26" fill="#2e7d4f"/><path d="M34 46h14v12H34z" fill="#e9e3d6" stroke="'+INK+'" stroke-width="1.5"/><path d="M76 14v26" stroke="'+INK+'" stroke-width="2"/><path class="a-wave" d="M76 14h16l-4 5 4 5H76z" fill="#2e7d4f"/>')},
+ bookmarks:{t:"Bookmarks & Saved",p:"Sections and pages you saved for quick return.",
+   s:svg('<path d="M34 12h52v70L60 66 34 82z" fill="#d88a1a" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path class="a-twinkle" d="M60 26l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/>')},
+ notes:{t:"My Legal Notes",p:"Private notes for your cases and your reading.",
+   s:svg('<rect x="22" y="12" width="60" height="70" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M22 22h60" stroke="#6b4fa0" stroke-width="2"/><path class="a-draw" d="M32 38h38M32 50h30M32 62h34" stroke="#6b4fa0" stroke-width="3" pathLength="40"/><circle cx="26" cy="16" r="2" fill="'+INK+'"/>')},
+ offline:{t:"Offline Library",p:"Material you can use without internet, once saved.",
+   s:svg('<path d="M32 62a18 18 0 0 1 2-35 26 26 0 0 1 50 6 16 16 0 0 1-4 29z" fill="#fff" stroke="'+INK+'" stroke-width="2"/><g class="a-bounce"><path d="M60 36v24" stroke="#3a5a78" stroke-width="4"/><path d="M50 52l10 10 10-10" fill="none" stroke="#3a5a78" stroke-width="4" stroke-linejoin="round"/></g><path d="M22 76h76" stroke="#9aa0a8" stroke-width="2"/>')},
+ calculators:{t:"Legal Calculators",p:"Court fee, limitation and date tools. Results need checking.",
+   s:svg('<rect x="28" y="10" width="64" height="74" rx="6" fill="#fff" stroke="'+INK+'" stroke-width="2"/><rect x="36" y="18" width="48" height="16" rx="2" fill="#e9e3d6" stroke="'+INK+'" stroke-width="1.5"/><g fill="#c4561a"><circle class="a-pulse" cx="42" cy="50" r="4"/><circle class="a-pulse" cx="60" cy="50" r="4" style="animation-delay:.3s"/><circle class="a-pulse" cx="78" cy="50" r="4" style="animation-delay:.6s"/><circle class="a-pulse" cx="42" cy="66" r="4" style="animation-delay:.9s"/><circle class="a-pulse" cx="60" cy="66" r="4" style="animation-delay:.2s"/><circle class="a-pulse" cx="78" cy="66" r="4" style="animation-delay:.5s"/></g>')},
+ contact:{t:"Contact JurisDefenceAI",p:"Send an enquiry to the advocate's office.",
+   s:svg('<g class="a-ring"><path d="M30 18l10-4 8 18-8 6c4 9 10 15 19 19l6-8 18 8-4 10c-26 4-60-30-49-49z" fill="#fff" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/></g><path d="M80 16q8 8 0 16M88 10q14 14 0 28" fill="none" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/>')}
+};
+function build(){
+  Object.keys(ART).forEach(function(k){
+    var sec=document.getElementById("page-"+k); if(!sec) return;
+    if(sec.querySelector(".pg-art")) return;
+    var a=ART[k];
+    var div=document.createElement("div");
+    div.className="pg-art pg-"+k;
+    div.innerHTML=a.s+'<div><span class="pg-tag">'+(TAGS[k]||"")+'</span><h2>'+a.t+'</h2><p>'+a.p+'</p></div><div class="pg-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+    sec.insertBefore(div, sec.firstChild);
+  });
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
 </body>
 </html>
