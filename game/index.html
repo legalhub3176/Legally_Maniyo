@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legally Maniyo | Play as Junior</title>
+<meta name="description" content="Play as Junior: a courtroom and city game for law students. Take client files, examine witnesses, argue in court and build your career.">
+<style>
+:root{--bg:#0e1420;--panel:#171f30;--fg:#f1efe8;--muted:#9aa3b5;--accent:#e0b04a;--danger:#e05a5a;--ok:#5ac48a}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;gap:12px;pointer-events:none;font-size:14px}
+#hud b{color:var(--accent)}
+#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--panel);border:1px solid #2a3550;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;display:none;box-shadow:0 10px 30px #0008}
+#msg .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;background:var(--accent);color:#1a1404;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+button.alt{background:#2a3550;color:var(--fg)}
+#help{position:fixed;left:16px;bottom:16px;font-size:12px;color:var(--muted);pointer-events:none}
+#joy{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;touch-action:none;display:none;z-index:5}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#e0b04a;opacity:.9;pointer-events:none}
+#act{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;padding:0;font-size:16px;display:none;z-index:5;touch-action:manipulation}
+@media (pointer:coarse){#joy,#act{display:block}#help{display:none}#msg{top:70px;bottom:auto}}
+#title{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;flex-direction:column;gap:14px;text-align:center;padding:16px}
+#title h1{margin:0;font-size:clamp(28px,6vw,48px);color:var(--accent);letter-spacing:.5px}
+#title p{margin:0;color:var(--muted);max-width:460px;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div>Legally_Maniyo &middot; Cases won: <b id="won">0</b> &middot; Earnings: <b id="cash">&#8377;0</b></div><div id="where"></div><div style="pointer-events:auto;display:flex;gap:6px"><button id="snd" class="alt" style="padding:6px 10px;font-size:12px">Music: on</button><button id="tut" class="alt" style="padding:6px 10px;font-size:12px">Tutorial</button></div></div>
+<div id="help">WASD / arrows: walk &middot; E / tap action: enter a building &middot; Esc: close</div>
+<div id="joy"><div id="knob"></div></div>
+<button id="act">Action</button>
+<div id="msg"></div>
+<div id="title"><h1>Legally_Maniyo</h1><p>You are a junior lawyer. Clients bring you their case files. Visit the police station, consult your client, argue in court and build your career.</p><button id="start">Start</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1420);
+scene.fog = new THREE.Fog(0x0e1420, 60, 150);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
+scene.add(new THREE.HemisphereLight(0xdde6ff, 0x222230, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(30, 50, 20); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:150});
+scene.add(sun);
+
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+addEventListener("resize",resize); resize();
+
+const mat = (c,r=0.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function box(w,h,d,c,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
+
+// ---------- City ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200), mat(0x4f8a3e,1));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+// Concrete roads with lane dashes
+const roadCol=0x8d9096;
+function roadBox(x1,z1,x2,z2){
+  const horiz=Math.abs(x2-x1)>Math.abs(z2-z1);
+  const cx=(x1+x2)/2, cz=(z1+z2)/2, len=horiz?Math.abs(x2-x1):Math.abs(z2-z1);
+  if(horiz) box(len,0.06,4,roadCol,cx,0.03,cz); else box(4,0.06,len,roadCol,cx,0.03,cz);
+  for(let d=-len/2+2; d<len/2-1; d+=4){ if(horiz) box(1.6,0.07,0.15,0xf2f2f2,cx+d,0.04,cz); else box(0.15,0.07,1.6,0xf2f2f2,cx,0.04,cz+d); }
+}
+roadBox(-60,-19,60,-19); roadBox(0,-19,0,15); roadBox(-40,-19,-40,65); roadBox(40,-19,40,30);
+// Direction signs
+function sign(text,x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(0.18,2.2,0.18,0x555a62,0,1.1,0,g);label(text,"#ffffff",g,2.9);}
+sign("← Police Station",-4,-17); sign("High Court →",4,-17); sign("Bar Office ↓",2,-8);
+// Compounds: walled areas with a building, each for an authority
+const compounds = [];
+function compound(name,x,z,color,build){
+  const g = new THREE.Group(); g.position.set(x,0,z); scene.add(g);
+  const s=14; const wh=1.2;
+  box(s,wh,0.4,0x9aa3b5,0,wh/2,-s/2,g); box(s,wh,0.4,0x9aa3b5,0,wh/2,s/2,g);
+  box(0.4,wh,s,0x9aa3b5,-s/2,wh/2,0,g); box(0.4,wh,s,0x9aa3b5,s/2,wh/2,0,g);
+  box(s-0.2,0.05,s-0.2,0x59606e,0,0.03,0,g);
+  build(g);
+  const id = {name,x,z,half:s/2,group:g};
+  compounds.push(id); return id;
+}
+function label(text,color,parent,y=7){
+  const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");
+  x.fillStyle="#000a";x.fillRect(0,0,512,96);x.fillStyle=color;x.font="bold 40px sans-serif";x.textAlign="center";x.fillText(text,256,62);
+  const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));
+  s.scale.set(7,1.3,1);s.position.set(0,y,0);parent.add(s);
+}
+const policeB = (g)=>{box(9,4,6,0x2b4a7a,0,2,0,g); box(2.2,2.8,0.3,0x1a2a44,0,1.4,3.1,g); label("POLICE STATION","#8ec5ff",g,6);};
+const courtB  = (g)=>{box(11,6,8,0xd9cbb0,0,3,0,g); box(3,4,0.5,0x7a5a3a,0,2,4.2,g); box(0.6,2.2,0.6,0xc8a951,-1,7.2,0,g); label("HIGH COURT","#ffd98a",g,8);};
+const officeB = (g)=>{box(8,5,6,0x5a3c2a,0,2.5,0,g); box(2,2.6,0.3,0x2a1c12,0,1.3,3.1,g); box(3.5,0.4,0.3,0xe0b04a,0,4.2,3.1,g); label("BAR OFFICE","#e0b04a",g,7);};
+const cPolice = compound("Police", -26, -26, 0, policeB);
+const cCourt  = compound("High Court", 26, -26, 0, courtB);
+const cOffice = compound("Bar Office", 0, 22, 0, officeB);
+// Decorative houses elsewhere
+const housePal=[0xb36b4f,0x6f8fa6,0xc6a969,0x7b9e7b,0x9c7aa8];
+for(let i=0;i<14;i++){
+  const x=-70+(i%7)*22, z=i<7?42:-60;
+  if(Math.abs(x)<12&&Math.abs(z)<30)continue;
+  box(7+(i%3),5+(i%4)*2,7,housePal[i%housePal.length],x,3,z);
+}
+
+// ---------- Greenery: trees, river, ponds ----------
+const inCompound=(x,z)=>compounds.some(c=>Math.abs(x-c.x)<9&&Math.abs(z-c.z)<9);
+function tree(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);box(0.45,2.6,0.45,0x6b4a2a,0,1.3,0,g);const c=new THREE.Mesh(new THREE.SphereGeometry(1.8,18,14),mat(0x2f7a32,0.9));c.position.y=3.6;c.castShadow=true;g.add(c);scene.add(g);}
+for(let i=0;i<70;i++){
+  const x=((i*37)%170)-85, z=((i*53)%170)-85;
+  if(inCompound(x,z)||Math.abs(z)<6||Math.abs(z-75)<7||Math.abs(z+60)<7||Math.abs(z-42)<6)continue;
+  if(Math.hypot(x+55,z-10)<6||Math.hypot(x-55,z-15)<7||Math.hypot(x+10,z+55)<5)continue;
+  tree(x,z,0.8+(i%4)*0.15);
+}
+const river=new THREE.Mesh(new THREE.PlaneGeometry(200,7),mat(0x2a6fa8,0.15,0.2));river.rotation.x=-Math.PI/2;river.position.set(0,0.05,75);river.receiveShadow=true;scene.add(river);
+for(const [x,z,r] of [[-55,10,6],[55,15,7],[-10,-55,5]]){const p=new THREE.Mesh(new THREE.CircleGeometry(r,32),mat(0x2b5f8a,0.1,0.3));p.rotation.x=-Math.PI/2;p.position.set(x,0.06,z);scene.add(p);}
+
+// ---------- People (realistic proportions, costumed) ----------
+function person({skin=0xd9a77e,hair=0x2a1d14,top=0x222,bottom=0x222,shoes=0x111,gown=false,hat=null,hairLen=0.3}={}){
+  const g=new THREE.Group();
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.22,20,16),mat(skin,0.6)); head.position.y=1.62; head.castShadow=true; g.add(head);
+  const hr=new THREE.Mesh(new THREE.SphereGeometry(0.235,20,12,0,Math.PI*2,0,Math.PI*0.55),mat(hair,0.9)); hr.position.y=1.66; g.add(hr);
+  box(0.16,0.2,0.16,skin,0,1.36,0,g);
+  if(gown){ const b=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.2,20),mat(top,0.9)); b.position.y=0.8; b.castShadow=true; g.add(b); }
+  else{
+    box(0.5,0.7,0.28,top,0,1.0,0,g);
+    box(0.13,0.7,0.14,top,-0.33,1.0,0,g); box(0.13,0.7,0.14,top,0.33,1.0,0,g);
+    box(0.17,0.7,0.17,bottom,-0.13,0.35,0,g); box(0.17,0.7,0.17,bottom,0.13,0.35,0,g);
+  }
+  box(0.3,0.1,0.3,shoes,-0.13,0.05,0.04,g); box(0.3,0.1,0.3,shoes,0.13,0.05,0.04,g);
+  if(hat){ const h=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.26,0.08,20),mat(hat,0.6)); h.position.y=1.84; g.add(h); }
+  g.userData.parts={head};
+  return g;
+}
+const costumes = {
+  lawyer:  {top:0x1a1a1a,bottom:0x1a1a1a,gown:false},
+  judge:   {top:0x1d1410,gown:true,hat:null,hair:0xbfbfbf},
+  police:  {top:0x2a4a7a,bottom:0x1d2d48,hat:0x14213a},
+  accused: {top:0xe06a1a,bottom:0xe06a1a,shoes:0x333},
+  witness: {top:0x6b8f4e,bottom:0x3b3b3b},
+  client:  {top:0x8c4a7a,bottom:0x2e2e3a},
+  prosec:  {top:0x35485e,bottom:0x222}
+};
+const ROLE_TAG={lawyer:"ADVOCATE",police:"POLICE",accused:"ACCUSED",witness:"WITNESS",client:"CLIENT",prosec:"PROSECUTOR",judge:"JUDGE"};
+function nameShirt(text){const c=document.createElement("canvas");c.width=256;c.height=128;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,256,128);x.fillStyle="#111";x.font="bold 30px sans-serif";x.textAlign="center";x.fillText(text,128,58);x.fillStyle="#666";x.font="18px sans-serif";x.fillText("(fictional)",128,96);const t=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.18),new THREE.MeshStandardMaterial({map:t,roughness:0.8}));}
+function make(role,opt={}){
+  const g=person({...costumes[role],...opt});
+  if(!costumes[role].gown){const p=nameShirt(opt.name||ROLE_TAG[role]);p.position.set(0,1.02,0.151);g.add(p);}
+  return g;
+}
+
+// Player lawyer
+const player = make("lawyer",{hair:0x111111});
+player.position.set(0,0,0); scene.add(player);
+let pvel = new THREE.Vector3();
+
+// Office: client and file
+const client = make("client",{skin:0xc68a5c,hair:0x0d0d0d});
+client.position.set(-2,0,20); scene.add(client);
+const officeNPC = [make("witness",{skin:0xe2b08c,hair:0x6b4a2a})];
+officeNPC[0].position.set(4,0,19); scene.add(officeNPC[0]);
+
+// Court scene (inside court compound, hidden until entering)
+const courtGroup = new THREE.Group(); courtGroup.position.set(26,0,-26); scene.add(courtGroup);
+// Judge bench, witness box, tables, gallery
+box(6,1.2,1.5,0x4a2e1a,0,0.6,-5,courtGroup);
+const judge = make("judge",{skin:0xd3a383,hair:0xbfbfbf}); judge.position.set(0,1.2,-5.8); judge.rotation.y=0; courtGroup.add(judge);
+const witnessNPC = make("witness",{skin:0xb37a52,hair:0x1a1208}); witnessNPC.position.set(-4,0,-1); witnessNPC.rotation.y=Math.PI/2; courtGroup.add(witnessNPC);
+box(2.2,1.1,1,0x5b3b20,-4,0.55,-1.5,courtGroup);
+const prosec = make("prosec",{skin:0xe8b994,hair:0x3a2a1a}); prosec.position.set(4,0,-1); prosec.rotation.y=-Math.PI/2; courtGroup.add(prosec);
+const accused = make("accused",{skin:0xa9744d,hair:0x111}); accused.position.set(-2,0,2); courtGroup.add(accused);
+const policeC = make("police",{skin:0x8a5a3a,hair:0x111,hat:0x14213a}); policeC.position.set(-3.2,0,2.6); courtGroup.add(policeC);
+const clientC = make("client",{skin:0xc68a5c,hair:0x0d0d0d}); clientC.position.set(2.4,0,2.2); courtGroup.add(clientC);
+const lawyerC = make("lawyer",{skin:0x9b6a46,hair:0x111}); lawyerC.position.set(0.8,0,1); courtGroup.add(lawyerC);
+box(9,0.2,0.2,0x6a4a2a,0,2.3,-7.2,courtGroup);
+for(let i=0;i<8;i++){const s=make(["witness","client","police"][i%3],{skin:[0xe2b08c,0xc68a5c,0x8a5a3a][i%3]});s.position.set(-5+i*1.4,0,7.5);courtGroup.add(s);}
+
+// Police station interior spot: a witness to examine
+const policeWitness = make("witness",{skin:0xd9a77e,hair:0x3a2a1a}); policeWitness.position.set(-26,0,-18); scene.add(policeWitness);
+const policeOfficer = make("police",{skin:0x8a5a3a,hair:0x111,hat:0x14213a}); policeOfficer.position.set(-22,0,-24); scene.add(policeOfficer);
+const policeVan = new THREE.Group(); policeVan.position.set(-34,0,-14); scene.add(policeVan);
+box(4,2.2,2,0xf2f2f2,0,1.3,0,policeVan); box(1.5,1.4,1.9,0x2a4a7a,2.6,1,0,policeVan); box(0.3,0.5,0.3,0x8ec5ff,-1,2.3,0.6,policeVan);
+
+// ---------- Game state ----------
+const state = {mode:"title", won:0, cash:0, case:null, inv:{}, stepIdx:0, score:0, zone:null, inCourt:false, busy:false};
+const ITEMS = [
+  {id:"lawbooks", name:"Law books set", price:15000},
+  {id:"office",   name:"Own office (Bar Office suite)", price:250000},
+  {id:"bike",     name:"Super bike", price:300000},
+  {id:"car",      name:"Mercedes car", price:900000},
+  {id:"house",    name:"House", price:4500000}
+];
+const fmt = n => "₹" + n.toLocaleString("en-IN");
+function updateHUD(){
+  document.getElementById("won").textContent = state.won;
+  document.getElementById("cash").textContent = fmt(state.cash);
+  document.getElementById("where").textContent = state.zone ? state.zone : "";
+}
+const msgEl = document.getElementById("msg");
+function say(text, buttons=[]){
+  msgEl.innerHTML = "";
+  const p=document.createElement("div"); p.textContent=text; msgEl.appendChild(p);
+  const row=document.createElement("div"); row.className="btns";
+  buttons.forEach(b=>{const el=document.createElement("button"); if(b.alt)el.className="alt"; el.textContent=b.label; el.onclick=()=>{b.run();}; row.appendChild(el);});
+  if(!buttons.length){const el=document.createElement("button"); el.className="alt"; el.textContent="Close"; el.onclick=closeMsg; row.appendChild(el);}
+  msgEl.appendChild(row); msgEl.style.display="block";
+}
+function closeMsg(){msgEl.style.display="none";}
+
+// ---------- Cases ----------
+const CASES = [
+  {title:"Stolen scooter", client:"Ravi, a delivery rider", charge:"Theft of a two-wheeler", witnessClaim:"I saw the accused ride it away at 9 pm.", facts:["A CCTV clip shows a different person.","The accused was at work until 10 pm."], fee:40000},
+  {title:"Shop dispute", client:"Meena, shop owner", charge:"Cheating and breach of contract", witnessClaim:"The shop owner promised a refund in writing.", facts:["No written receipt was ever produced.","Bank records show the refund was paid."], fee:60000}
+];
+const QUESTIONS = [
+  {q:"Witness: 'Are you sure of the time?' (Cross-examine)", good:"Ask how the witness could see the clock from that distance.", score:2},
+  {q:"Witness: 'I am certain.' (Cross-examine)", good:"Ask the witness to describe the accused's clothing.", score:1},
+  {q:"Police: 'The arrest followed a valid search.' (Challenge it)", good:"Point to the missing search memo.", score:2}
+];
+let caseIdx = 0;
+
+// ---------- Flow ----------
+function startCase(){
+  state.case = {...CASES[caseIdx % CASES.length], stage:0, points:0};
+  say(`New file in your hand: "${state.case.title}". Client: ${state.case.client}. Charge: ${state.case.charge}. Consult your client, then visit the Police Station and the High Court.`, [
+    {label:"Consult client", run:()=>{closeMsg(); consult();}},
+    {label:"Review file", alt:true, run:()=>{closeMsg(); say(`Witness claim: "${state.case.witnessClaim}"\nFacts in your favour: ${state.case.facts.join(" ")}`);}}
+  ]);
+}
+function consult(){
+  const c=state.case;
+  say(`${c.client} explains the situation and trusts you with the case. Your advice: ${c.facts[0]} We should go to the police station to examine the witness first.`, [
+    {label:"Go to Police Station", run:()=>{closeMsg(); say("You are at the Police Station. Examine the witness.",[{label:"Examine witness", run:()=>{closeMsg(); examineWitness();}}]);}}
+  ]);
+}
+function examineWitness(){
+  const c=state.case;
+  say(`Witness: "${c.witnessClaim}"`, [
+    {label:"Ask about the timing", run:()=>{c.points+=2; c.examined=true; closeMsg(); say("Good. The witness hesitates. +2 points.", [{label:"Next", run:()=>{closeMsg(); goCourt();}}]);}},
+    {label:"Ask about the clothing", alt:true, run:()=>{c.points+=1; c.examined=true; closeMsg(); say("Partly useful. +1 point.", [{label:"Next", run:()=>{closeMsg(); goCourt();}}]);}}
+  ]);
+}
+function goCourt(){
+  state.inCourt = true; state.zone="High Court";
+  say("Court is in session. Judge: 'Counsel, present your argument.'", [
+    {label:"Argue", run:()=>{closeMsg(); argue();}}
+  ]);
+  updateHUD();
+}
+function argue(){
+  const c=state.case;
+  const q=QUESTIONS[caseIdx % QUESTIONS.length];
+  say(`Counter-argument: ${q.q}`, [
+    {label:"Make the strong point", run:()=>{c.points+=q.score; closeMsg(); verdict();}},
+    {label:"Make a weak point", alt:true, run:()=>{closeMsg(); verdict();}}
+  ]);
+}
+function verdict(){
+  const c=state.case;
+  const won = c.points>=3;
+  if(won){
+    state.won++; state.cash += c.fee;
+    say(`Verdict: the accused is acquitted. Your fee: ${fmt(c.fee)}. The judge stands and congratulates you on the argument.`, [
+      {label:"Thank the judge", run:()=>{closeMsg(); judgeBow();}},
+      {label:"Buy from Bar Office", alt:true, run:()=>{closeMsg(); shop();}}
+    ]);
+    caseIdx++;
+  } else {
+    say("Verdict: the court rules against the accused, but not with strong grounds. Your fee is smaller this time.", [
+      {label:"Next case", run:()=>{closeMsg(); caseIdx++; state.cash+=Math.floor(c.fee/3); startCase();}}
+    ]);
+  }
+  state.inCourt=false; state.zone=null; state.case=null; updateHUD();
+}
+function judgeBow(){
+  // judge stands and bows
+  let t=0; const base=judge.position.y;
+  const tick=()=>{t+=0.03; judge.position.y=base+Math.sin(Math.min(t,Math.PI))*0.25; judge.rotation.x=-Math.sin(Math.min(t,Math.PI))*0.3; if(t<Math.PI*2) requestAnimationFrame(tick); else {judge.position.y=base;judge.rotation.x=0;}};
+  tick();
+}
+function shop(){
+  const rows = ITEMS.map(it=>{
+    const owned=state.inv[it.id]; return `${it.name}: ${owned?"owned":fmt(it.price)}`;
+  }).join("\n");
+  say(`Your earnings: ${fmt(state.cash)}\n${rows}`, ITEMS.filter(it=>!state.inv[it.id]).map(it=>({label:`Buy ${it.name}`, run:()=>{
+    if(state.cash<it.price){say("Not enough earnings. Win more cases.");return;}
+    state.cash-=it.price; state.inv[it.id]=true; if(vehicles[it.id]) spawnVehicle(it.id); updateHUD(); closeMsg(); say(`Bought: ${it.name}. It is parked near the main crossroads. Walk up to it and press E (or Action) to ride.`);
+  }})).concat([{label:"Close", alt:true, run:closeMsg}]));
+}
+
+// ---------- Interaction ----------
+const keys={};
+// Touch controls: joystick for walking, Action button for E
+const touch={dx:0,dz:0};
+const joy=document.getElementById("joy"), knob=document.getElementById("knob");
+let joyId=null, jcx=0, jcy=0; const JR=50;
+function joyMove(e){let x=e.clientX-jcx,y=e.clientY-jcy;const d=Math.hypot(x,y);const k=d>JR?JR/d:1;x*=k;y*=k;knob.style.transform=`translate(${x}px,${y}px)`;touch.dx=x/JR;touch.dz=y/JR;}
+joy.addEventListener("pointerdown",e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);const r=joy.getBoundingClientRect();jcx=r.left+r.width/2;jcy=r.top+r.height/2;joyMove(e);e.preventDefault();});
+joy.addEventListener("pointermove",e=>{if(e.pointerId===joyId)joyMove(e);});
+const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;touch.dx=0;touch.dz=0;knob.style.transform="translate(0,0)";}};
+joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
+document.getElementById("act").addEventListener("pointerdown",e=>{e.preventDefault();interact();});
+addEventListener("keydown",e=>{keys[e.code]=true; if(e.code==="KeyE")interact(); if(e.code==="Escape")closeMsg();});
+addEventListener("keyup",e=>{keys[e.code]=false;});
+function interact(){
+  if(state.vehicle){dismountVehicle(); return;}
+  for(const id of Object.keys(vehicles)){
+    const v=vehicles[id];
+    if(v.mesh && state.inv[id] && v.mesh.position.distanceTo(player.position)<4){mountVehicle(id); return;}
+  }
+  const p=player.position;
+  const near = compounds.find(c=>Math.abs(p.x-c.x)<c.half+1.5 && Math.abs(p.z-c.z)<c.half+1.5);
+  if(!near){say("Walk up to a compound: Police Station, High Court or Bar Office.");return;}
+  if(near===cOffice){
+    if(!state.case){ say(`${client.userData?"":""}A client arrives with a case file and hands it to you.`, [{label:"Accept the file", run:()=>{closeMsg(); startCase();}}]); }
+    else { state.zone="Bar Office"; shop(); }
+  } else if(near===cPolice){
+    if(!state.case){say("No file yet. Get a case from the Bar Office first.");return;}
+    say("Police Station: you may examine the witness here.", [{label:"Examine witness", run:()=>{closeMsg(); examineWitness();}}]);
+  } else if(near===cCourt){
+    if(!state.case){say("No case to argue. Get a file from the Bar Office first.");return;}
+    goCourt();
+  }
+}
+document.getElementById("start").onclick=()=>{document.getElementById("title").style.display="none"; state.mode="play"; startMusic(); showTutorial(0);};
+
+// ---------- Navigation: gold arrow and beacon to the next place ----------
+const navGroup=new THREE.Group();
+const navCone=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.4,16),new THREE.MeshStandardMaterial({color:0xffc83d,emissive:0x553300,roughness:0.4}));
+navCone.rotation.x=Math.PI/2; navGroup.add(navCone); scene.add(navGroup);
+const beacon=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,25,12),new THREE.MeshBasicMaterial({color:0xffc83d,transparent:true,opacity:0.25}));
+beacon.position.y=12.5; scene.add(beacon);
+function currentTarget(){
+  if(!state.case) return {x:cOffice.x,z:cOffice.z,name:"Bar Office"};
+  if(!state.case.examined) return {x:cPolice.x,z:cPolice.z,name:"Police Station"};
+  return {x:cCourt.x,z:cCourt.z,name:"High Court"};
+}
+
+// ---------- Soft background music (generated, quiet) ----------
+let audioCtx=null, musicGain=null, musicOn=true;
+function startMusic(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    if(musicGain) return;
+    musicGain=audioCtx.createGain(); musicGain.gain.value=0; musicGain.connect(audioCtx.destination);
+    musicGain.gain.linearRampToValueAtTime(musicOn?0.05:0,audioCtx.currentTime+3);
+    const chords=[[57,60,64],[53,57,60],[55,59,62],[52,55,59]];
+    let step=0;
+    const play=()=>{
+      const t=audioCtx.currentTime, ch=chords[step++%chords.length];
+      ch.forEach((n,i)=>{
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type="sine"; o.frequency.value=440*Math.pow(2,(n-69)/12);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.4,t+1.5); g.gain.linearRampToValueAtTime(0,t+4);
+        o.connect(g); g.connect(musicGain); o.start(t+i*0.05); o.stop(t+4.2);
+      });
+      setTimeout(play,3800);
+    };
+    play();
+  }catch(e){}
+}
+document.getElementById("snd").onclick=e=>{
+  musicOn=!musicOn; e.currentTarget.textContent=musicOn?"Music: on":"Music: off";
+  if(musicGain&&audioCtx) musicGain.gain.setTargetAtTime(musicOn?0.05:0,audioCtx.currentTime,0.3);
+};
+
+// ---------- Tutorial ----------
+const TUT=[
+  "Welcome to Legally_Maniyo. Walk with the joystick, or WASD on a keyboard. The gold arrow above you always points to your next place.",
+  "Concrete roads and signs show the way. The top bar shows the name of the next place and how far away it is.",
+  "Step 1: walk south to the BAR OFFICE. Press E (or Action) to take a client's case file.",
+  "Step 2: walk west to the POLICE STATION. Press E (or Action) to examine the witness. Pick the sharper question for more points.",
+  "Step 3: walk east to the HIGH COURT. Press E (or Action) to argue. Score 3 or more points to win the case.",
+  "Step 4: win, and your fee is added to your earnings. Return to the BAR OFFICE to buy law books, an office, a car or a house."
+];
+function showTutorial(i=0){
+  if(i>=TUT.length){closeMsg(); say("Tutorial complete. Go to the Bar Office to take your first case.",[{label:"Play", run:closeMsg}]); return;}
+  say(`Tutorial ${i+1} of ${TUT.length}: ${TUT[i]}`,[
+    {label:i===TUT.length-1?"Finish":"Next", run:()=>{closeMsg(); showTutorial(i+1);}},
+    {label:"Skip", alt:true, run:closeMsg}
+  ]);
+}
+document.getElementById("tut").onclick=()=>showTutorial(0);
+
+// ---------- Vehicles: Mercedes car and super bike ----------
+const vehicles={
+  car:{label:"Mercedes car", speed:13, pos:[6,-7], build:buildCar, mesh:null},
+  bike:{label:"Super bike", speed:17, pos:[-6,-7], build:buildBike, mesh:null}
+};
+function buildCar(){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.7,4.4),mat(0xc9ced6,0.35,0.6)); body.position.y=0.7; body.castShadow=true; g.add(body);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.65,2.2),mat(0x1d2633,0.2,0.5)); cabin.position.set(0,1.35,-0.2); cabin.castShadow=true; g.add(cabin);
+  const tyre=mat(0x111111,0.9);
+  for(const [x,z] of [[-1.15,1.4],[1.15,1.4],[-1.15,-1.4],[1.15,-1.4]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.35,20),tyre);w.rotation.z=Math.PI/2;w.position.set(x,0.42,z);w.castShadow=true;g.add(w);}
+  const star=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.06,20),mat(0xdfe3ea,0.2,0.9)); star.rotation.x=Math.PI/2; star.position.set(0,0.95,2.22); g.add(star);
+  return g;
+}
+function buildBike(){
+  const g=new THREE.Group();
+  const tyre=mat(0x111111,0.9);
+  for(const z of [-0.9,0.9]){const w=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.18,20),tyre);w.rotation.x=Math.PI/2;w.position.set(0,0.4,z);w.castShadow=true;g.add(w);}
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.35,1.9),mat(0xd0202a,0.3,0.3)); frame.position.set(0,0.75,0); frame.castShadow=true; g.add(frame);
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.12,0.6),mat(0x111111,0.7)); seat.position.set(0,1.0,-0.2); g.add(seat);
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.08,0.08),mat(0x222222,0.4)); bar.position.set(0,1.2,0.75); g.add(bar);
+  return g;
+}
+function spawnVehicle(id){
+  const v=vehicles[id];
+  if(!v.mesh){v.mesh=v.build(); v.mesh.position.set(v.pos[0],0,v.pos[1]); scene.add(v.mesh);}
+}
+function mountVehicle(id){
+  state.vehicle=id; player.visible=false;
+  const v=vehicles[id]; v.mesh.position.copy(player.position); v.mesh.rotation.y=player.rotation.y;
+  say(`You are riding the ${v.label}. Use WASD or the joystick to drive. Press E (or Action) near it to get off.`);
+}
+function dismountVehicle(){
+  state.vehicle=null; player.visible=true;
+  player.position.x=Math.max(-90,Math.min(90,player.position.x+2.5));
+  closeMsg();
+}
+
+// ---------- Loop ----------
+const clock=new THREE.Clock();
+const walkSpeed=6;
+function animate(){
+  const dt=Math.min(clock.getDelta(),0.05);
+  if(state.mode==="play" && !state.inCourt && msgEl.style.display!=="block"){
+    const tm=Math.hypot(touch.dx,touch.dz)<0.15;
+    let dx=tm?0:touch.dx, dz=tm?0:touch.dz;
+    if(keys.KeyW||keys.ArrowUp)dz-=1; if(keys.KeyS||keys.ArrowDown)dz+=1;
+    if(keys.KeyA||keys.ArrowLeft)dx-=1; if(keys.KeyD||keys.ArrowRight)dx+=1;
+    const l=Math.hypot(dx,dz)||1; dx/=l; dz/=l;
+    const moving = dx||dz;
+    if(moving){ const spd=state.vehicle?vehicles[state.vehicle].speed:walkSpeed; player.position.x+=dx*spd*dt; player.position.z+=dz*spd*dt; player.rotation.y=Math.atan2(dx,dz); }
+    player.position.x=Math.max(-90,Math.min(90,player.position.x));
+    player.position.z=Math.max(-90,Math.min(90,player.position.z));
+    // bob
+    player.position.y = moving ? Math.abs(Math.sin(clock.elapsedTime*10))*0.05 : 0;
+  }
+  // camera follows player
+  const tgt=player.position;
+  const desired = new THREE.Vector3(tgt.x, tgt.y+9, tgt.z+13);
+  camera.position.lerp(desired, 1-Math.pow(0.001,dt));
+  camera.lookAt(tgt.x, tgt.y+1.2, tgt.z);
+  // ride-along: the vehicle follows the lawyer while driving
+  if(state.vehicle){const v=vehicles[state.vehicle]; v.mesh.position.set(player.position.x,player.position.y,player.position.z); v.mesh.rotation.y=player.rotation.y;}
+  // navigation arrow and beacon
+  const tg=currentTarget();
+  const tdx=tg.x-player.position.x, tdz=tg.z-player.position.z, tdist=Math.hypot(tdx,tdz)||1;
+  const showNav = state.mode==="play" && !state.inCourt && tdist>5;
+  navGroup.visible=showNav;
+  if(showNav){
+    navGroup.position.set(player.position.x+tdx/tdist*2.5, 2.6+Math.sin(clock.elapsedTime*3)*0.2, player.position.z+tdz/tdist*2.5);
+    navGroup.rotation.y=Math.atan2(tdx,tdz);
+  }
+  beacon.position.set(tg.x,12.5,tg.z);
+  if(state.mode==="play" && !state.inCourt) document.getElementById("where").textContent=`Next: ${tg.name} · ${Math.round(tdist)} m`;
+  // court focus
+  if(state.inCourt){
+    camera.position.lerp(new THREE.Vector3(26,6,-16),0.08);
+    camera.lookAt(26,1.6,-22);
+  }
+  // sway NPCs idly
+  client.position.y=0; accused.position.y=0;
+  renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+}
+updateHUD();
+animate();
+</script>
+</body>
+</html>
