@@ -22,12 +22,13 @@ OUT = os.path.join(ROOT, "jurisdefenceai", "search")
 SOURCES = {}
 
 HEADING = re.compile(r"^\s{0,12}(\d{1,4}[A-Z]{0,2})\.\s+([A-Z][^\n]{2,120})$")
-MAX_SECTION_CHARS = 4000
+MAX_SECTION_CHARS = 30000
 
 
 def clean(text):
     text = text.replace("\f", "\n").replace("\r", "")
     text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"IndiaCode\s*\d+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
