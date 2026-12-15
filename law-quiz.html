@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>કાયદા ક્વિઝ — પૂર્વાવલોકન</title>
+<style>
+  :root{
+    --ink:#111827; --muted:#374151; --accent:#9a1b2a; --gold:#8a5d00;
+    --ok-bg:#dcf3e4; --ok-ink:#0f5a2b; --bad-bg:#fbe0dd; --bad-ink:#8a1d14;
+    --glass:rgba(255,255,255,.62); --glass-edge:rgba(255,255,255,.75); --shadow:rgba(15,23,42,.16);
+    --wave:rgba(154,27,42,.35); --on-accent:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#f3f4f6; --muted:#d1d5db; --accent:#ff8a8a; --gold:#f2c96b;
+      --ok-bg:#133a25; --ok-ink:#a7f0c2; --bad-bg:#4a1b18; --bad-ink:#ffc2bc;
+      --glass:rgba(17,20,28,.66); --glass-edge:rgba(255,255,255,.12); --shadow:rgba(0,0,0,.45);
+      --wave:rgba(255,138,138,.35); --on-accent:#1a0b0b;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#f3f4f6; --muted:#d1d5db; --accent:#ff8a8a; --gold:#f2c96b;
+    --ok-bg:#133a25; --ok-ink:#a7f0c2; --bad-bg:#4a1b18; --bad-ink:#ffc2bc;
+    --glass:rgba(17,20,28,.66); --glass-edge:rgba(255,255,255,.12); --shadow:rgba(0,0,0,.45);
+    --wave:rgba(255,138,138,.35); --on-accent:#1a0b0b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    min-height:100vh; color:var(--ink);
+    font-family:"Noto Sans Gujarati","Shruti","Noto Sans",system-ui,sans-serif; font-size:17px; line-height:1.6;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(246,196,120,.55), transparent 42%),
+      radial-gradient(circle at 88% 22%, rgba(120,170,235,.5), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(230,140,160,.45), transparent 45%),
+      linear-gradient(160deg,#eef2f8,#dde5f0);
+    background-attachment:fixed;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) body{
+      background:
+        radial-gradient(circle at 12% 10%, rgba(120,70,30,.45), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(40,70,120,.45), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(110,30,50,.4), transparent 45%),
+        linear-gradient(160deg,#0b0d12,#141823);
+    }
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:26px;margin:6px 0 2px;line-height:1.3}
+  .lead{margin:0 0 18px;color:var(--muted)}
+  .glass{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--glass-edge); border-radius:18px;
+    box-shadow:0 14px 40px -18px var(--shadow), inset 0 1px 0 var(--glass-edge);
+    padding:20px; position:relative; overflow:hidden;
+  }
+  .hide{display:none!important}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .chip,.btn,.opt,.sess{
+    font:inherit; color:var(--ink); cursor:pointer; position:relative; overflow:hidden;
+    background:var(--glass); border:1px solid var(--glass-edge); border-radius:999px;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .chip{padding:9px 16px;font-size:15px;font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .btn{padding:12px 22px;font-weight:700;font-size:16px;background:var(--accent);color:var(--on-accent);border:0}
+  .btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--glass-edge)}
+  .btn:hover,.chip:hover,.sess:hover:not(:disabled),.opt:hover:not(:disabled){transform:translateY(-1px)}
+  .btn:active,.chip:active,.opt:active,.sess:active:not(:disabled){transform:scale(.98)}
+  .btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.sess:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .level{text-align:left;padding:16px;border-radius:16px;font:inherit;color:var(--ink);cursor:pointer;position:relative;overflow:hidden;
+    background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .level[aria-current="true"]{outline:2px solid var(--accent);outline-offset:2px}
+  .level b{display:block;font-size:18px}
+  .level small{color:var(--muted);font-size:14px}
+  .sessions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .sess{padding:12px;border-radius:14px;text-align:left;font-size:15px}
+  .sess b{display:block}
+  .sess small{color:var(--muted)}
+  .sess:disabled{opacity:.55;cursor:not-allowed}
+  .pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:4px}
+  .pill.built{background:var(--ok-bg);color:var(--ok-ink)}
+  .pill.todo{background:var(--glass);color:var(--muted);border:1px solid var(--glass-edge)}
+  .bar{height:10px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:10px 0 16px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  .meta{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--muted);flex-wrap:wrap}
+  .subject{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.02em;margin-bottom:4px}
+  .q{font-size:21px;font-weight:700;margin:8px 0 6px;line-height:1.45}
+  .q-en{font-size:16px;color:var(--muted);margin:0 0 14px}
+  .opts{display:grid;gap:10px;margin-top:10px}
+  .opt{text-align:left;padding:13px 18px;border-radius:14px;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .opt .mark{font-weight:800;white-space:nowrap}
+  .opt:disabled{cursor:default}
+  .opt.right{background:var(--ok-bg);color:var(--ok-ink);border-color:transparent;font-weight:700}
+  .opt.wrong{background:var(--bad-bg);color:var(--bad-ink);border-color:transparent}
+  .fb{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;min-height:0}
+  .fb.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .fb.bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .note{font-size:14px;color:var(--muted);margin-top:8px}
+  .big{font-size:44px;font-weight:800;color:var(--accent);margin:6px 0}
+  .ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);
+    border:2px solid var(--wave);background:radial-gradient(circle,var(--wave) 0%,transparent 70%);
+    animation:wave .9s ease-out forwards}
+  .ripple.r2{animation-delay:.18s;border-width:1.5px}
+  .ripple.r3{animation-delay:.36s;border-width:1px}
+  @keyframes wave{to{transform:scale(1);opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .ripple{display:none} .bar>i{transition:none} .btn,.chip,.opt,.sess{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>કાયદા ક્વિઝ <span style="font-weight:500;font-size:18px;color:var(--muted)">(Law Quiz)</span></h1>
+  <p class="lead">કેન્દ્રીય કાયદો અને ગુજરાત કાયદો. દરેક સત્રમાં ૧૦૦ પ્રશ્નો (હાલ પૂર્વાવલોકન: સત્ર ૧ માત્ર). ૬૦% મેળવો તો આગળનું સત્ર ખૂલે.</p>
+
+  <div class="tabs" role="group" aria-label="ભાષા / Language">
+    <button class="chip" data-lang="gu" aria-pressed="true" type="button">ગુજરાતી</button>
+    <button class="chip" data-lang="en" aria-pressed="false" type="button">English</button>
+    <button class="chip" data-lang="both" aria-pressed="false" type="button">બંને / Both</button>
+  </div>
+
+  <!-- Home: levels and sessions -->
+  <section id="home">
+    <div class="levels" id="levels"></div>
+    <div class="glass">
+      <div class="row" style="margin-bottom:12px">
+        <strong id="levelTitle"></strong>
+        <span class="meta" id="levelMeta"></span>
+      </div>
+      <div class="sessions" id="sessions"></div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hide">
+    <div class="glass">
+      <div class="meta">
+        <span id="qCount"></span>
+        <span id="qScore"></span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+      <span class="subject" id="qSubject"></span>
+      <div class="q" id="qText"></div>
+      <p class="q-en" id="qEn"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb hide" id="qFb" role="status" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn ghost" id="qExit" type="button">સત્ર છોડો</button>
+        <button class="btn hide" id="qNext" type="button">આગળ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hide">
+    <div class="glass" style="text-align:center">
+      <p style="margin:0">તમારો સ્કોર</p>
+      <div class="big" id="rScore"></div>
+      <p id="rMsg" style="margin:4px 0 16px"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="rAgain" type="button">ફરી રમો</button>
+        <button class="btn ghost" id="rBack" type="button">સત્રોની યાદી</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">સૂચના: પ્રશ્નો ચકાસેલા ચુકાદાઓ અને કાયદાની જોગવાઈઓ પર આધારિત છે. ગુજરાતી અનુવાદ વકીલ દ્વારા ચકાસવો.</p>
+</div>
+
+<script>
+(function(){
+  /* ---------- Data model (per the data-modeling skill) ----------
+     level 1..5, session 1..25, subject enum, answer index in 0..3, verified must be true. */
+  var LEVELS = [
+    {n:1, gu:"શરૂઆત", en:"Beginner"},
+    {n:2, gu:"પ્રાથમિક", en:"Elementary"},
+    {n:3, gu:"મધ્યમ", en:"Intermediate"},
+    {n:4, gu:"ઉન્નત", en:"Advanced"},
+    {n:5, gu:"નિષ્ણાત", en:"Expert"}
+  ];
+  var SESSIONS_PER_LEVEL = 25, QUESTIONS_PER_SESSION = 100, PASS = 0.6;
+  var SUBJECT = {
+    criminal:{gu:"ફોજદારી કાયદો", en:"Criminal"},
+    fir:{gu:"FIR અને પોલીસ કાર્યવાહી", en:"FIR"},
+    civil:{gu:"દીવાની કાયદો (CPC)", en:"Civil"},
+    arbitration:{gu:"લવાદ (Arbitration)", en:"Arbitration"},
+    family:{gu:"કુટુંબ કાયદો", en:"Family"},
+    labour:{gu:"શ્રમ કાયદો", en:"Labour"},
+    consumer:{gu:"ગ્રાહક કાયદો", en:"Consumer"},
+    drafting:{gu:"ડ્રાફ્ટિંગ (અરજી)", en:"Drafting"}
+  };
+  /* Only verified points from the research report. Level 1, Session 1 built so far. */
+  var QUESTIONS = [
+    {id:"L1S1-001", level:1, session:1, subject:"fir", verified:true, answer:1,
+     gu:{q:"લલિતા કુમારી (૨૦૧૩) મુજબ, જ્યારે માહિતીથી સંજ્ઞેય ગુનો જાહેર થાય ત્યારે FIR નોંધવી કેવી છે?", o:["વિવેકાધીન છે","ફરજિયાત છે","મેજિસ્ટ્રેટના આદેશ પછી જ","ફરિયાદીની ઇચ્છા પર"]},
+     en:{q:"Under Lalita Kumari (2013), registering an FIR when information discloses a cognizable offence is:", o:["Discretionary","Mandatory","Only after a magistrate's order","Only if the complainant asks"]},
+     src:"Lalita Kumari v Govt of UP (SC, 2013)"},
+    {id:"L1S1-002", level:1, session:1, subject:"criminal", verified:true, answer:1,
+     gu:{q:"અર્નેશ કુમાર (૨૦૧૪) મુજબ, ૭ વર્ષ સુધીની સજાવાળા ગુનામાં પોલીસે પ્રથમ શું કરવું જોઈએ?", o:["તરત ધરપકડ કરવી","નોટિસ આપવી, જરૂર પડે ત્યારે જ ધરપકડ","ફરિયાદ રદ કરવી","જામીન નકારવા"]},
+     en:{q:"Under Arnesh Kumar (2014), for offences punishable up to 7 years, what should police do first?", o:["Arrest immediately","Issue a notice and arrest only if necessary","Quash the FIR","Refuse bail"]},
+     src:"Arnesh Kumar v State of Bihar (SC, 2014)"},
+    {id:"L1S1-003", level:1, session:1, subject:"civil", verified:true, answer:2,
+     gu:{q:"કામચલાઉ મનાઈહુકમ (interim injunction) માટેની ત્રણ કસોટીઓ કઈ છે?", o:["ફક્ત દસ્તાવેજ, સાક્ષી, નોટિસ","માત્ર સમય મર્યાદા","પ્રથમદર્શી કેસ, સુવિધાનું સંતુલન, અપુરતી ન શકાય તેવી હાનિ","માત્ર ખર્ચ"]},
+     en:{q:"What are the three tests for an interim injunction?", o:["Document, witness, notice","Only limitation","Prima facie case, balance of convenience, irreparable injury","Only costs"]},
+     src:"Wander Ltd v Antox India (SC, 1990); Seema Arshad Zaheer (SC, 2006)"},
+    {id:"L1S1-004", level:1, session:1, subject:"arbitration", verified:true, answer:0,
+     gu:{q:"Popular Construction (2001) મુજબ, લિમિટેશન એક્ટની કલમ ૫ કલમ ૩૪ની સમયમર્યાદા લંબાવી શકે?", o:["ના, લાગુ પડતી નથી","હા, હંમેશા","હા, ૩૦ દિવસ સુધી","ફક્ત સરકાર માટે"]},
+     en:{q:"Does Section 5 of the Limitation Act extend the Section 34 time limit for setting aside an award (Popular Construction, 2001)?", o:["No, it does not apply","Yes, always","Yes, by 30 days","Only for government parties"]},
+     src:"Popular Construction Co v Raveendran (SC, 2001)"},
+    {id:"L1S1-005", level:1, session:1, subject:"arbitration", verified:true, answer:3,
+     gu:{q:"Ssangyong (2019) એ આર્બિટ્રલ એવોર્ડ રદ કરવાના કયા આધારો સંકુચિત કર્યા?", o:["ફક્ત ખર્ચ","ફક્ત સમય મર્યાદા","માત્ર સાક્ષીની જુબાની","જાહેર નીતિ અને પેટન્ટ ગેરકાયદેસરતા (patent illegality)"]},
+     en:{q:"Ssangyong (2019) narrowed which grounds for setting aside an arbitral award?", o:["Costs only","Limitation only","Witness testimony only","Public policy and patent illegality"]},
+     src:"Ssangyong Engineering v NHAI (SC, 2019)"},
+    {id:"L1S1-006", level:1, session:1, subject:"family", verified:true, answer:0,
+     gu:{q:"Samar Ghosh (2007) મુજબ, માનસિક ક્રૂરતા (mental cruelty) માટે શું નિશ્ચિત સૂત્ર છે?", o:["ના, દરેક કેસના તથ્યો પર આધાર","હા, એક જ સૂત્ર","હા, ૧૦ વર્ષનો સમયગાળો","ફક્ત ભરણપોષણ પરથી"]},
+     en:{q:"Does Samar Ghosh (2007) provide a fixed formula for mental cruelty?", o:["No, it depends on the facts of each case","Yes, a single formula","Yes, a ten-year period","Only from maintenance orders"]},
+     src:"Samar Ghosh v Jaya Ghosh (SC, 2007)"},
+    {id:"L1S1-007", level:1, session:1, subject:"family", verified:true, answer:1,
+     gu:{q:"Gaurav Nagpal (2008) મુજબ, બાળકની કસ્ટડી નક્કી કરવામાં કોનું હિત સર્વોપરી છે?", o:["માતાપિતાના કાયદાકીય અધિકારો","બાળકનું કલ્યાણ (welfare)","ખર્ચ વહેંચણી","શાળાની પસંદગી"]},
+     en:{q:"In Gaurav Nagpal (2008), whose interest is paramount in deciding a child's custody?", o:["The parents' statutory rights","The child's welfare","Sharing of expenses","Choice of school"]},
+     src:"Gaurav Nagpal v Sumedha Nagpal (SC, 2008)"},
+    {id:"L1S1-008", level:1, session:1, subject:"labour", verified:true, answer:2,
+     gu:{q:"છટણી (retrenchment) વખતે ID Act કલમ 25F નું પાલન ન થાય તો કાયદાકીય સ્થિતિ શું?", o:["માન્ય રહે છે","ફક્ત દંડ લાગે છે","શરૂઆતથી જ અમાન્ય (void ab initio)","કર્મચારી રાજીનામું આપે ત્યારે માન્ય"]},
+     en:{q:"If retrenchment is carried out without complying with Section 25F of the Industrial Disputes Act, what is the position?", o:["It stays valid","Only a fine applies","It is void ab initio","It becomes valid if the worker resigns"]},
+     src:"L Robert D'Souza v Executive Engineer, Southern Railway (SC, 1982)"},
+    {id:"L1S1-009", level:1, session:1, subject:"consumer", verified:true, answer:0,
+     gu:{q:"Lucknow Development Authority v M.K. Gupta (1993) મુજબ, વિકાસ પ્રાધિકરણ દ્વારા પ્લોટ ફાળવણી કઈ શ્રેણીમાં આવે?", o:["સેવા (service)","વેપાર","દાન","સરકારી કર"]},
+     en:{q:"In Lucknow Development Authority v M.K. Gupta (1993), a development authority's housing or plot allotment is classed as:", o:["A service","A trade","A donation","A government tax"]},
+     src:"Lucknow Development Authority v M.K. Gupta (SC, 1993)"},
+    {id:"L1S1-010", level:1, session:1, subject:"consumer", verified:true, answer:2,
+     gu:{q:"Laxmi Engineering (1995) મુજબ, ગ્રાહક દરજ્જા માટે 'વાણિજ્યિક હેતુ' કોણ નક્કી કરે?", o:["કાયદો સ્પષ્ટ કરે છે","ફક્ત વકીલ","તથ્યનો પ્રશ્ન, દરેક કેસ મુજબ","ફક્ત વેચનાર"]},
+     en:{q:"In Laxmi Engineering Works (1995), whether a purchase was for a 'commercial purpose' is:", o:["Fixed by statute","Decided only by the lawyer","A question of fact in each case","Decided only by the seller"]},
+     src:"Laxmi Engineering Works v PSG Industrial Institute (SC, 1995)"},
+    {id:"L1S1-011", level:1, session:1, subject:"drafting", verified:true, answer:1,
+     gu:{q:"Bachhaj Nahar (2008) મુજબ, અરજીમાં કયા તથ્યો રજૂ કરવા ફરજિયાત છે?", o:["ફક્ત કાયદાની કલમો","તમામ મહત્વના તથ્યો (material facts); ન રજૂ કરેલી રાહત આપી શકાય નહિ","માત્ર સાક્ષીનાં નામ","માત્ર ખર્ચનો અંદાજ"]},
+     en:{q:"Under Bachhaj Nahar (2008), what must a pleading contain?", o:["Only section numbers","All material facts; relief not pleaded cannot be granted","Only the names of witnesses","Only a costs estimate"]},
+     src:"Bachhaj Nahar v Nilima Mandal (SC, 2008)"},
+    {id:"L1S1-012", level:1, session:1, subject:"civil", verified:true, answer:0,
+     gu:{q:"CPC ઓર્ડર VIII નિયમ ૧ મુજબ લેખિત નિવેદન (written statement) માટે સામાન્ય સમયમર્યાદા કેટલી?", o:["૩૦ દિવસ; કોર્ટ મંજૂરીથી ૯૦ દિવસ સુધી","૭ દિવસ","૧૮૦ દિવસ","કોઈ સમયમર્યાદા નથી"]},
+     en:{q:"Under CPC Order VIII Rule 1, what is the normal time for a written statement?", o:["30 days, extendable to 90 with the court's leave","7 days","180 days","No time limit"]},
+     src:"Code of Civil Procedure, 1908, Order VIII Rule 1"}
+  ];
+
+  /* ---------- helpers ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var lang = "gu";
+  try { lang = localStorage.getItem("lq_lang") || "gu"; } catch(e){}
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem("lq_done") || "{}"); } catch(e){ done = {}; }
+  function saveDone(){ try { localStorage.setItem("lq_done", JSON.stringify(done)); } catch(e){} }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function sessionQs(level, session){ return QUESTIONS.filter(function(q){ return q.level===level && q.session===session && q.verified; }); }
+  function built(level, session){ return sessionQs(level, session).length > 0; }
+
+  /* ---------- water ripple on click ---------- */
+  document.addEventListener("pointerdown", function(e){
+    var t = e.target.closest && e.target.closest(".chip,.btn,.opt,.sess,.level");
+    if(!t || t.disabled) return;
+    var r = t.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 2;
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    for(var k=1;k<=3;k++){
+      var d = document.createElement("span");
+      d.className = "ripple" + (k>1 ? " r"+k : "");
+      d.setAttribute("aria-hidden","true");
+      d.style.cssText = "left:"+(x-size/2)+"px;top:"+(y-size/2)+"px;width:"+size+"px;height:"+size+"px";
+      t.appendChild(d);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1000); })(d);
+    }
+  }, {passive:true});
+
+  /* ---------- language ---------- */
+  function setLang(l){
+    lang = l;
+    try { localStorage.setItem("lq_lang", l); } catch(e){}
+    [].forEach.call(document.querySelectorAll(".chip[data-lang]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===l));
+    });
+    renderHome();
+    if(!$("quiz").classList.contains("hide")) renderQuestion();
+  }
+  [].forEach.call(document.querySelectorAll(".chip[data-lang]"), function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ---------- home ---------- */
+  var curLevel = 1;
+  function renderHome(){
+    var lv = $("levels"); lv.innerHTML = "";
+    LEVELS.forEach(function(L){
+      var b = document.createElement("button");
+      b.type="button"; b.className="level"; b.setAttribute("aria-current", String(L.n===curLevel));
+      var name = lang==="en" ? L.en : (lang==="both" ? L.gu+" / "+L.en : L.gu);
+      var count = 0; QUESTIONS.forEach(function(q){ if(q.level===L.n && q.verified) count++; });
+      b.innerHTML = "<b>"+L.n+". "+name+"</b><small>"+SESSIONS_PER_LEVEL+" સત્ર × "+QUESTIONS_PER_SESSION+" પ્રશ્નો · "+count+" તૈયાર</small>";
+      b.addEventListener("click", function(){ curLevel = L.n; renderHome(); });
+      lv.appendChild(b);
+    });
+    var L = LEVELS[curLevel-1];
+    $("levelTitle").textContent = "સ્તર " + L.n + " — " + (lang==="en" ? L.en : L.gu) + (lang==="both" ? " / "+L.en : "");
+    $("levelMeta").textContent = "સત્ર ૧ થી " + SESSIONS_PER_LEVEL;
+    var ss = $("sessions"); ss.innerHTML = "";
+    for(var s=1; s<=SESSIONS_PER_LEVEL; s++){
+      (function(s){
+        var locked = s>1 && !done[curLevel+"-"+(s-1)];
+        var isBuilt = built(curLevel, s);
+        var n = sessionQs(curLevel, s).length;
+        var b = document.createElement("button");
+        b.type="button"; b.className="sess";
+        var status = !isBuilt ? "તૈયારી બાકી" : (done[curLevel+"-"+s] ? "પૂર્ણ ✓" : (locked ? "પહેલું સત્ર પૂરું કરો" : "શરૂ કરો"));
+        b.disabled = !isBuilt || locked;
+        b.innerHTML = "<b>સત્ર "+s+"</b><small>"+(isBuilt ? n+" પ્રશ્નો (પૂર્વાવલોકન)" : QUESTIONS_PER_SESSION+" પ્રશ્નો")+"</small><br>"
+          + "<span class='pill "+(isBuilt?"built":"todo")+"'>"+status+"</span>";
+        b.addEventListener("click", function(){ startSession(curLevel, s); });
+        ss.appendChild(b);
+      })(s);
+    }
+  }
+
+  /* ---------- quiz ---------- */
+  var cur = null, idx = 0, score = 0, answered = false;
+  function startSession(level, session){
+    cur = {level:level, session:session, items: shuffle(sessionQs(level, session))};
+    idx = 0; score = 0;
+    $("home").classList.add("hide"); $("result").classList.add("hide"); $("quiz").classList.remove("hide");
+    renderQuestion();
+  }
+  function renderQuestion(){
+    answered = false;
+    var item = cur.items[idx];
+    var L = item[lang==="en" ? "en" : "gu"];
+    $("qCount").textContent = "પ્રશ્ન " + (idx+1) + " / " + cur.items.length;
+    $("qScore").textContent = "સ્કોર: " + score;
+    $("qBar").style.width = (idx/cur.items.length*100) + "%";
+    $("qSubject").textContent = lang==="en" ? SUBJECT[item.subject].en : SUBJECT[item.subject].gu + (lang==="both" ? " / "+SUBJECT[item.subject].en : "");
+    $("qText").textContent = (lang==="both" ? item.gu.q : L.q);
+    var enLine = $("qEn");
+    if(lang==="both"){ enLine.textContent = item.en.q; enLine.classList.remove("hide"); }
+    else { enLine.textContent = ""; enLine.classList.add("hide"); }
+    var box = $("qOpts"); box.innerHTML = "";
+    var opts = (lang==="both" ? item.gu.o : L.o);
+    opts.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type="button"; b.className="opt";
+      var label = text;
+      if(lang==="both") label = text + "  ·  " + item.en.o[i];
+      b.innerHTML = "<span>"+escapeHtml(label)+"</span><span class='mark' aria-hidden='true'></span>";
+      b.addEventListener("click", function(){ choose(i); });
+      box.appendChild(b);
+    });
+    var fb = $("qFb"); fb.className = "fb hide"; fb.textContent = "";
+    $("qNext").classList.add("hide");
+    $("qNext").textContent = idx===cur.items.length-1 ? "પરિણામ જુઓ" : "આગળ";
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function choose(i){
+    if(answered) return;
+    answered = true;
+    var item = cur.items[idx];
+    var btns = [].slice.call(document.querySelectorAll("#qOpts .opt"));
+    btns.forEach(function(b, k){
+      b.disabled = true;
+      var mark = b.querySelector(".mark");
+      if(k===item.answer){ b.classList.add("right"); mark.textContent = "✓ સાચો"; }
+      else if(k===i){ b.classList.add("wrong"); mark.textContent = "✗ ખોટો"; }
+    });
+    var ok = (i===item.answer);
+    if(ok) score++;
+    var fb = $("qFb");
+    fb.className = "fb " + (ok ? "ok" : "bad");
+    fb.textContent = (ok ? "✓ સાચો જવાબ! " : "✗ ખોટો જવાબ. ") + "સ્ત્રોત: " + item.src;
+    $("qScore").textContent = "સ્કોર: " + score;
+    $("qNext").classList.remove("hide");
+  }
+  $("qNext").addEventListener("click", function(){
+    idx++;
+    if(idx >= cur.items.length) return finish();
+    renderQuestion();
+  });
+  $("qExit").addEventListener("click", function(){ showHome(); });
+
+  function finish(){
+    var pct = score / cur.items.length;
+    var passed = pct >= PASS;
+    if(passed){ done[cur.level+"-"+cur.session] = true; saveDone(); }
+    $("qBar").style.width = "100%";
+    $("quiz").classList.add("hide");
+    $("result").classList.remove("hide");
+    $("rScore").textContent = score + " / " + cur.items.length;
+    $("rMsg").textContent = passed
+      ? "✓ સત્ર પાસ. આગળનું સત્ર ખૂલ્યું છે."
+      : "✗ પાસ થવા માટે ૬૦% જોઈએ. ફરી પ્રયાસ કરો.";
+    $("rAgain").onclick = function(){ startSession(cur.level, cur.session); };
+    $("rBack").onclick = function(){ showHome(); };
+  }
+  function showHome(){
+    $("quiz").classList.add("hide"); $("result").classList.add("hide"); $("home").classList.remove("hide");
+    renderHome();
+  }
+
+  /* ---------- init ---------- */
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

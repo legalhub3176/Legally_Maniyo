@@ -453,10 +453,12 @@
 <a href="#process" title="How a matter is handled, step by step"><span class="navico" aria-hidden="true">🧭</span>How It Works</a>
 <a href="#legal-resources" title="Court portals, judgments, bare acts and public legal resources"><span class="navico" aria-hidden="true">🔗</span>Legal Resources</a><a href="#authority" title="Thirty landmark criminal law judgments explained"><span class="navico" aria-hidden="true">📜</span>Authority</a><a href="#court-proceedings" title="Stages of a case in civil, criminal, family, consumer, labour and revenue matters"><span class="navico" aria-hidden="true">🗂</span>Court Proceedings</a><a href="#general-qa" title="Common client questions with answers and case studies"><span class="navico" aria-hidden="true">❓</span>General Que-Ans</a><a href="#client-questions" title="Interview questions to ask clients, grouped by matter"><span class="navico" aria-hidden="true">🗣</span>Que for Clients</a>
 <a href="#contact" title="Contact the advocate or request a consultation"><span class="navico" aria-hidden="true">✉</span>Contact</a>
+<button class="lq-tab" id="lqOpen" type="button" aria-controls="lq-page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Law Quiz</button>
 <a class="btn btn-primary nav-cta neon-office" href="#contact"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.7 2.5z"></path></svg></span> Contact Office</a>
 </nav>
 </div>
 </header>
+<section id="lq-page" aria-label="Law quiz"><div class="lq-top"><button type="button" id="lqBack" class="lq-back">&larr; મુખ્ય પૃષ્ઠ (Home)</button></div><iframe src="law-quiz.html" title="Law quiz" loading="lazy"></iframe></section>
 <section aria-label="Sanskrit motto on justice" class="shloka-band">
 <div class="container"><p class="traditional-greeting" lang="sa">॥ श्री गणेशाय नमः ॥</p>
 <p class="shloka" lang="sa">यतो धर्मस्ततो जयः</p>
@@ -1372,6 +1374,53 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
       if(setOv)t.style.overflow=prevOv;
     },650);
   },{passive:true});
+})();
+</script>
+<style id="law-quiz-tab">
+/* Thunder highlight on the nav tab */
+.lq-tab{position:relative;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:inherit;font-weight:700;color:#e1c27c;background:rgba(225,194,124,.08);border:1px solid rgba(225,194,124,.55);border-radius:999px;padding:7px 13px;cursor:pointer;overflow:hidden;animation:lqGlow 6s infinite}
+.lq-tab::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 78% 30%,rgba(255,240,180,.65),rgba(241,27,53,.18) 45%,transparent 70%);opacity:0;animation:lqFlash 6s infinite}
+.lq-tab svg{position:relative;width:14px;height:18px;fill:#e1c27c;stroke:#fff3c4;stroke-width:.6}
+.lq-tab:focus-visible{outline:3px solid #f11b35;outline-offset:3px}
+@keyframes lqFlash{0%,57%{opacity:0}58%{opacity:1}59%{opacity:.15}60%{opacity:.9}62%{opacity:.25}63.5%{opacity:0}100%{opacity:0}}
+@keyframes lqGlow{0%,57%{box-shadow:0 0 0 rgba(241,27,53,0)}58%{box-shadow:0 0 18px rgba(241,27,53,.85)}63.5%,100%{box-shadow:0 0 0 rgba(241,27,53,0)}}
+@media (prefers-reduced-motion: reduce){.lq-tab,.lq-tab::before{animation:none}}
+
+/* Quiz page: hidden until opened */
+#lq-page{display:none;max-width:1160px;margin:0 auto;padding:14px 16px 0}
+.lq-top{margin-bottom:10px}
+.lq-back{font:inherit;font-weight:700;font-size:15px;color:#f6f5f3;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 18px;cursor:pointer}
+.lq-back:hover{border-color:#f11b35}
+.lq-back:focus-visible{outline:3px solid #f11b35;outline-offset:3px}
+#lq-page iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:620px;border:0;border-radius:18px;background:transparent}
+
+/* Quiz mode: only the header (name and photo) remains */
+body.lq-on>*:not(header){display:none!important}
+body.lq-on .site-header .container>*:not(.brand){display:none!important}
+body.lq-on #lq-page{display:block!important}
+</style>
+<script id="law-quiz-js">
+(function(){
+  var body=document.body;
+  function enter(){
+    body.classList.add("lq-on");
+    var nav=document.getElementById("primary-nav"); if(nav) nav.classList.remove("open");
+    window.scrollTo(0,0);
+  }
+  function exit(){
+    body.classList.remove("lq-on");
+    var home=document.querySelector("#primary-nav a[href='#home']");
+    if(home) home.click();
+    window.scrollTo(0,0);
+  }
+  document.getElementById("lqOpen").addEventListener("click", enter);
+  document.getElementById("lqBack").addEventListener("click", exit);
+  /* Clicking the name/photo header in quiz mode also returns home */
+  document.addEventListener("click", function(e){
+    if(body.classList.contains("lq-on") && e.target.closest && e.target.closest(".site-header .brand")){
+      body.classList.remove("lq-on");
+    }
+  }, true);
 })();
 </script>
 </body>
