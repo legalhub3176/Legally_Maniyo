@@ -9,9 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   /* ---------- Fonts ----------
-     Gujarati: Lohit Gujarati (used when installed), then Noto Sans Gujarati (Google Fonts).
+     Gujarati: Lohit Gujarati bundled in fonts/ (SIL Open Font License 1.1, see fonts/OFL-Lohit-Gujarati.txt),
+     then an installed Lohit Gujarati, then Noto Sans Gujarati (Google Fonts).
      English: Bookman Old Style (Windows/Office), then URW Bookman, Bookman, Georgia. */
-  .gu{font-family:"Lohit Gujarati","Noto Sans Gujarati","Shruti",sans-serif}
+  @font-face{font-family:"Lohit Gujarati Local";src:url("fonts/Lohit-Gujarati.ttf") format("truetype");font-display:swap}
+  .gu{font-family:"Lohit Gujarati Local","Lohit Gujarati","Noto Sans Gujarati","Shruti",sans-serif}
   .en{font-family:"Bookman Old Style","URW Bookman","Bookman",Georgia,serif}
 
   /* ---------- Themes (chosen by visitor; default dark) ---------- */
@@ -249,6 +251,7 @@
       <p id="rCoins" style="margin:0 0 6px;color:var(--gold);font-weight:700"></p>
       <p id="rMsg" style="margin:4px 0 16px"></p>
       <div class="row" style="justify-content:center">
+        <button class="btn hide" id="rNext" type="button"></button>
         <button class="btn" id="rAgain" type="button"><span class="gu">ફરી રમો</span> · <span class="en">Play again</span></button>
         <button class="btn ghost" id="rBack" type="button"><span class="gu">સત્રોની યાદી</span> · <span class="en">Sessions</span></button>
       </div>
@@ -274,53 +277,53 @@
   };
   var QUESTIONS = [
     {id:"L1S1-001", level:1, session:1, subject:"fir", answer:1,
-     gu:{q:"લલિતા કુમારી (૨૦૧૩) મુજબ, જ્યારે માહિતીથી સંજ્ઞેય ગુનો જાહેર થાય ત્યારે FIR નોંધવી કેવી છે?", o:["વિવેકાધીન છે","ફરજિયાત છે","મેજિસ્ટ્રેટના આદેશ પછી જ","ફરિયાદીની ઇચ્છા પર"]},
-     en:{q:"Under Lalita Kumari (2013), registering an FIR when information discloses a cognizable offence is:", o:["Discretionary","Mandatory","Only after a magistrate's order","Only if the complainant asks"]},
-     src:"Lalita Kumari v Govt of UP (SC, 2013)"},
+     gu:{q:"લલિતા કુમારી વિ. ઉત્તર પ્રદેશ સરકાર અને અન્ય (સર્વોચ્ચ અદાલત, ૨૦૧૩) મુજબ, જ્યારે માહિતીથી સંજ્ઞેય ગુનો જાહેર થાય ત્યારે FIR નોંધવા અંગે કાયદાની સ્થિતિ શું છે?", o:["પોલીસ અધિકારીના વિવેક પર આધારિત છે","પોલીસ અધિકારી માટે ફરજિયાત છે","મેજિસ્ટ્રેટના આદેશ પછી જ નોંધી શકાય","ફક્ત ફરિયાદીની વિનંતી પર નોંધી શકાય"]},
+     en:{q:"In Lalita Kumari v. Government of U.P. & Ors. (Supreme Court of India, 2013), what is the rule for registering an FIR when information discloses a cognizable offence?", o:["It is left to the police officer's discretion","It is mandatory for the police officer","It can be registered only after a magistrate's order","It can be registered only at the complainant's request"]},
+     src:"Lalita Kumari v. Government of U.P. & Ors., Supreme Court of India, 2013. Reporter citation: to be added after verification."},
     {id:"L1S1-002", level:1, session:1, subject:"criminal", answer:1,
-     gu:{q:"અર્નેશ કુમાર (૨૦૧૪) મુજબ, ૭ વર્ષ સુધીની સજાવાળા ગુનામાં પોલીસે પ્રથમ શું કરવું જોઈએ?", o:["તરત ધરપકડ કરવી","નોટિસ આપવી, જરૂર પડે ત્યારે જ ધરપકડ","ફરિયાદ રદ કરવી","જામીન નકારવા"]},
-     en:{q:"Under Arnesh Kumar (2014), for offences punishable up to 7 years, what should police do first?", o:["Arrest immediately","Issue a notice and arrest only if necessary","Quash the FIR","Refuse bail"]},
-     src:"Arnesh Kumar v State of Bihar (SC, 2014)"},
+     gu:{q:"અર્નેશ કુમાર વિ. બિહાર રાજ્ય અને અન્ય (સર્વોચ્ચ અદાલત, ૨ જુલાઈ ૨૦૧૪) મુજબ, જે ગુનાની સજા સાત વર્ષ સુધીની હોય, ત્યાં આરોપીની ધરપકડ કરતાં પહેલાં પોલીસે પ્રથમ શું કરવું જોઈએ?", o:["તરત જ ધરપકડ કરવી","આરોપીને નોટિસ આપવી, અને જરૂર હોય તો જ ધરપકડ કરવી","FIR રદ કરવી","જામીન નકારવા"]},
+     en:{q:"In Arnesh Kumar v. State of Bihar & Anr. (Supreme Court of India, 2 July 2014), for an offence punishable with imprisonment of up to seven years, what should the police first do before arresting the accused?", o:["Arrest the accused at once","Issue a notice to the accused, and arrest only if necessary","Quash the FIR","Refuse bail"]},
+     src:"Arnesh Kumar v. State of Bihar & Anr., Supreme Court of India, 2 July 2014. Reporter citation: to be added after verification."},
     {id:"L1S1-003", level:1, session:1, subject:"civil", answer:2,
-     gu:{q:"કામચલાઉ મનાઈહુકમ (interim injunction) માટેની ત્રણ કસોટીઓ કઈ છે?", o:["ફક્ત દસ્તાવેજ, સાક્ષી, નોટિસ","માત્ર સમય મર્યાદા","પ્રથમદર્શી કેસ, સુવિધાનું સંતુલન, અપુરતી ન શકાય તેવી હાનિ","માત્ર ખર્ચ"]},
-     en:{q:"What are the three tests for an interim injunction?", o:["Document, witness, notice","Only limitation","Prima facie case, balance of convenience, irreparable injury","Only costs"]},
-     src:"Wander Ltd v Antox India (SC, 1990); Seema Arshad Zaheer (SC, 2006)"},
+     gu:{q:"વાન્ડર લિ. અને અન્ય વિ. એન્ટોક્સ ઇન્ડિયા પ્રા. લિ. (સર્વોચ્ચ અદાલત, ૧૯૯૦) મુજબ, કામચલાઉ મનાઈહુકમ (interim injunction) આપતા પહેલાં કઈ ત્રણ કસોટીઓ પૂરી થવી જોઈએ?", o:["ફક્ત દસ્તાવેજ, સાક્ષી અને નોટિસ","માત્ર મર્યાદા (limitation)","પ્રથમદર્શી કેસ, સુવિધાનું સંતુલન અને અપુરતી ન શકાય તેવી હાનિ","માત્ર ખર્ચ"]},
+     en:{q:"In Wander Ltd. & Anr. v. Antox India P. Ltd. (Supreme Court of India, 1990), which three tests must be met before an interim injunction is granted?", o:["Document, witness and notice only","Limitation only","Prima facie case, balance of convenience and irreparable injury","Costs only"]},
+     src:"Wander Ltd. & Anr. v. Antox India P. Ltd., Supreme Court of India, 26 April 1990. Reporter citation: to be added after verification."},
     {id:"L1S1-004", level:1, session:1, subject:"arbitration", answer:0,
-     gu:{q:"Popular Construction (2001) મુજબ, લિમિટેશન એક્ટની કલમ ૫ કલમ ૩૪ની સમયમર્યાદા લંબાવી શકે?", o:["ના, લાગુ પડતી નથી","હા, હંમેશા","હા, ૩૦ દિવસ સુધી","ફક્ત સરકાર માટે"]},
-     en:{q:"Does Section 5 of the Limitation Act extend the Section 34 time limit for setting aside an award (Popular Construction, 2001)?", o:["No, it does not apply","Yes, always","Yes, by 30 days","Only for government parties"]},
-     src:"Popular Construction Co v Raveendran (SC, 2001)"},
+     gu:{q:"યુનિયન ઓફ ઇન્ડિયા વિ. પોપ્યુલર કન્સ્ટ્રક્શન કંપની (સર્વોચ્ચ અદાલત, ૨૦૦૧) મુજબ, શું લિમિટેશન એક્ટ, ૧૯૬૩ની કલમ ૫ આર્બિટ્રેશન એન્ડ કન્સિલિએશન એક્ટ, ૧૯૯૬ની કલમ ૩૪ હેઠળ એવોર્ડ રદ કરવાની સમયમર્યાદા લંબાવી શકે?", o:["ના, તે લાગુ પડતી નથી","હા, હંમેશા","હા, ૩૦ દિવસ સુધી","માત્ર સરકારી પક્ષકારો માટે"]},
+     en:{q:"In Union of India v. Popular Construction Co. (Supreme Court of India, 2001), can Section 5 of the Limitation Act, 1963 extend the time limit under Section 34 of the Arbitration and Conciliation Act, 1996 for setting aside an arbitral award?", o:["No, it does not apply","Yes, always","Yes, by 30 days","Only for government parties"]},
+     src:"Union of India v. Popular Construction Co., Supreme Court of India, 5 October 2001. Reporter citation: to be added after verification."},
     {id:"L1S1-005", level:1, session:1, subject:"arbitration", answer:3,
-     gu:{q:"Ssangyong (2019) એ આર્બિટ્રલ એવોર્ડ રદ કરવાના કયા આધારો સંકુચિત કર્યા?", o:["ફક્ત ખર્ચ","ફક્ત સમય મર્યાદા","માત્ર સાક્ષીની જુબાની","જાહેર નીતિ અને પેટન્ટ ગેરકાયદેસરતા (patent illegality)"]},
-     en:{q:"Ssangyong (2019) narrowed which grounds for setting aside an arbitral award?", o:["Costs only","Limitation only","Witness testimony only","Public policy and patent illegality"]},
-     src:"Ssangyong Engineering v NHAI (SC, 2019)"},
+     gu:{q:"સાયોંગ એન્જિનિયરિંગ એન્ડ કન્સ્ટ્રક્શન કંપની લિ. વિ. નેશનલ હાઇવેઝ ઓથોરિટી ઓફ ઇન્ડિયા (સર્વોચ્ચ અદાલત, ૨૦૧૯) મુજબ, કલમ ૩૪ હેઠળ આર્બિટ્રલ એવોર્ડ રદ કરવાના કયા બે આધારો સંકુચિત કરવામાં આવ્યા?", o:["ફક્ત ખર્ચ","ફક્ત મર્યાદા (limitation)","માત્ર સાક્ષીની જુબાની","જાહેર નીતિ અને પેટન્ટ ગેરકાયદેસરતા (patent illegality)"]},
+     en:{q:"In SsangYong Engineering & Construction Co. Ltd. v. National Highways Authority of India (Supreme Court of India, 2019), which two grounds for setting aside an arbitral award under Section 34 were narrowed?", o:["Costs only","Limitation only","Witness testimony only","Public policy and patent illegality"]},
+     src:"SsangYong Engineering & Construction Co. Ltd. v. National Highways Authority of India, Supreme Court of India, 8 May 2019. Reporter citation: to be added after verification."},
     {id:"L1S1-006", level:1, session:1, subject:"family", answer:0,
-     gu:{q:"Samar Ghosh (2007) મુજબ, માનસિક ક્રૂરતા (mental cruelty) માટે શું નિશ્ચિત સૂત્ર છે?", o:["ના, દરેક કેસના તથ્યો પર આધાર","હા, એક જ સૂત્ર","હા, ૧૦ વર્ષનો સમયગાળો","ફક્ત ભરણપોષણ પરથી"]},
-     en:{q:"Does Samar Ghosh (2007) provide a fixed formula for mental cruelty?", o:["No, it depends on the facts of each case","Yes, a single formula","Yes, a ten-year period","Only from maintenance orders"]},
-     src:"Samar Ghosh v Jaya Ghosh (SC, 2007)"},
+     gu:{q:"સમર ઘોષ વિ. જયા ઘોષ (સર્વોચ્ચ અદાલત, ૨૦૦૭) મુજબ, માનસિક ક્રૂરતા (mental cruelty) નક્કી કરવા માટે કોઈ નિશ્ચિત સૂત્ર છે?", o:["ના, દરેક કેસના તથ્યો પર આધાર રાખે છે","હા, એક જ નિશ્ચિત સૂત્ર છે","હા, ૧૦ વર્ષનો સમયગાળો નક્કી છે","ફક્ત ભરણપોષણના આદેશ પરથી નક્કી થાય"]},
+     en:{q:"In Samar Ghosh v. Jaya Ghosh (Supreme Court of India, 2007), is there a fixed formula for deciding mental cruelty?", o:["No, it depends on the facts of each case","Yes, there is one fixed formula","Yes, a period of ten years is fixed","It is decided only from maintenance orders"]},
+     src:"Samar Ghosh v. Jaya Ghosh, Supreme Court of India, 26 March 2007. Reporter citation: to be added after verification."},
     {id:"L1S1-007", level:1, session:1, subject:"family", answer:1,
-     gu:{q:"Gaurav Nagpal (2008) મુજબ, બાળકની કસ્ટડી નક્કી કરવામાં કોનું હિત સર્વોપરી છે?", o:["માતાપિતાના કાયદાકીય અધિકારો","બાળકનું કલ્યાણ (welfare)","ખર્ચ વહેંચણી","શાળાની પસંદગી"]},
-     en:{q:"In Gaurav Nagpal (2008), whose interest is paramount in deciding a child's custody?", o:["The parents' statutory rights","The child's welfare","Sharing of expenses","Choice of school"]},
-     src:"Gaurav Nagpal v Sumedha Nagpal (SC, 2008)"},
+     gu:{q:"ગૌરવ નાગપાલ વિ. સુમેધા નાગપાલ (સર્વોચ્ચ અદાલત, ૨૦૦૮) મુજબ, બાળકની કસ્ટડી નક્કી કરતી વખતે કોનું હિત સર્વોપરી ગણાય?", o:["માતાપિતાના કાયદાકીય અધિકારો","બાળકનું કલ્યાણ (welfare)","ખર્ચની વહેંચણી","શાળાની પસંદગી"]},
+     en:{q:"In Gaurav Nagpal v. Sumedha Nagpal (Supreme Court of India, 2008), whose interest is paramount when deciding a child's custody?", o:["The parents' statutory rights","The child's welfare","Sharing of expenses","Choice of school"]},
+     src:"Gaurav Nagpal v. Sumedha Nagpal, Supreme Court of India, 19 November 2008. Reporter citation: to be added after verification."},
     {id:"L1S1-008", level:1, session:1, subject:"labour", answer:2,
-     gu:{q:"છટણી (retrenchment) વખતે ID Act કલમ 25F નું પાલન ન થાય તો કાયદાકીય સ્થિતિ શું?", o:["માન્ય રહે છે","ફક્ત દંડ લાગે છે","શરૂઆતથી જ અમાન્ય (void ab initio)","કર્મચારી રાજીનામું આપે ત્યારે માન્ય"]},
-     en:{q:"If retrenchment is carried out without complying with Section 25F of the Industrial Disputes Act, what is the position?", o:["It stays valid","Only a fine applies","It is void ab initio","It becomes valid if the worker resigns"]},
-     src:"L Robert D'Souza v Executive Engineer, Southern Railway (SC, 1982)"},
+     gu:{q:"એલ. રોબર્ટ ડિસૂઝા વિ. એક્ઝિક્યુટિવ એન્જિનિયર, સધર્ન રેલવે અને અન્ય (સર્વોચ્ચ અદાલત, ૧૯૮૨) મુજબ, ઔદ્યોગિક વિવાદ અધિનિયમ, ૧૯૪૭ની કલમ ૨૫F નું પાલન કર્યા વિના કરાયેલી છટણીની કાયદેસર અસર શું છે?", o:["તે માન્ય રહે છે","ફક્ત દંડ લાગે છે","શરૂઆતથી જ અમાન્ય (void ab initio)","કર્મચારી રાજીનામું આપે ત્યારે માન્ય બને"]},
+     en:{q:"In L. Robert D'Souza v. Executive Engineer, Southern Railway & Anr. (Supreme Court of India, 1982), what is the legal effect of retrenchment carried out without complying with Section 25F of the Industrial Disputes Act, 1947?", o:["It remains valid","Only a fine applies","It is void ab initio","It becomes valid if the worker resigns"]},
+     src:"L. Robert D'Souza v. Executive Engineer, Southern Railway & Anr., Supreme Court of India, 16 February 1982. Reporter citation: to be added after verification."},
     {id:"L1S1-009", level:1, session:1, subject:"consumer", answer:0,
-     gu:{q:"Lucknow Development Authority v M.K. Gupta (1993) મુજબ, વિકાસ પ્રાધિકરણ દ્વારા પ્લોટ ફાળવણી કઈ શ્રેણીમાં આવે?", o:["સેવા (service)","વેપાર","દાન","સરકારી કર"]},
-     en:{q:"In Lucknow Development Authority v M.K. Gupta (1993), a development authority's housing or plot allotment is classed as:", o:["A service","A trade","A donation","A government tax"]},
-     src:"Lucknow Development Authority v M.K. Gupta (SC, 1993)"},
+     gu:{q:"લખનૌ ડેવલપમેન્ટ ઓથોરિટી વિ. એમ.કે. ગુપ્તા (સર્વોચ્ચ અદાલત, ૧૯૯૩) મુજબ, ગ્રાહક સંરક્ષણ અધિનિયમ, ૧૯૮૬ હેઠળ વિકાસ પ્રાધિકરણ દ્વારા પ્લોટ કે ફ્લેટની ફાળવણી કઈ શ્રેણીમાં આવે?", o:["સેવા (service)","વેપાર","દાન","સરકારી કર"]},
+     en:{q:"In Lucknow Development Authority v. M.K. Gupta (Supreme Court of India, 1993), how is a development authority's allotment of plots or flats classified under the Consumer Protection Act, 1986?", o:["A service","A trade","A donation","A government tax"]},
+     src:"Lucknow Development Authority v. M.K. Gupta, Supreme Court of India, 5 November 1993. Reporter citation: to be added after verification."},
     {id:"L1S1-010", level:1, session:1, subject:"consumer", answer:2,
-     gu:{q:"Laxmi Engineering (1995) મુજબ, ગ્રાહક દરજ્જા માટે 'વાણિજ્યિક હેતુ' કોણ નક્કી કરે?", o:["કાયદો સ્પષ્ટ કરે છે","ફક્ત વકીલ","તથ્યનો પ્રશ્ન, દરેક કેસ મુજબ","ફક્ત વેચનાર"]},
-     en:{q:"In Laxmi Engineering Works (1995), whether a purchase was for a 'commercial purpose' is:", o:["Fixed by statute","Decided only by the lawyer","A question of fact in each case","Decided only by the seller"]},
-     src:"Laxmi Engineering Works v PSG Industrial Institute (SC, 1995)"},
+     gu:{q:"લક્ષ્મી એન્જિનિયરિંગ વર્ક્સ વિ. પી.એસ.જી. ઇન્ડસ્ટ્રિયલ ઇન્સ્ટિટ્યૂટ (સર્વોચ્ચ અદાલત, ૧૯૯૫) મુજબ, ગ્રાહક સંરક્ષણ અધિનિયમ, ૧૯૮૬ હેઠળ ખરીદી 'વાણિજ્યિક હેતુ' (commercial purpose) માટે હતી કે નહિ, તે કોણ નક્કી કરે?", o:["કાયદો પોતે નક્કી કરે છે","માત્ર વકીલ નક્કી કરે છે","દરેક કેસના તથ્યો પર આધારિત પ્રશ્ન છે","માત્ર વિક્રેતા નક્કી કરે છે"]},
+     en:{q:"In Laxmi Engineering Works v. P.S.G. Industrial Institute (Supreme Court of India, 1995), who decides whether a purchase was made for a 'commercial purpose' under the Consumer Protection Act, 1986?", o:["The statute fixes it","Only the lawyer decides","It is a question of fact decided in each case","Only the seller decides"]},
+     src:"Laxmi Engineering Works v. P.S.G. Industrial Institute, Supreme Court of India, 4 April 1995. Reporter citation: to be added after verification."},
     {id:"L1S1-011", level:1, session:1, subject:"drafting", answer:1,
-     gu:{q:"Bachhaj Nahar (2008) મુજબ, અરજીમાં કયા તથ્યો રજૂ કરવા ફરજિયાત છે?", o:["ફક્ત કાયદાની કલમો","તમામ મહત્વના તથ્યો (material facts); ન રજૂ કરેલી રાહત આપી શકાય નહિ","માત્ર સાક્ષીનાં નામ","માત્ર ખર્ચનો અંદાજ"]},
-     en:{q:"Under Bachhaj Nahar (2008), what must a pleading contain?", o:["Only section numbers","All material facts; relief not pleaded cannot be granted","Only the names of witnesses","Only a costs estimate"]},
-     src:"Bachhaj Nahar v Nilima Mandal (SC, 2008)"},
+     gu:{q:"બચ્છાજ નાહર વિ. નિલીમા મંડલ અને અન્ય (સર્વોચ્ચ અદાલત, ૨૦૦૮) મુજબ, અરજી (pleading) માં શું હોવું જોઈએ, અને જે રાહત માંગવામાં આવી નથી તે કોર્ટ આપી શકે?", o:["ફક્ત કલમ નંબર; માંગ્યા વગરની રાહત આપી શકાય","તમામ મહત્વના તથ્યો (material facts); માંગ્યા વગરની રાહત આપી શકાય નહિ","ફક્ત સાક્ષીઓનાં નામ","ફક્ત ખર્ચનો અંદાજ"]},
+     en:{q:"In Bachhaj Nahar v. Nilima Mandal & Anr. (Supreme Court of India, 2008), what must a pleading contain, and can a court grant relief that was not pleaded?", o:["Only section numbers; unpleaded relief can be granted","All material facts; unpleaded relief cannot be granted","Only the names of witnesses","Only an estimate of costs"]},
+     src:"Bachhaj Nahar v. Nilima Mandal & Anr., Supreme Court of India, 23 September 2008. Reporter citation: to be added after verification."},
     {id:"L1S1-012", level:1, session:1, subject:"civil", answer:0,
-     gu:{q:"CPC ઓર્ડર VIII નિયમ ૧ મુજબ લેખિત નિવેદન (written statement) માટે સામાન્ય સમયમર્યાદા કેટલી?", o:["૩૦ દિવસ; કોર્ટ મંજૂરીથી ૯૦ દિવસ સુધી","૭ દિવસ","૧૮૦ દિવસ","કોઈ સમયમર્યાદા નથી"]},
-     en:{q:"Under CPC Order VIII Rule 1, what is the normal time for a written statement?", o:["30 days, extendable to 90 with the court's leave","7 days","180 days","No time limit"]},
-     src:"Code of Civil Procedure, 1908, Order VIII Rule 1"}
+     gu:{q:"કોડ ઓફ સિવિલ પ્રોસિજર, ૧૯૦૮ના ઓર્ડર VIII, નિયમ ૧ મુજબ લેખિત નિવેદન (written statement) દાખલ કરવાની સામાન્ય સમયમર્યાદા કેટલી છે?", o:["૩૦ દિવસ; કોર્ટની મંજૂરીથી ૯૦ દિવસ સુધી","૭ દિવસ","૧૮૦ દિવસ","કોઈ સમયમર્યાદા નથી"]},
+     en:{q:"Under Order VIII, Rule 1 of the Code of Civil Procedure, 1908, what is the normal time limit for filing a written statement?", o:["30 days, extendable to 90 days with the court's leave","7 days","180 days","There is no time limit"]},
+     src:"Code of Civil Procedure, 1908, Order VIII, Rule 1 (statute, not a judgment)."}
   ];
 
   /* ---------- Storage (per viewer; wrapped in try/catch) ---------- */
@@ -380,11 +383,14 @@
 
   /* ---------- Home ---------- */
   var curLevel = 1;
+  function levelDone(n){ for(var s=1;s<=SESSIONS_PER_LEVEL;s++){ if(!done[n+"-"+s]) return false; } return true; }
+  function levelOpen(n){ return n===1 || levelDone(n-1); }
   function renderHome(){
     var lv = $("levels"); lv.innerHTML = "";
     LEVELS.forEach(function(L){
       var b = document.createElement("button");
       b.type="button"; b.className="level"; b.setAttribute("aria-current", String(L.n===curLevel));
+      b.disabled = !levelOpen(L.n);
       var count = QUESTIONS.filter(function(q){ return q.level===L.n; }).length;
       b.innerHTML = "<b>"+L.n+". "+bi(L.gu, L.en)+"</b><small>"+SESSIONS_PER_LEVEL+" "+(lang==="en"?"sessions":"સત્ર")+" × "+QUESTIONS_PER_SESSION+" · "+count+" ✓</small>";
       b.addEventListener("click", function(){ curLevel = L.n; renderHome(); });
@@ -392,14 +398,18 @@
     });
     var L = LEVELS[curLevel-1];
     $("levelTitle").innerHTML = (lang==="en" ? '<span class="en">Level '+L.n+' — '+esc(L.en)+'</span>' : '<span class="gu">સ્તર '+L.n+' — '+esc(L.gu)+'</span>' + (lang==="both" ? ' · <span class="en">'+esc(L.en)+'</span>' : ''));
-    $("levelMeta").innerHTML = lang==="en" ? "Sessions 1 to 25" : '<span class="gu">સત્ર ૧ થી ૨૫</span>';
+    var meta = bi("સત્ર ૧ થી ૨૫. આગળનું સત્ર અને સ્તર ખોલવા ૬૦% ગુણ જરૂરી.", "Sessions 1 to 25. Score 60% to unlock the next session and level.");
+    if(!levelOpen(curLevel)) meta += '<br>' + bi("બંધ: સ્તર "+(curLevel-1)+"ના બધા સત્ર ૬૦% સાથે પૂરા કરો.", "Locked: pass all sessions of level "+(curLevel-1)+" at 60% first.");
+    $("levelMeta").innerHTML = meta;
     var ss = $("sessions"); ss.innerHTML = "";
     for(var s=1; s<=SESSIONS_PER_LEVEL; s++){
       (function(s){
         var isBuilt = built(curLevel, s), n = sessionQs(curLevel, s).length;
-        var locked = s>1 && !done[curLevel+"-"+(s-1)];
+        var lvlLocked = !levelOpen(curLevel);
+        var locked = lvlLocked || (s>1 && !done[curLevel+"-"+(s-1)]);
         var status = !isBuilt ? (lang==="en"?"Not built yet":"તૈયારી બાકી")
                    : done[curLevel+"-"+s] ? (lang==="en"?"Passed ✓":"પાસ ✓")
+                   : lvlLocked ? (lang==="en"?"Locked: pass level "+(curLevel-1)+" first":"પહેલાં સ્તર "+(curLevel-1)+" પાસ કરો")
                    : locked ? (lang==="en"?"Pass session "+(s-1)+" first":"પહેલાં સત્ર "+(s-1)+" પાસ કરો")
                    : (lang==="en"?"Start":"શરૂ કરો");
         var b = document.createElement("button");
@@ -496,16 +506,36 @@
     } catch(e){ no(); }
   });
 
+  function nextOf(level, session){
+    if(session < SESSIONS_PER_LEVEL) return {level:level, session:session+1};
+    if(level < LEVELS.length) return {level:level+1, session:1};
+    return null;
+  }
   function finish(){
-    var pct = sessScore / cur.items.length, passed = pct >= PASS;
+    var total = cur.items.length, pct = Math.round(sessScore / total * 100), passed = sessScore / total >= PASS;
     if(passed){ done[cur.level+"-"+cur.session] = true; save("lq_done", done); }
     $("qBar").style.width = "100%";
     $("quiz").classList.add("hide"); $("result").classList.remove("hide");
-    $("rScore").textContent = sessScore + " / " + cur.items.length;
+    $("rScore").textContent = sessScore + " / " + total + " (" + pct + "%)";
     $("rCoins").innerHTML = bi("કુલ પોઇન્ટ: "+coins, "Total points: "+coins);
-    $("rMsg").innerHTML = passed
-      ? bi("✓ સત્ર પાસ. આગળનું સત્ર ખૂલ્યું છે.", "✓ Session passed. The next session is unlocked.")
-      : bi("✗ પાસ થવા માટે ૬૦% જોઈએ. ફરી પ્રયાસ કરો.", "✗ You need 60% to pass. Try again.");
+    var nx = nextOf(cur.level, cur.session), nextBuilt = !!nx && built(nx.level, nx.session);
+    var msg = passed
+      ? bi("✓ સત્ર પાસ. ("+pct+"%)", "✓ Session passed. ("+pct+"%)")
+      : bi("✗ પાસ થવા ૬૦% જોઈએ. ("+pct+"%) ફરી પ્રયાસ કરો.", "✗ You need 60% to pass ("+pct+"% now). Try again.");
+    if(passed && nx){
+      msg += '<br>' + (nextBuilt ? bi("આગળનું સત્ર તૈયાર છે.", "The next session is ready.")
+                                 : bi("આગળનું સત્ર હજી તૈયાર નથી.", "The next session is not built yet."));
+    }
+    $("rMsg").innerHTML = msg;
+    var rn = $("rNext");
+    if(passed && nx){
+      rn.innerHTML = nx.level !== cur.level ? bi("આગળનું સ્તર","Next level") : bi("આગળનું સત્ર","Next session");
+      rn.disabled = !nextBuilt;
+      rn.classList.remove("hide");
+      rn.onclick = function(){ curLevel = nx.level; startSession(nx.level, nx.session); };
+    } else {
+      rn.classList.add("hide"); rn.disabled = false; rn.onclick = null;
+    }
     $("rAgain").onclick = function(){ startSession(cur.level, cur.session); };
     $("rBack").onclick = showHome;
   }
