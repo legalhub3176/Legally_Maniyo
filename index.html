@@ -443,6 +443,7 @@
 </span>
 <span class="brand-copy"><strong>ADVOCATE MANISHKUMAR B. PRAJAPATI</strong><span>B.Com., LL.B. · Surat, Gujarat</span></span>
 </a>
+<button class="lq-tab lq-tab-mini" id="lqOpenMini" type="button" aria-controls="lq-page" aria-label="Open the Law Quiz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Quiz</button>
 <button aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
@@ -1385,6 +1386,9 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 @keyframes lqFlash{0%,57%{opacity:0}58%{opacity:1}59%{opacity:.15}60%{opacity:.9}62%{opacity:.25}63.5%{opacity:0}100%{opacity:0}}
 @keyframes lqGlow{0%,57%{box-shadow:0 0 0 rgba(241,27,53,0)}58%{box-shadow:0 0 18px rgba(241,27,53,.85)}63.5%,100%{box-shadow:0 0 0 rgba(241,27,53,0)}}
 @media (prefers-reduced-motion: reduce){.lq-tab,.lq-tab::before{animation:none}}
+.lq-tab-mini{display:none;flex:0 0 auto;padding:6px 10px;font-size:12px;gap:4px}
+.lq-tab-mini svg{width:11px;height:14px}
+@media (max-width: 760px){.lq-tab-mini{display:inline-flex}.nav-links .lq-tab{display:none}}
 
 /* Quiz page: hidden until opened */
 #lq-page{display:none;max-width:1160px;margin:0 auto;padding:14px 16px 0}
@@ -1414,6 +1418,7 @@ body.lq-on #lq-page{display:block!important}
     window.scrollTo(0,0);
   }
   document.getElementById("lqOpen").addEventListener("click", enter);
+  document.getElementById("lqOpenMini").addEventListener("click", enter);
   document.getElementById("lqBack").addEventListener("click", exit);
   /* Clicking the name/photo header in quiz mode also returns home */
   document.addEventListener("click", function(e){
