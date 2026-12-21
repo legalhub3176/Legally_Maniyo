@@ -1498,8 +1498,15 @@
 
   /* ---------- Home ---------- */
   var curLevel = 1;
-  function levelDone(n){ for(var s=1;s<=SESSIONS_PER_LEVEL;s++){ if(!done[n+"-"+s]) return false; } return true; }
-  function levelOpen(n){ return n===1 || levelDone(n-1); }
+  /* A level is complete when every BUILT session is passed. Unbuilt sessions do not block progress.
+     A level with no built sessions cannot be opened. */
+  function levelHasQs(n){ for(var s=1;s<=SESSIONS_PER_LEVEL;s++){ if(built(n,s)) return true; } return false; }
+  function levelDone(n){
+    if(!levelHasQs(n)) return false;
+    for(var s=1;s<=SESSIONS_PER_LEVEL;s++){ if(built(n,s) && !done[n+"-"+s]) return false; }
+    return true;
+  }
+  function levelOpen(n){ return levelHasQs(n) && (n===1 || levelDone(n-1)); }
   function renderHome(){
     var lv = $("levels"); lv.innerHTML = "";
     LEVELS.forEach(function(L){
